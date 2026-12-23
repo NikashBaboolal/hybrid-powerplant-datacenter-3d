@@ -1,0 +1,7153 @@
+{
+  "project": "hybrid-powerplant-datacenter-3d",
+  "basis": {
+    "ambient_db_c": 25.0,
+    "ambient_wb_c": 19.0,
+    "ambient_p_bar": 1.01325,
+    "cw_supply_c": 25.0,
+    "cw_return_c": 35.0,
+    "condenser_p_bar": 0.075,
+    "hp_header_p_bar": 72.0,
+    "hp_header_t_c": 525.0,
+    "header_dp_otsg_bar": 2.0,
+    "header_dp_cfb_bar": 2.0,
+    "header_dp_stg_bar": 2.0,
+    "header_heat_loss_frac": 0.005,
+    "p_ext_hpfwh4_bar": 19.0,
+    "p_ext_hpfwh3_bar": 9.0,
+    "p_ext_da_bar": 4.2,
+    "p_ext_lpfwh2_bar": 2.0,
+    "p_ext_lpfwh1_bar": 0.65,
+    "gt_rated_mw": 28.0,
+    "gt_lhv_eff": 0.365,
+    "gt_exhaust_kg_s": 82.0,
+    "gt_exhaust_t_c": 540.0,
+    "otsg_duct_burner_max_mwth": 22.0,
+    "otsg_duct_burner_eff": 0.96,
+    "otsg_gas_cp_kj_kgk": 1.13,
+    "otsg_min_pinch_c": 10.0,
+    "otsg_stack_min_c": 110.0,
+    "otsg_fw_dp_bar": 6.0,
+    "cfb_max_fuel_mwth": 65.0,
+    "cfb_thermal_eff_coal": 0.888,
+    "cfb_thermal_eff_biomass": 0.868,
+    "cfb_excess_air_coal": 0.22,
+    "cfb_excess_air_biomass": 0.28,
+    "cfb_stack_t_c": 138.0,
+    "cfb_acid_dew_point_c": 115.0,
+    "cfb_ca_s_ratio": 2.2,
+    "cfb_so2_capture_eff": 0.92,
+    "cfb_blowdown_frac": 0.015,
+    "stg_rated_mw": 42.0,
+    "stg_max_inlet_kg_s": 46.0,
+    "stg_eta_hp": 0.84,
+    "stg_eta_ip": 0.85,
+    "stg_eta_lp": 0.82,
+    "stg_mech_gen_eff": 0.975,
+    "stg_min_exhaust_quality": 0.88,
+    "fwh_ttd_c": 3.0,
+    "fwh_dca_c": 5.0,
+    "cep_eta_is": 0.78,
+    "cep_discharge_bar": 10.0,
+    "bfp_eta_is": 0.81,
+    "bfp_discharge_bar": 88.0,
+    "motor_eff": 0.955,
+    "da_storage_minutes": 10.0,
+    "da_static_head_m": 14.0,
+    "bfp_npsh_required_m": 6.5,
+    "wtp_makeup_loss_frac": 0.008,
+    "makeup_raw_t_c": 18.0,
+    "ct_drift_evap_ratio": 0.018,
+    "cooling_tower_cells_installed": 6,
+    "cooling_tower_cells_required": 5,
+    "grid_voltage_kv": 132.0,
+    "grid_intertie_xfmr_mva": 100.0,
+    "grid_intertie_xfmr_count": 2,
+    "grid_max_import_mw": 90.0,
+    "grid_max_export_mw": 90.0,
+    "grid_power_factor": 0.95,
+    "dc_halls": 4,
+    "dc_it_mw_per_hall": 15.0,
+    "dc_air_halls": 2,
+    "dc_liquid_halls": 2,
+    "dc_ups_eff": 0.965,
+    "dc_pdu_busway_eff": 0.985,
+    "dc_bess_minutes": 15.0,
+    "dc_air_cop": 4.9,
+    "dc_liquid_cop": 11.5,
+    "dc_liquid_capture_frac": 0.75,
+    "dc_cooling_pump_fan_frac": 0.045,
+    "dc_facility_misc_mw": 1.6,
+    "dc_whr_to_makeup_max_mwth": 1.8,
+    "aux_base_mw": 1.1,
+    "aux_gt_frac": 0.012,
+    "aux_cfb_mw_each": 1.65,
+    "aux_ct_fan_pump_mw_per_mwth": 0.016
+  },
+  "layout": {
+    "units": "meters",
+    "origin": "Campus center (0, 0, 0) at finished grade EL +0.0 m",
+    "campus": {
+      "x_min": -145.0,
+      "x_max": 145.0,
+      "y_min": -95.0,
+      "y_max": 95.0
+    },
+    "zones": {
+      "gas_otsg": {
+        "x": -95.0,
+        "y": -42.0,
+        "w": 68.0,
+        "d": 56.0,
+        "label": "Gas & OTSG Bay"
+      },
+      "cfb_boiler": {
+        "x": -92.0,
+        "y": 42.0,
+        "w": 78.0,
+        "d": 68.0,
+        "label": "Coal/Biomass CFB Bay"
+      },
+      "turbine_feedwater": {
+        "x": -18.0,
+        "y": 0.0,
+        "w": 66.0,
+        "d": 74.0,
+        "label": "Turbine & Feedwater Hall"
+      },
+      "cooling_wtp": {
+        "x": -18.0,
+        "y": -64.0,
+        "w": 68.0,
+        "d": 38.0,
+        "label": "Cooling Towers & WTP"
+      },
+      "switchyard": {
+        "x": 38.0,
+        "y": -56.0,
+        "w": 54.0,
+        "d": 48.0,
+        "label": "132 kV GIS Switchyard"
+      },
+      "blackstart": {
+        "x": -18.0,
+        "y": 64.0,
+        "w": 56.0,
+        "d": 28.0,
+        "label": "Black-Start Gensets"
+      },
+      "data_center": {
+        "x": 86.0,
+        "y": 16.0,
+        "w": 96.0,
+        "d": 106.0,
+        "label": "60 MW IT Data Center"
+      }
+    },
+    "assets": [
+      {
+        "tag": "10EKG10/20",
+        "group": "gas_otsg",
+        "type": "gas_skid",
+        "x": -125.0,
+        "y": -58.0,
+        "z": 0.0,
+        "sx": 14.0,
+        "sy": 10.0,
+        "sz": 4.2,
+        "color": "#d97706",
+        "label": "Gas Metering/PRDS"
+      },
+      {
+        "tag": "10MBA10",
+        "group": "gas_otsg",
+        "type": "gt",
+        "x": -102.0,
+        "y": -54.0,
+        "z": 0.0,
+        "sx": 18.0,
+        "sy": 8.0,
+        "sz": 7.5,
+        "color": "#f59e0b",
+        "label": "GT-1 (28 MWe)"
+      },
+      {
+        "tag": "10MBA20",
+        "group": "gas_otsg",
+        "type": "gt",
+        "x": -102.0,
+        "y": -30.0,
+        "z": 0.0,
+        "sx": 18.0,
+        "sy": 8.0,
+        "sz": 7.5,
+        "color": "#f59e0b",
+        "label": "GT-2 (28 MWe)"
+      },
+      {
+        "tag": "10HAA10",
+        "group": "gas_otsg",
+        "type": "otsg",
+        "x": -75.0,
+        "y": -54.0,
+        "z": 0.0,
+        "sx": 16.0,
+        "sy": 10.0,
+        "sz": 22.0,
+        "color": "#ea580c",
+        "label": "OTSG-1 (Drumless)"
+      },
+      {
+        "tag": "10HAA20",
+        "group": "gas_otsg",
+        "type": "otsg",
+        "x": -75.0,
+        "y": -30.0,
+        "z": 0.0,
+        "sx": 16.0,
+        "sy": 10.0,
+        "sz": 22.0,
+        "color": "#ea580c",
+        "label": "OTSG-2 (Drumless)"
+      },
+      {
+        "tag": "20HFA10",
+        "group": "cfb_boiler",
+        "type": "silo",
+        "x": -128.0,
+        "y": 24.0,
+        "z": 0.0,
+        "r": 6.2,
+        "sz": 22.0,
+        "color": "#374151",
+        "label": "Coal Silo 1"
+      },
+      {
+        "tag": "20HFA20",
+        "group": "cfb_boiler",
+        "type": "silo",
+        "x": -128.0,
+        "y": 42.0,
+        "z": 0.0,
+        "r": 6.2,
+        "sz": 22.0,
+        "color": "#374151",
+        "label": "Coal Silo 2"
+      },
+      {
+        "tag": "20HFB10",
+        "group": "cfb_boiler",
+        "type": "dome",
+        "x": -124.0,
+        "y": 64.0,
+        "z": 0.0,
+        "r": 9.5,
+        "sz": 14.0,
+        "color": "#15803d",
+        "label": "Biomass Dome"
+      },
+      {
+        "tag": "20HAA10",
+        "group": "cfb_boiler",
+        "type": "cfb",
+        "x": -88.0,
+        "y": 24.0,
+        "z": 0.0,
+        "sx": 22.0,
+        "sy": 16.0,
+        "sz": 34.0,
+        "color": "#991b1b",
+        "label": "CFB Boiler 1"
+      },
+      {
+        "tag": "20HAA20",
+        "group": "cfb_boiler",
+        "type": "cfb",
+        "x": -88.0,
+        "y": 54.0,
+        "z": 0.0,
+        "sx": 22.0,
+        "sy": 16.0,
+        "sz": 34.0,
+        "color": "#991b1b",
+        "label": "CFB Boiler 2"
+      },
+      {
+        "tag": "20HLA10",
+        "group": "cfb_boiler",
+        "type": "baghouse",
+        "x": -65.0,
+        "y": 24.0,
+        "z": 0.0,
+        "sx": 11.0,
+        "sy": 12.0,
+        "sz": 18.0,
+        "color": "#64748b",
+        "label": "Baghouse 1"
+      },
+      {
+        "tag": "20HLA20",
+        "group": "cfb_boiler",
+        "type": "baghouse",
+        "x": -65.0,
+        "y": 54.0,
+        "z": 0.0,
+        "sx": 11.0,
+        "sy": 12.0,
+        "sz": 18.0,
+        "color": "#64748b",
+        "label": "Baghouse 2"
+      },
+      {
+        "tag": "20HLE10",
+        "group": "cfb_boiler",
+        "type": "stack",
+        "x": -56.5,
+        "y": 39.0,
+        "z": 0.0,
+        "r": 3.2,
+        "sz": 56.0,
+        "color": "#94a3b8",
+        "label": "Twin-Flue Stack"
+      },
+      {
+        "tag": "30LBA10/20",
+        "group": "steam_header",
+        "type": "pipe_rack",
+        "x": -48.0,
+        "y": 0.0,
+        "z": 0.0,
+        "sx": 7.0,
+        "sy": 100.0,
+        "sz": 10.0,
+        "color": "#dc2626",
+        "label": "HP Steam Ring Rack"
+      },
+      {
+        "tag": "30MAA10",
+        "group": "turbine",
+        "type": "stg",
+        "x": -18.0,
+        "y": -16.0,
+        "z": 6.5,
+        "sx": 26.0,
+        "sy": 9.5,
+        "sz": 7.5,
+        "color": "#0284c7",
+        "label": "STG-1 (42 MWe)"
+      },
+      {
+        "tag": "30MAA20",
+        "group": "turbine",
+        "type": "stg",
+        "x": -18.0,
+        "y": 14.0,
+        "z": 6.5,
+        "sx": 26.0,
+        "sy": 9.5,
+        "sz": 7.5,
+        "color": "#0284c7",
+        "label": "STG-2 (42 MWe)"
+      },
+      {
+        "tag": "40MAG10",
+        "group": "feedwater",
+        "type": "condenser",
+        "x": -18.0,
+        "y": -16.0,
+        "z": 0.0,
+        "sx": 14.0,
+        "sy": 8.5,
+        "sz": 6.2,
+        "color": "#0ea5e9",
+        "label": "Condenser 1"
+      },
+      {
+        "tag": "40MAG20",
+        "group": "feedwater",
+        "type": "condenser",
+        "x": -18.0,
+        "y": 14.0,
+        "z": 0.0,
+        "sx": 14.0,
+        "sy": 8.5,
+        "sz": 6.2,
+        "color": "#0ea5e9",
+        "label": "Condenser 2"
+      },
+      {
+        "tag": "40LAA10",
+        "group": "feedwater",
+        "type": "deaerator",
+        "x": -37.8,
+        "y": -10.0,
+        "z": 14.0,
+        "r": 2.3,
+        "sx": 11.5,
+        "color": "#38bdf8",
+        "label": "Deaerator 1"
+      },
+      {
+        "tag": "40LAA20",
+        "group": "feedwater",
+        "type": "deaerator",
+        "x": -37.8,
+        "y": 10.0,
+        "z": 14.0,
+        "r": 2.3,
+        "sx": 11.5,
+        "color": "#38bdf8",
+        "label": "Deaerator 2"
+      },
+      {
+        "tag": "40LCB10/20/30",
+        "group": "feedwater",
+        "type": "pump_bank",
+        "x": -2.0,
+        "y": -1.0,
+        "z": 0.0,
+        "sx": 7.0,
+        "sy": 10.0,
+        "sz": 3.5,
+        "color": "#0369a1",
+        "label": "3x50% CEPs"
+      },
+      {
+        "tag": "40LAC10/20/30",
+        "group": "feedwater",
+        "type": "pump_bank",
+        "x": -34.0,
+        "y": -28.0,
+        "z": 0.0,
+        "sx": 9.0,
+        "sy": 11.0,
+        "sz": 4.2,
+        "color": "#1d4ed8",
+        "label": "3x50% BFPs"
+      },
+      {
+        "tag": "40LCD10/20",
+        "group": "feedwater",
+        "type": "fwh_bank",
+        "x": -34.0,
+        "y": 28.0,
+        "z": 6.0,
+        "sx": 8.5,
+        "sy": 10.0,
+        "sz": 4.0,
+        "color": "#0891b2",
+        "label": "LP FWH 1 & 2"
+      },
+      {
+        "tag": "40LAD10/20",
+        "group": "feedwater",
+        "type": "fwh_bank",
+        "x": -22.0,
+        "y": 28.0,
+        "z": 6.0,
+        "sx": 8.5,
+        "sy": 10.0,
+        "sz": 4.5,
+        "color": "#0e7490",
+        "label": "HP FWH 3 & 4"
+      },
+      {
+        "tag": "80DCS10/20",
+        "group": "controls",
+        "type": "control_room",
+        "x": 6.0,
+        "y": 24.0,
+        "z": 0.0,
+        "sx": 14.0,
+        "sy": 16.0,
+        "sz": 8.5,
+        "color": "#4f46e5",
+        "label": "DCS/EPMS/DCIM"
+      },
+      {
+        "tag": "50PAC10..60",
+        "group": "cooling",
+        "type": "cooling_tower",
+        "x": -22.0,
+        "y": -64.0,
+        "z": 0.0,
+        "sx": 44.0,
+        "sy": 18.0,
+        "sz": 13.0,
+        "color": "#06b6d4",
+        "label": "6-Cell Hybrid CT (5+1)"
+      },
+      {
+        "tag": "40GCA10/20",
+        "group": "wtp",
+        "type": "wtp",
+        "x": 10.0,
+        "y": -64.0,
+        "z": 0.0,
+        "sx": 12.0,
+        "sy": 16.0,
+        "sz": 6.5,
+        "color": "#14b8a6",
+        "label": "RO/EDI WTP & Demin"
+      },
+      {
+        "tag": "60BKA10..60",
+        "group": "electrical",
+        "type": "genset_bank",
+        "x": -18.0,
+        "y": 64.0,
+        "z": 0.0,
+        "sx": 42.0,
+        "sy": 14.0,
+        "sz": 5.5,
+        "color": "#eab308",
+        "label": "6x3 MW Black-Start"
+      },
+      {
+        "tag": "60ABA10/20",
+        "group": "electrical",
+        "type": "switchyard",
+        "x": 42.0,
+        "y": -56.0,
+        "z": 0.0,
+        "sx": 42.0,
+        "sy": 34.0,
+        "sz": 9.5,
+        "color": "#7c3aed",
+        "label": "132 kV GIS Switchyard"
+      },
+      {
+        "tag": "60BAT10",
+        "group": "electrical",
+        "type": "transformer",
+        "x": 28.0,
+        "y": -32.0,
+        "z": 0.0,
+        "sx": 8.0,
+        "sy": 7.0,
+        "sz": 7.5,
+        "color": "#6d28d9",
+        "label": "TX-1 (100 MVA)"
+      },
+      {
+        "tag": "60BAT20",
+        "group": "electrical",
+        "type": "transformer",
+        "x": 48.0,
+        "y": -32.0,
+        "z": 0.0,
+        "sx": 8.0,
+        "sy": 7.0,
+        "sz": 7.5,
+        "color": "#6d28d9",
+        "label": "TX-2 (100 MVA)"
+      },
+      {
+        "tag": "70HDA10",
+        "group": "data_center",
+        "type": "dc_hall",
+        "x": 76.0,
+        "y": -6.0,
+        "z": 0.0,
+        "sx": 34.0,
+        "sy": 24.0,
+        "sz": 11.5,
+        "color": "#2563eb",
+        "label": "DC-H1 (15 MW Air)"
+      },
+      {
+        "tag": "70HDA20",
+        "group": "data_center",
+        "type": "dc_hall",
+        "x": 76.0,
+        "y": 24.0,
+        "z": 0.0,
+        "sx": 34.0,
+        "sy": 24.0,
+        "sz": 11.5,
+        "color": "#2563eb",
+        "label": "DC-H2 (15 MW Air)"
+      },
+      {
+        "tag": "70HDA30",
+        "group": "data_center",
+        "type": "dc_hall_dlc",
+        "x": 116.0,
+        "y": -6.0,
+        "z": 0.0,
+        "sx": 34.0,
+        "sy": 24.0,
+        "sz": 11.5,
+        "color": "#0d9488",
+        "label": "DC-H3 (15 MW DLC)"
+      },
+      {
+        "tag": "70HDA40",
+        "group": "data_center",
+        "type": "dc_hall_dlc",
+        "x": 116.0,
+        "y": 24.0,
+        "z": 0.0,
+        "sx": 34.0,
+        "sy": 24.0,
+        "sz": 11.5,
+        "color": "#0d9488",
+        "label": "DC-H4 (15 MW DLC)"
+      },
+      {
+        "tag": "70UPS10",
+        "group": "data_center",
+        "type": "ups_vault",
+        "x": 50.0,
+        "y": -6.0,
+        "z": 0.0,
+        "sx": 12.0,
+        "sy": 22.0,
+        "sz": 8.0,
+        "color": "#f97316",
+        "label": "2N UPS/BESS A"
+      },
+      {
+        "tag": "70UPS20",
+        "group": "data_center",
+        "type": "ups_vault",
+        "x": 50.0,
+        "y": 24.0,
+        "z": 0.0,
+        "sx": 12.0,
+        "sy": 22.0,
+        "sz": 8.0,
+        "color": "#f97316",
+        "label": "2N UPS/BESS B"
+      },
+      {
+        "tag": "70KCH10..60",
+        "group": "data_center",
+        "type": "chiller_yard",
+        "x": 96.0,
+        "y": 54.0,
+        "z": 0.0,
+        "sx": 64.0,
+        "sy": 18.0,
+        "sz": 7.0,
+        "color": "#0891b2",
+        "label": "N+1 Chillers & Dry Coolers"
+      }
+    ]
+  },
+  "saturation_dome": [
+    {
+      "s": 0.2965,
+      "t": 20.0,
+      "side": "liq"
+    },
+    {
+      "s": 0.4178,
+      "t": 28.63,
+      "side": "liq"
+    },
+    {
+      "s": 0.5126,
+      "t": 35.55,
+      "side": "liq"
+    },
+    {
+      "s": 0.5984,
+      "t": 41.95,
+      "side": "liq"
+    },
+    {
+      "s": 0.6783,
+      "t": 48.03,
+      "side": "liq"
+    },
+    {
+      "s": 0.7538,
+      "t": 53.89,
+      "side": "liq"
+    },
+    {
+      "s": 0.8258,
+      "t": 59.57,
+      "side": "liq"
+    },
+    {
+      "s": 0.8949,
+      "t": 65.11,
+      "side": "liq"
+    },
+    {
+      "s": 0.9614,
+      "t": 70.53,
+      "side": "liq"
+    },
+    {
+      "s": 1.0258,
+      "t": 75.85,
+      "side": "liq"
+    },
+    {
+      "s": 1.0882,
+      "t": 81.08,
+      "side": "liq"
+    },
+    {
+      "s": 1.1488,
+      "t": 86.23,
+      "side": "liq"
+    },
+    {
+      "s": 1.2079,
+      "t": 91.32,
+      "side": "liq"
+    },
+    {
+      "s": 1.2655,
+      "t": 96.34,
+      "side": "liq"
+    },
+    {
+      "s": 1.3217,
+      "t": 101.3,
+      "side": "liq"
+    },
+    {
+      "s": 1.3767,
+      "t": 106.21,
+      "side": "liq"
+    },
+    {
+      "s": 1.4305,
+      "t": 111.08,
+      "side": "liq"
+    },
+    {
+      "s": 1.4833,
+      "t": 115.89,
+      "side": "liq"
+    },
+    {
+      "s": 1.535,
+      "t": 120.67,
+      "side": "liq"
+    },
+    {
+      "s": 1.5858,
+      "t": 125.4,
+      "side": "liq"
+    },
+    {
+      "s": 1.6356,
+      "t": 130.1,
+      "side": "liq"
+    },
+    {
+      "s": 1.6847,
+      "t": 134.76,
+      "side": "liq"
+    },
+    {
+      "s": 1.7329,
+      "t": 139.39,
+      "side": "liq"
+    },
+    {
+      "s": 1.7804,
+      "t": 143.98,
+      "side": "liq"
+    },
+    {
+      "s": 1.8272,
+      "t": 148.55,
+      "side": "liq"
+    },
+    {
+      "s": 1.8733,
+      "t": 153.09,
+      "side": "liq"
+    },
+    {
+      "s": 1.9188,
+      "t": 157.6,
+      "side": "liq"
+    },
+    {
+      "s": 1.9636,
+      "t": 162.09,
+      "side": "liq"
+    },
+    {
+      "s": 2.0079,
+      "t": 166.55,
+      "side": "liq"
+    },
+    {
+      "s": 2.0516,
+      "t": 170.99,
+      "side": "liq"
+    },
+    {
+      "s": 2.0948,
+      "t": 175.4,
+      "side": "liq"
+    },
+    {
+      "s": 2.1375,
+      "t": 179.79,
+      "side": "liq"
+    },
+    {
+      "s": 2.1798,
+      "t": 184.16,
+      "side": "liq"
+    },
+    {
+      "s": 2.2216,
+      "t": 188.51,
+      "side": "liq"
+    },
+    {
+      "s": 2.2629,
+      "t": 192.84,
+      "side": "liq"
+    },
+    {
+      "s": 2.3039,
+      "t": 197.16,
+      "side": "liq"
+    },
+    {
+      "s": 2.3445,
+      "t": 201.45,
+      "side": "liq"
+    },
+    {
+      "s": 2.3847,
+      "t": 205.72,
+      "side": "liq"
+    },
+    {
+      "s": 2.4246,
+      "t": 209.98,
+      "side": "liq"
+    },
+    {
+      "s": 2.4642,
+      "t": 214.22,
+      "side": "liq"
+    },
+    {
+      "s": 2.5034,
+      "t": 218.45,
+      "side": "liq"
+    },
+    {
+      "s": 2.5424,
+      "t": 222.66,
+      "side": "liq"
+    },
+    {
+      "s": 2.5811,
+      "t": 226.85,
+      "side": "liq"
+    },
+    {
+      "s": 2.6196,
+      "t": 231.03,
+      "side": "liq"
+    },
+    {
+      "s": 2.6579,
+      "t": 235.2,
+      "side": "liq"
+    },
+    {
+      "s": 2.6959,
+      "t": 239.35,
+      "side": "liq"
+    },
+    {
+      "s": 2.7338,
+      "t": 243.48,
+      "side": "liq"
+    },
+    {
+      "s": 2.7715,
+      "t": 247.6,
+      "side": "liq"
+    },
+    {
+      "s": 2.809,
+      "t": 251.71,
+      "side": "liq"
+    },
+    {
+      "s": 2.8465,
+      "t": 255.81,
+      "side": "liq"
+    },
+    {
+      "s": 2.8838,
+      "t": 259.9,
+      "side": "liq"
+    },
+    {
+      "s": 2.921,
+      "t": 263.97,
+      "side": "liq"
+    },
+    {
+      "s": 2.9581,
+      "t": 268.03,
+      "side": "liq"
+    },
+    {
+      "s": 2.9952,
+      "t": 272.08,
+      "side": "liq"
+    },
+    {
+      "s": 3.0323,
+      "t": 276.11,
+      "side": "liq"
+    },
+    {
+      "s": 3.0694,
+      "t": 280.14,
+      "side": "liq"
+    },
+    {
+      "s": 3.1065,
+      "t": 284.15,
+      "side": "liq"
+    },
+    {
+      "s": 3.1436,
+      "t": 288.16,
+      "side": "liq"
+    },
+    {
+      "s": 3.1809,
+      "t": 292.15,
+      "side": "liq"
+    },
+    {
+      "s": 3.2182,
+      "t": 296.14,
+      "side": "liq"
+    },
+    {
+      "s": 3.2558,
+      "t": 300.11,
+      "side": "liq"
+    },
+    {
+      "s": 3.2935,
+      "t": 304.07,
+      "side": "liq"
+    },
+    {
+      "s": 3.3315,
+      "t": 308.03,
+      "side": "liq"
+    },
+    {
+      "s": 3.3697,
+      "t": 311.97,
+      "side": "liq"
+    },
+    {
+      "s": 3.4084,
+      "t": 315.9,
+      "side": "liq"
+    },
+    {
+      "s": 3.4474,
+      "t": 319.83,
+      "side": "liq"
+    },
+    {
+      "s": 3.4869,
+      "t": 323.75,
+      "side": "liq"
+    },
+    {
+      "s": 3.5271,
+      "t": 327.65,
+      "side": "liq"
+    },
+    {
+      "s": 3.5679,
+      "t": 331.55,
+      "side": "liq"
+    },
+    {
+      "s": 3.6096,
+      "t": 335.44,
+      "side": "liq"
+    },
+    {
+      "s": 3.6524,
+      "t": 339.32,
+      "side": "liq"
+    },
+    {
+      "s": 3.6964,
+      "t": 343.2,
+      "side": "liq"
+    },
+    {
+      "s": 3.7421,
+      "t": 347.06,
+      "side": "liq"
+    },
+    {
+      "s": 3.79,
+      "t": 350.92,
+      "side": "liq"
+    },
+    {
+      "s": 3.8406,
+      "t": 354.77,
+      "side": "liq"
+    },
+    {
+      "s": 3.8953,
+      "t": 358.61,
+      "side": "liq"
+    },
+    {
+      "s": 3.9557,
+      "t": 362.44,
+      "side": "liq"
+    },
+    {
+      "s": 4.0258,
+      "t": 366.27,
+      "side": "liq"
+    },
+    {
+      "s": 4.116,
+      "t": 370.09,
+      "side": "liq"
+    },
+    {
+      "s": 4.3759,
+      "t": 373.9,
+      "side": "liq"
+    },
+    {
+      "s": 4.4499,
+      "t": 373.9,
+      "side": "vap"
+    },
+    {
+      "s": 4.7958,
+      "t": 370.09,
+      "side": "vap"
+    },
+    {
+      "s": 4.9165,
+      "t": 366.27,
+      "side": "vap"
+    },
+    {
+      "s": 5.0049,
+      "t": 362.44,
+      "side": "vap"
+    },
+    {
+      "s": 5.0778,
+      "t": 358.61,
+      "side": "vap"
+    },
+    {
+      "s": 5.1413,
+      "t": 354.77,
+      "side": "vap"
+    },
+    {
+      "s": 5.1982,
+      "t": 350.92,
+      "side": "vap"
+    },
+    {
+      "s": 5.2501,
+      "t": 347.06,
+      "side": "vap"
+    },
+    {
+      "s": 5.2984,
+      "t": 343.2,
+      "side": "vap"
+    },
+    {
+      "s": 5.3436,
+      "t": 339.32,
+      "side": "vap"
+    },
+    {
+      "s": 5.3863,
+      "t": 335.44,
+      "side": "vap"
+    },
+    {
+      "s": 5.4268,
+      "t": 331.55,
+      "side": "vap"
+    },
+    {
+      "s": 5.4656,
+      "t": 327.65,
+      "side": "vap"
+    },
+    {
+      "s": 5.5029,
+      "t": 323.75,
+      "side": "vap"
+    },
+    {
+      "s": 5.5389,
+      "t": 319.83,
+      "side": "vap"
+    },
+    {
+      "s": 5.5737,
+      "t": 315.9,
+      "side": "vap"
+    },
+    {
+      "s": 5.6077,
+      "t": 311.97,
+      "side": "vap"
+    },
+    {
+      "s": 5.6408,
+      "t": 308.03,
+      "side": "vap"
+    },
+    {
+      "s": 5.6732,
+      "t": 304.07,
+      "side": "vap"
+    },
+    {
+      "s": 5.7049,
+      "t": 300.11,
+      "side": "vap"
+    },
+    {
+      "s": 5.7361,
+      "t": 296.14,
+      "side": "vap"
+    },
+    {
+      "s": 5.7668,
+      "t": 292.15,
+      "side": "vap"
+    },
+    {
+      "s": 5.7972,
+      "t": 288.16,
+      "side": "vap"
+    },
+    {
+      "s": 5.8271,
+      "t": 284.15,
+      "side": "vap"
+    },
+    {
+      "s": 5.8568,
+      "t": 280.14,
+      "side": "vap"
+    },
+    {
+      "s": 5.8862,
+      "t": 276.11,
+      "side": "vap"
+    },
+    {
+      "s": 5.9155,
+      "t": 272.08,
+      "side": "vap"
+    },
+    {
+      "s": 5.9446,
+      "t": 268.03,
+      "side": "vap"
+    },
+    {
+      "s": 5.9735,
+      "t": 263.97,
+      "side": "vap"
+    },
+    {
+      "s": 6.0024,
+      "t": 259.9,
+      "side": "vap"
+    },
+    {
+      "s": 6.0313,
+      "t": 255.81,
+      "side": "vap"
+    },
+    {
+      "s": 6.0602,
+      "t": 251.71,
+      "side": "vap"
+    },
+    {
+      "s": 6.0891,
+      "t": 247.6,
+      "side": "vap"
+    },
+    {
+      "s": 6.118,
+      "t": 243.48,
+      "side": "vap"
+    },
+    {
+      "s": 6.1471,
+      "t": 239.35,
+      "side": "vap"
+    },
+    {
+      "s": 6.1764,
+      "t": 235.2,
+      "side": "vap"
+    },
+    {
+      "s": 6.2058,
+      "t": 231.03,
+      "side": "vap"
+    },
+    {
+      "s": 6.2354,
+      "t": 226.85,
+      "side": "vap"
+    },
+    {
+      "s": 6.2652,
+      "t": 222.66,
+      "side": "vap"
+    },
+    {
+      "s": 6.2954,
+      "t": 218.45,
+      "side": "vap"
+    },
+    {
+      "s": 6.3258,
+      "t": 214.22,
+      "side": "vap"
+    },
+    {
+      "s": 6.3566,
+      "t": 209.98,
+      "side": "vap"
+    },
+    {
+      "s": 6.3879,
+      "t": 205.72,
+      "side": "vap"
+    },
+    {
+      "s": 6.4195,
+      "t": 201.45,
+      "side": "vap"
+    },
+    {
+      "s": 6.4516,
+      "t": 197.16,
+      "side": "vap"
+    },
+    {
+      "s": 6.4842,
+      "t": 192.84,
+      "side": "vap"
+    },
+    {
+      "s": 6.5174,
+      "t": 188.51,
+      "side": "vap"
+    },
+    {
+      "s": 6.5513,
+      "t": 184.16,
+      "side": "vap"
+    },
+    {
+      "s": 6.5857,
+      "t": 179.79,
+      "side": "vap"
+    },
+    {
+      "s": 6.6209,
+      "t": 175.4,
+      "side": "vap"
+    },
+    {
+      "s": 6.6568,
+      "t": 170.99,
+      "side": "vap"
+    },
+    {
+      "s": 6.6936,
+      "t": 166.55,
+      "side": "vap"
+    },
+    {
+      "s": 6.7312,
+      "t": 162.09,
+      "side": "vap"
+    },
+    {
+      "s": 6.7698,
+      "t": 157.6,
+      "side": "vap"
+    },
+    {
+      "s": 6.8094,
+      "t": 153.09,
+      "side": "vap"
+    },
+    {
+      "s": 6.8501,
+      "t": 148.55,
+      "side": "vap"
+    },
+    {
+      "s": 6.892,
+      "t": 143.98,
+      "side": "vap"
+    },
+    {
+      "s": 6.9351,
+      "t": 139.39,
+      "side": "vap"
+    },
+    {
+      "s": 6.9795,
+      "t": 134.76,
+      "side": "vap"
+    },
+    {
+      "s": 7.0254,
+      "t": 130.1,
+      "side": "vap"
+    },
+    {
+      "s": 7.0729,
+      "t": 125.4,
+      "side": "vap"
+    },
+    {
+      "s": 7.1221,
+      "t": 120.67,
+      "side": "vap"
+    },
+    {
+      "s": 7.1731,
+      "t": 115.89,
+      "side": "vap"
+    },
+    {
+      "s": 7.226,
+      "t": 111.08,
+      "side": "vap"
+    },
+    {
+      "s": 7.2811,
+      "t": 106.21,
+      "side": "vap"
+    },
+    {
+      "s": 7.3385,
+      "t": 101.3,
+      "side": "vap"
+    },
+    {
+      "s": 7.3985,
+      "t": 96.34,
+      "side": "vap"
+    },
+    {
+      "s": 7.4612,
+      "t": 91.32,
+      "side": "vap"
+    },
+    {
+      "s": 7.527,
+      "t": 86.23,
+      "side": "vap"
+    },
+    {
+      "s": 7.5962,
+      "t": 81.08,
+      "side": "vap"
+    },
+    {
+      "s": 7.6691,
+      "t": 75.85,
+      "side": "vap"
+    },
+    {
+      "s": 7.7462,
+      "t": 70.53,
+      "side": "vap"
+    },
+    {
+      "s": 7.828,
+      "t": 65.11,
+      "side": "vap"
+    },
+    {
+      "s": 7.9151,
+      "t": 59.57,
+      "side": "vap"
+    },
+    {
+      "s": 8.0085,
+      "t": 53.89,
+      "side": "vap"
+    },
+    {
+      "s": 8.1093,
+      "t": 48.03,
+      "side": "vap"
+    },
+    {
+      "s": 8.2192,
+      "t": 41.95,
+      "side": "vap"
+    },
+    {
+      "s": 8.341,
+      "t": 35.55,
+      "side": "vap"
+    },
+    {
+      "s": 8.4804,
+      "t": 28.63,
+      "side": "vap"
+    },
+    {
+      "s": 8.6661,
+      "t": 20.0,
+      "side": "vap"
+    }
+  ],
+  "equipment": [
+    {
+      "tag": "10EKG10/20",
+      "name": "Natural Gas Metering, Filter & PRDS Skid",
+      "discipline": "gas_otsg",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "2x100%",
+      "rated_capacity": "22,000 Nm3/h (~15.8 t/h) per train",
+      "design_p_t": "55->32 bar(a), 35 C",
+      "isolation_valves": "DBB inlet/outlet + cross-tie bypass",
+      "online_maintainable": true,
+      "notes": "Full online filter cartridge and regulator maintenance (peak 14.2 t/h)"
+    },
+    {
+      "tag": "10MBA10/20",
+      "name": "Industrial Gas Turbine Generator (GT-1, GT-2)",
+      "discipline": "gas_otsg",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "N+1",
+      "rated_capacity": "28.0 MWe each (56.0 MWe total)",
+      "design_p_t": "11 kV, exhaust 540 C",
+      "isolation_valves": "Fuel gas DBB + guillotine exhaust damper",
+      "online_maintainable": true,
+      "notes": "Single GT outage covered by CFB + STG fleet"
+    },
+    {
+      "tag": "10HAA10/20",
+      "name": "Drumless Once-Through Steam Generator (OTSG-1, OTSG-2)",
+      "discipline": "gas_otsg",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "N+1",
+      "rated_capacity": "~72 t/h steam each w/ duct burner",
+      "design_p_t": "72 bar(a), 525 C",
+      "isolation_valves": "FW isolation + HP MOV + bypass stack damper",
+      "online_maintainable": true,
+      "notes": "Alloy-825 coils, dry-runnable during inspection"
+    },
+    {
+      "tag": "20HFA10/20",
+      "name": "Coal Storage Silos & Crushers (CS-1, CS-2)",
+      "discipline": "cfb_boiler",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "2x100%",
+      "rated_capacity": "~1,700 t each (~2,008 m3 @ 0.85 t/m3; 8.0 days combined @ 100% coal)",
+      "design_p_t": "Ambient, covered concrete",
+      "isolation_valves": "Diverter gates + dual belt feeders",
+      "online_maintainable": true,
+      "notes": "Separate coal bunker line eliminates fuel blockage outage"
+    },
+    {
+      "tag": "20HFB10",
+      "name": "Biomass Pellet Storage Dome & Hammermills",
+      "discipline": "cfb_boiler",
+      "quantity_installed": 1,
+      "quantity_required": 1,
+      "redundancy": "1+1",
+      "rated_capacity": "~1,920 t usable (~2,960 m3 @ 0.65 t/m3; 3.0 days @ 100% bio / 7.5 days @ 40%)",
+      "design_p_t": "Ambient, dry N2-monitored",
+      "isolation_valves": "Dual screw reclaimers + rotary airlocks",
+      "online_maintainable": true,
+      "notes": "Supports 0-100% biomass energy blend into either CFB"
+    },
+    {
+      "tag": "20HAA10/20",
+      "name": "Multifuel CFB Boiler (CFB-1, CFB-2)",
+      "discipline": "cfb_boiler",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "N+1",
+      "rated_capacity": "65 MWth fuel (~80 t/h steam each)",
+      "design_p_t": "72 bar(a), 525 C",
+      "isolation_valves": "HP MOV DBB + FW control station + flue damper",
+      "online_maintainable": true,
+      "notes": "Limestone SOx capture, SNCR NOx, cyclone, pulse-jet baghouse"
+    },
+    {
+      "tag": "20HLA10/20",
+      "name": "Limestone Silo, Baghouse & Common Twin-Flue Stack",
+      "discipline": "cfb_boiler",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "N+1",
+      "rated_capacity": "PM < 10 mg/Nm3, SO2 >= 92% capture",
+      "design_p_t": "Stack 138 C (min 125 C)",
+      "isolation_valves": "Compartment dampers for online bag change",
+      "online_maintainable": true,
+      "notes": "Independent flue liners let one CFB shut down safely"
+    },
+    {
+      "tag": "30LBA10/20",
+      "name": "Sectionalized HP Ring Steam Header",
+      "discipline": "steam_header",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "Sectionalized Ring",
+      "rated_capacity": "330 t/h header capacity",
+      "design_p_t": "72 bar(a), 525 C",
+      "isolation_valves": "4x MOV bus-tie valves + DBB drains",
+      "online_maintainable": true,
+      "notes": "Isolate any boiler, OTSG, or STG leg without dropping header"
+    },
+    {
+      "tag": "30MAA10/20",
+      "name": "Multistage Extraction-Condensing STG (STG-1, STG-2)",
+      "discipline": "turbine",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "N+1",
+      "rated_capacity": "42.0 MWe each (84.0 MWe total)",
+      "design_p_t": "HP/IP/LP, 11 kV, 0.075 bar exh.",
+      "isolation_valves": "Stop/control valves + extraction NRVs + MOVs",
+      "online_maintainable": true,
+      "notes": "HP-LP bypass allows steam dump if one STG is out for overhaul"
+    },
+    {
+      "tag": "40MAG10/20",
+      "name": "Divided-Waterbox Surface Condenser + Dump Bypass (COND-1/2)",
+      "discipline": "feedwater",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "2x100%",
+      "rated_capacity": "70 MWth cont. / 105 MWth w/ dump sparger",
+      "design_p_t": "0.075 bar(a), Tsat ~40.3 C",
+      "isolation_valves": "4x CW isolation valves per divided box + HP-LP dump PRDS",
+      "online_maintainable": true,
+      "notes": "Clean one tube bundle half online; handles 100.7 MWth in STG-2 outage"
+    },
+    {
+      "tag": "40LCB10/20/30",
+      "name": "Condensate Extraction Pumps (CEP-1/2/3)",
+      "discipline": "feedwater",
+      "quantity_installed": 3,
+      "quantity_required": 2,
+      "redundancy": "3x50%",
+      "rated_capacity": "160 m3/h each, vertical can",
+      "design_p_t": "0.075->10 bar(a)",
+      "isolation_valves": "Suction/discharge MOV + check + drain",
+      "online_maintainable": true,
+      "notes": "2 running + 1 standby/maintenance"
+    },
+    {
+      "tag": "40LCD10/20",
+      "name": "LP Feedwater Heater Train (LP-FWH1 & LP-FWH2)",
+      "discipline": "feedwater",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "2x100%",
+      "rated_capacity": "Tube-and-shell w/ drain cooler",
+      "design_p_t": "0.65 & 2.0 bar ext., ->117 C",
+      "isolation_valves": "3-valve maintenance bypass + ext. MOV",
+      "online_maintainable": true,
+      "notes": "Bypassable online without tripping unit"
+    },
+    {
+      "tag": "40LAA10/20",
+      "name": "Spray-Tray Deaerator & Storage Tank (DA-1, DA-2)",
+      "discipline": "feedwater",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "2x100%",
+      "rated_capacity": "100% flow, 10 min retention each",
+      "design_p_t": "4.2 bar(a), ~145 C",
+      "isolation_valves": "Cross-tied steam/FW/outlet MOVs",
+      "online_maintainable": true,
+      "notes": "Elevated +14 m steel deck for BFP NPSH; inspect one online"
+    },
+    {
+      "tag": "40LAC10/20/30",
+      "name": "VFD Multistage Boiler Feed Pumps (BFP-1/2/3)",
+      "discipline": "feedwater",
+      "quantity_installed": 3,
+      "quantity_required": 2,
+      "redundancy": "3x50%",
+      "rated_capacity": "180 m3/h each, ~0.52 MW shaft (0.8 MWe motor frame)",
+      "design_p_t": "4.2->88 bar(a)",
+      "isolation_valves": "Suction DBB + discharge MOV + ARC valve",
+      "online_maintainable": true,
+      "notes": "2 running + 1 standby/maintenance; minimum-flow recirculation"
+    },
+    {
+      "tag": "40LAD10/20",
+      "name": "HP Feedwater Heater Train (HP-FWH3 & HP-FWH4)",
+      "discipline": "feedwater",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "2x100%",
+      "rated_capacity": "U-tube header type w/ desuperheat",
+      "design_p_t": "9.0 & 19.0 bar ext., ->207 C",
+      "isolation_valves": "3-valve maintenance bypass + ext. NRV",
+      "online_maintainable": true,
+      "notes": "Zero boiler trip during heater tube plug repair"
+    },
+    {
+      "tag": "40GCA10/20",
+      "name": "Water Treatment Plant (RO + EDI + Polisher)",
+      "discipline": "wtp",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "2x100%",
+      "rated_capacity": "2x 30 m3/h demin (peak cycle makeup 4.8 t/h)",
+      "design_p_t": "< 0.1 uS/cm, SiO2 < 20 ppb",
+      "isolation_valves": "Duty/standby skid headers + bypass",
+      "online_maintainable": true,
+      "notes": "Demin boiler makeup only; CT raw makeup (~202 t/h) is a separate line"
+    },
+    {
+      "tag": "50PAC10..60",
+      "name": "Hybrid Wet/Dry Cooling Tower Bank (CT-1..6)",
+      "discipline": "cooling",
+      "quantity_installed": 6,
+      "quantity_required": 5,
+      "redundancy": "N+1",
+      "rated_capacity": "28 MWth/cell (5+1 cells, 140 MWth N+1)",
+      "design_p_t": "CW 35->25 C",
+      "isolation_valves": "Individual cell riser isolation valve",
+      "online_maintainable": true,
+      "notes": "Take any cell offline for fill/fan service at 130.4 MWth peak"
+    },
+    {
+      "tag": "60ABA10/20",
+      "name": "132 kV Double-Bus GIS Switchyard & Metering",
+      "discipline": "electrical",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "2N",
+      "rated_capacity": "\u00b190 MW bidirectional",
+      "design_p_t": "132 kV, 50 Hz",
+      "isolation_valves": "Breaker-and-a-half + bus coupler",
+      "online_maintainable": true,
+      "notes": "Seamless import/export and autonomous islanding"
+    },
+    {
+      "tag": "60BAT10/20",
+      "name": "Grid Intertie Transformers (TX-1, TX-2)",
+      "discipline": "electrical",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "N+1",
+      "rated_capacity": "100 MVA ONAN/ONAF each",
+      "design_p_t": "132/33 kV",
+      "isolation_valves": "HV/LV circuit breakers + earthing switches",
+      "online_maintainable": true,
+      "notes": "Single transformer carries full import or export load"
+    },
+    {
+      "tag": "60BKA10..60",
+      "name": "Black-Start & Critical Aux Generators",
+      "discipline": "electrical",
+      "quantity_installed": 6,
+      "quantity_required": 5,
+      "redundancy": "N+1",
+      "rated_capacity": "3.0 MWe each (18 MWe installed)",
+      "design_p_t": "11 kV HVO/Diesel",
+      "isolation_valves": "Motorized bus-tie & auto-sync",
+      "online_maintainable": true,
+      "notes": "Provides crank power for total dark-site GT1 & WTP restart"
+    },
+    {
+      "tag": "70HDA10..40",
+      "name": "Data Center Halls (DC-H1..H4)",
+      "discipline": "data_center",
+      "quantity_installed": 4,
+      "quantity_required": 4,
+      "redundancy": "2N",
+      "rated_capacity": "60 MW IT (4x15 MW)",
+      "design_p_t": "H1/H2 air; H3/H4 DLC liquid",
+      "isolation_valves": "Dual A/B overhead busways & valve manifolds",
+      "online_maintainable": true,
+      "notes": "Tier III concurrently maintainable power & cooling paths"
+    },
+    {
+      "tag": "70UPS10/20",
+      "name": "2N Static UPS & Li-ion BESS Vaults (Bus A & B)",
+      "discipline": "data_center",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "2N",
+      "rated_capacity": "2x 60 MW / 15 MWh",
+      "design_p_t": "11 kV / 415 V dual-corded",
+      "isolation_valves": "External maintenance bypass switchgear",
+      "online_maintainable": true,
+      "notes": "15 min ride-through at full 60 MW IT critical load"
+    },
+    {
+      "tag": "70KCH10..60",
+      "name": "DC Chillers, Dry Coolers & Liquid-Cooling CDUs",
+      "discipline": "data_center",
+      "quantity_installed": 6,
+      "quantity_required": 5,
+      "redundancy": "N+1",
+      "rated_capacity": "6x 8 MWth air chillers + 22.5 MWth DLC dry coolers",
+      "design_p_t": "CHW 12/20 C; DLC 32/42 C",
+      "isolation_valves": "Ring-header isolation & bypass valves",
+      "online_maintainable": true,
+      "notes": "WHR HX transfers 0.09 MWth actual (1.8 MWth cap) to cycle makeup"
+    },
+    {
+      "tag": "80DCS10/20",
+      "name": "Integrated DCS / EPMS / DCIM Control Room",
+      "discipline": "controls",
+      "quantity_installed": 2,
+      "quantity_required": 1,
+      "redundancy": "2N",
+      "rated_capacity": "Redundant servers + dual fiber rings",
+      "design_p_t": "IEC 61850 / Modbus TCP / OPC-UA",
+      "isolation_valves": "Dual A/B UPS power & hot-swap IO",
+      "online_maintainable": true,
+      "notes": "3-element boiler level, OTSG sliding pressure, auto-islanding"
+    }
+  ],
+  "modes": [
+    {
+      "mode_id": "normal_export",
+      "label": "Normal Export",
+      "description": "All 2 GT+OTSG, 2 CFB boilers (40% biomass), and 2 STGs online exporting surplus to the 132 kV grid.",
+      "maintenance_task": "",
+      "isolated_tags": [],
+      "feasible": true,
+      "gt_fuel_mwth": 153.4246575342466,
+      "duct_fuel_mwth": 44.0,
+      "cfb_coal_mwth": 78.0,
+      "cfb_biomass_mwth": 52.0,
+      "total_fuel_lhv_mwth": 327.4246575342466,
+      "coal_t_h": 10.59622641509434,
+      "biomass_t_h": 10.697142857142858,
+      "gas_t_h": 14.214575342465755,
+      "limestone_t_h": 0.6916098124170457,
+      "ash_t_h": 1.9299633776087366,
+      "fossil_co2_t_h": 64.77832640963413,
+      "biogenic_co2_t_h": 18.030087277138815,
+      "co2_intensity_kg_per_mwh_net": 499.2675607351249,
+      "otsg_steam_kg_s": 39.47626016401603,
+      "cfb_steam_kg_s": 44.175233192595606,
+      "total_hp_steam_kg_s": 83.65149335661164,
+      "steam_dump_kg_s": 0.0,
+      "condensate_kg_s": 71.46830437058857,
+      "makeup_water_kg_s": 1.331840444741827,
+      "blowdown_kg_s": 0.6626284978889341,
+      "cw_flow_kg_s": 3115.497527160064,
+      "cw_makeup_t_h": 201.8842397599721,
+      "otsg_gas_in_c": 767.9300669112886,
+      "otsg_stack_c": 217.5676984331692,
+      "otsg_min_pinch_c": 10.00000000767156,
+      "cfb_stack_c": 138.0,
+      "stg_exhaust_quality": 0.8917936978375929,
+      "condenser_duty_mwth": 130.3524165363771,
+      "condenser_ttd_c": 5.291590331494433,
+      "fw_final_t_c": 206.80586076938278,
+      "da_t_c": 145.37986132957093,
+      "bfp_npsha_m": 12.0,
+      "gt_gen_mw": 56.0,
+      "stg_gen_mw": 81.98971271866601,
+      "gross_gen_mw": 137.989712718666,
+      "plant_aux_mw": 8.242996720826902,
+      "net_gen_mw": 129.7467159978391,
+      "dc_it_mw": 60.0,
+      "dc_cooling_mw": 12.30958296362023,
+      "dc_ups_pdu_loss_mw": 3.123010967623159,
+      "dc_misc_mw": 1.6,
+      "dc_total_mw": 77.03259393124338,
+      "dc_whr_mwth": 0.08915872673279687,
+      "dc_pue": 1.2838765655207232,
+      "grid_import_mw": 0.0,
+      "grid_export_mw": 52.714122066595706,
+      "grid_net_mw": 52.714122066595706,
+      "plant_net_lhv_eff_pct": 39.626434055067584,
+      "mass_residual_kg_s": 0.0,
+      "energy_residual_mw": -2.842170943040401e-14,
+      "elec_residual_mw": 0.0,
+      "streams": {
+        "S01_HP_HDR": {
+          "tag": "S01",
+          "description": "HP Ring Steam Header",
+          "fluid": "Steam",
+          "p_bar": 72.0,
+          "t_c": 525.0,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.8615217209348165,
+          "mass_flow_kg_s": 83.65149335661164,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S02_STG_IN": {
+          "tag": "S02",
+          "description": "STG Stop Valve Inlet",
+          "fluid": "Steam",
+          "p_bar": 70.0,
+          "t_c": 524.1118787134328,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.873883660835025,
+          "mass_flow_kg_s": 82.98228140975874,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S03_STG_EXH": {
+          "tag": "S03",
+          "description": "LP Turbine Exhaust",
+          "fluid": "Wet Steam",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 2313.7943728236164,
+          "s_kj_kgk": 7.419824013419438,
+          "mass_flow_kg_s": 60.691646986924745,
+          "quality": 0.8917936978375929,
+          "phase": "Two phases"
+        },
+        "S04_COND": {
+          "tag": "S04",
+          "description": "Condenser Hotwell",
+          "fluid": "Water",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 168.7596420769365,
+          "s_kj_kgk": 0.5763188293431066,
+          "mass_flow_kg_s": 71.46830437058857,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S05_CEP_OUT": {
+          "tag": "S05",
+          "description": "CEP Discharge",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 40.38821533250808,
+          "h_kj_kg": 170.04197386910667,
+          "s_kj_kgk": 0.5772186985608204,
+          "mass_flow_kg_s": 71.46830437058857,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S06_LPFWH1": {
+          "tag": "S06",
+          "description": "LP-FWH 1 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 84.99302512752627,
+          "h_kj_kg": 356.6562580998104,
+          "s_kj_kgk": 1.1336691574322926,
+          "mass_flow_kg_s": 71.46830437058857,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S07_LPFWH2": {
+          "tag": "S07",
+          "description": "LP-FWH 2 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 117.21154593648885,
+          "h_kj_kg": 492.51934197022973,
+          "s_kj_kgk": 1.4968933639287767,
+          "mass_flow_kg_s": 71.46830437058857,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S08_DA_OUT": {
+          "tag": "S08",
+          "description": "Deaerator Outlet",
+          "fluid": "Sat Water",
+          "p_bar": 4.2,
+          "t_c": 145.37986132957093,
+          "h_kj_kg": 612.3295582079883,
+          "s_kj_kgk": 1.7947580490161013,
+          "mass_flow_kg_s": 84.31412185450057,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S09_BFP_OUT": {
+          "tag": "S09",
+          "description": "BFP Discharge",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 146.75400855733324,
+          "h_kj_kg": 623.5361134576236,
+          "s_kj_kgk": 1.7998318489742318,
+          "mass_flow_kg_s": 84.31412185450057,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S10_HPFWH3": {
+          "tag": "S10",
+          "description": "HP-FWH 3 Outlet",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 172.3578221170128,
+          "h_kj_kg": 733.8739152534671,
+          "s_kj_kgk": 2.054880933856687,
+          "mass_flow_kg_s": 84.31412185450057,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S11_FW_FINAL": {
+          "tag": "S11",
+          "description": "Final Feedwater to OTSG/CFB",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 206.80586076938278,
+          "h_kj_kg": 885.823981005957,
+          "s_kj_kgk": 2.3833440758272215,
+          "mass_flow_kg_s": 84.31412185450057,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S12_BLOWDOWN": {
+          "tag": "S12",
+          "description": "CFB Boiler Blowdown",
+          "fluid": "Sat Water",
+          "p_bar": 74.0,
+          "t_c": 289.6150234758661,
+          "h_kj_kg": 1287.7185070812113,
+          "s_kj_kgk": 3.157185672039799,
+          "mass_flow_kg_s": 0.6626284978889341,
+          "quality": 0.0,
+          "phase": "Liquid"
+        }
+      },
+      "checks": [
+        {
+          "name": "Mass balance residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "kg/s",
+          "detail": ""
+        },
+        {
+          "name": "Steam First-Law residual",
+          "passed": true,
+          "actual": 2.842170943040401e-14,
+          "limit": "< 0.05",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "CFB turndown load",
+          "passed": true,
+          "actual": 100.0,
+          "limit": ">= 25%",
+          "unit": "%",
+          "detail": ""
+        },
+        {
+          "name": "Electrical bus residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "LP exhaust steam quality",
+          "passed": true,
+          "actual": 0.8917936978375929,
+          "limit": ">= 0.88",
+          "unit": "-",
+          "detail": ""
+        },
+        {
+          "name": "Condenser TTD",
+          "passed": true,
+          "actual": 5.291590331494433,
+          "limit": ">= 2.5",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "BFP NPSHa",
+          "passed": true,
+          "actual": 12.0,
+          "limit": ">= 8.5",
+          "unit": "m",
+          "detail": "NPSHr=6.5 m, margin=5.5 m"
+        },
+        {
+          "name": "OTSG min pinch point",
+          "passed": true,
+          "actual": 10.00000000767156,
+          "limit": ">= 10.0",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "OTSG stack temp floor",
+          "passed": true,
+          "actual": 217.5676984331692,
+          "limit": ">= 110",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "CFB stack vs acid dew point",
+          "passed": true,
+          "actual": 138.0,
+          "limit": ">= 125",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "Second-Law turbine entropy",
+          "passed": true,
+          "actual": 0.5459403525844131,
+          "limit": ">= 0.0",
+          "unit": "kJ/kg-K",
+          "detail": ""
+        },
+        {
+          "name": "Grid intertie N+1 transformer",
+          "passed": true,
+          "actual": 55.488549543784956,
+          "limit": "<= 100",
+          "unit": "MVA",
+          "detail": ""
+        },
+        {
+          "name": "Grid import/export MW limit",
+          "passed": true,
+          "actual": 52.714122066595706,
+          "limit": "<= 90",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Data Center power continuity",
+          "passed": true,
+          "actual": 77.03259393124338,
+          "limit": "100% served",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Self-sufficient (no grid import)",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.01",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Zero wasted steam dump",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.05",
+          "unit": "kg/s",
+          "detail": ""
+        }
+      ],
+      "equipment_status": {
+        "10EKG10/20": "RUNNING",
+        "10MBA10": "RUNNING",
+        "10MBA20": "RUNNING",
+        "10HAA10": "RUNNING",
+        "10HAA20": "RUNNING",
+        "20HFA10": "RUNNING",
+        "20HFA20": "RUNNING",
+        "20HFB10": "RUNNING",
+        "20HAA10": "RUNNING",
+        "20HAA20": "RUNNING",
+        "20HLA10": "RUNNING",
+        "20HLA20": "RUNNING",
+        "20HLE10": "RUNNING",
+        "30LBA10/20": "RUNNING",
+        "30MAA10": "RUNNING",
+        "30MAA20": "RUNNING",
+        "40MAG10": "RUNNING",
+        "40MAG20": "RUNNING",
+        "40LAA10": "RUNNING",
+        "40LAA20": "RUNNING",
+        "40LCB10/20/30": "RUNNING",
+        "40LAC10/20/30": "RUNNING",
+        "40LCD10/20": "RUNNING",
+        "40LAD10/20": "RUNNING",
+        "80DCS10/20": "RUNNING",
+        "50PAC10..60": "RUNNING",
+        "40GCA10/20": "RUNNING",
+        "60BKA10..60": "STANDBY",
+        "60ABA10/20": "EXPORTING",
+        "60BAT10": "RUNNING",
+        "60BAT20": "RUNNING",
+        "70HDA10": "RUNNING",
+        "70HDA20": "RUNNING",
+        "70HDA30": "RUNNING",
+        "70HDA40": "RUNNING",
+        "70UPS10": "RUNNING",
+        "70UPS20": "RUNNING",
+        "70KCH10..60": "RUNNING"
+      },
+      "otsg_tq_profile": [
+        {
+          "q_mw": 0.0,
+          "t_water_c": 206.9,
+          "t_gas_c": 217.57,
+          "pinch_c": 10.67
+        },
+        {
+          "q_mw": 2.217,
+          "t_water_c": 231.5,
+          "t_gas_c": 241.5,
+          "pinch_c": 10.0
+        },
+        {
+          "q_mw": 4.434,
+          "t_water_c": 255.13,
+          "t_gas_c": 265.43,
+          "pinch_c": 10.3
+        },
+        {
+          "q_mw": 6.652,
+          "t_water_c": 277.49,
+          "t_gas_c": 289.35,
+          "pinch_c": 11.87
+        },
+        {
+          "q_mw": 8.869,
+          "t_water_c": 292.35,
+          "t_gas_c": 313.28,
+          "pinch_c": 20.93
+        },
+        {
+          "q_mw": 11.086,
+          "t_water_c": 292.35,
+          "t_gas_c": 337.21,
+          "pinch_c": 44.86
+        },
+        {
+          "q_mw": 13.303,
+          "t_water_c": 292.35,
+          "t_gas_c": 361.14,
+          "pinch_c": 68.79
+        },
+        {
+          "q_mw": 15.521,
+          "t_water_c": 292.35,
+          "t_gas_c": 385.07,
+          "pinch_c": 92.72
+        },
+        {
+          "q_mw": 17.738,
+          "t_water_c": 292.35,
+          "t_gas_c": 409.0,
+          "pinch_c": 116.65
+        },
+        {
+          "q_mw": 19.955,
+          "t_water_c": 292.35,
+          "t_gas_c": 432.93,
+          "pinch_c": 140.57
+        },
+        {
+          "q_mw": 22.172,
+          "t_water_c": 292.35,
+          "t_gas_c": 456.86,
+          "pinch_c": 164.5
+        },
+        {
+          "q_mw": 24.39,
+          "t_water_c": 292.35,
+          "t_gas_c": 480.78,
+          "pinch_c": 188.43
+        },
+        {
+          "q_mw": 26.607,
+          "t_water_c": 292.35,
+          "t_gas_c": 504.71,
+          "pinch_c": 212.36
+        },
+        {
+          "q_mw": 28.824,
+          "t_water_c": 292.35,
+          "t_gas_c": 528.64,
+          "pinch_c": 236.29
+        },
+        {
+          "q_mw": 31.041,
+          "t_water_c": 292.35,
+          "t_gas_c": 552.57,
+          "pinch_c": 260.22
+        },
+        {
+          "q_mw": 33.259,
+          "t_water_c": 292.35,
+          "t_gas_c": 576.5,
+          "pinch_c": 284.15
+        },
+        {
+          "q_mw": 35.476,
+          "t_water_c": 292.35,
+          "t_gas_c": 600.43,
+          "pinch_c": 308.08
+        },
+        {
+          "q_mw": 37.693,
+          "t_water_c": 298.41,
+          "t_gas_c": 624.36,
+          "pinch_c": 325.95
+        },
+        {
+          "q_mw": 39.91,
+          "t_water_c": 324.45,
+          "t_gas_c": 648.29,
+          "pinch_c": 323.83
+        },
+        {
+          "q_mw": 42.128,
+          "t_water_c": 357.28,
+          "t_gas_c": 672.21,
+          "pinch_c": 314.94
+        },
+        {
+          "q_mw": 44.345,
+          "t_water_c": 395.38,
+          "t_gas_c": 696.14,
+          "pinch_c": 300.77
+        },
+        {
+          "q_mw": 46.562,
+          "t_water_c": 437.22,
+          "t_gas_c": 720.07,
+          "pinch_c": 282.85
+        },
+        {
+          "q_mw": 48.779,
+          "t_water_c": 481.49,
+          "t_gas_c": 744.0,
+          "pinch_c": 262.51
+        },
+        {
+          "q_mw": 50.997,
+          "t_water_c": 527.2,
+          "t_gas_c": 767.93,
+          "pinch_c": 240.73
+        }
+      ],
+      "ts_curve_points": [
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        },
+        {
+          "label": "CEP Out",
+          "s": 0.5772,
+          "t": 40.39
+        },
+        {
+          "label": "LP-FWH1",
+          "s": 1.1337,
+          "t": 84.99
+        },
+        {
+          "label": "LP-FWH2",
+          "s": 1.4969,
+          "t": 117.21
+        },
+        {
+          "label": "DA Out",
+          "s": 1.7948,
+          "t": 145.38
+        },
+        {
+          "label": "BFP Out",
+          "s": 1.7998,
+          "t": 146.75
+        },
+        {
+          "label": "HP-FWH3",
+          "s": 2.0549,
+          "t": 172.36
+        },
+        {
+          "label": "HP-FWH4",
+          "s": 2.3833,
+          "t": 206.81
+        },
+        {
+          "label": "Boiler Sat Liq",
+          "s": 3.1398,
+          "t": 287.74
+        },
+        {
+          "label": "Boiler Sat Vap",
+          "s": 5.8003,
+          "t": 287.74
+        },
+        {
+          "label": "HP Header",
+          "s": 6.8615,
+          "t": 525.0
+        },
+        {
+          "label": "HP Ext",
+          "s": 6.9785,
+          "t": 348.33
+        },
+        {
+          "label": "IP Ext",
+          "s": 7.0324,
+          "t": 262.62
+        },
+        {
+          "label": "DA Ext",
+          "s": 7.0878,
+          "t": 186.72
+        },
+        {
+          "label": "LP2 Ext",
+          "s": 7.1522,
+          "t": 124.85
+        },
+        {
+          "label": "LP1 Ext",
+          "s": 7.2454,
+          "t": 87.99
+        },
+        {
+          "label": "STG Exhaust",
+          "s": 7.4198,
+          "t": 40.29
+        },
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        }
+      ]
+    },
+    {
+      "mode_id": "maint_gt1_otsg1",
+      "label": "Maint: GT-1 + OTSG-1 Out",
+      "description": "GT-1 and OTSG-1 isolated via DBB valves and exhaust damper for hot-gas-path inspection while plant serves Data Center.",
+      "maintenance_task": "GT-1 hot-gas-path inspection and OTSG-1 Alloy-825 coil borescope",
+      "isolated_tags": [
+        "10MBA10",
+        "10HAA10"
+      ],
+      "feasible": true,
+      "gt_fuel_mwth": 76.7123287671233,
+      "duct_fuel_mwth": 22.0,
+      "cfb_coal_mwth": 78.0,
+      "cfb_biomass_mwth": 52.0,
+      "total_fuel_lhv_mwth": 228.7123287671233,
+      "coal_t_h": 10.59622641509434,
+      "biomass_t_h": 10.697142857142858,
+      "gas_t_h": 7.107287671232878,
+      "limestone_t_h": 0.6916098124170457,
+      "ash_t_h": 1.9299633776087366,
+      "fossil_co2_t_h": 45.29883141776023,
+      "biogenic_co2_t_h": 18.030087277138815,
+      "co2_intensity_kg_per_mwh_net": 542.7413052461037,
+      "otsg_steam_kg_s": 19.738130082008016,
+      "cfb_steam_kg_s": 44.175233192595606,
+      "total_hp_steam_kg_s": 63.913363274603626,
+      "steam_dump_kg_s": 0.0,
+      "condensate_kg_s": 54.73740974250296,
+      "makeup_water_kg_s": 1.1739354040857632,
+      "blowdown_kg_s": 0.6626284978889341,
+      "cw_flow_kg_s": 2378.166844597013,
+      "cw_makeup_t_h": 154.10521152988645,
+      "otsg_gas_in_c": 767.9300669112886,
+      "otsg_stack_c": 217.5676984331692,
+      "otsg_min_pinch_c": 10.00000000767156,
+      "cfb_stack_c": 138.0,
+      "stg_exhaust_quality": 0.8917936978375929,
+      "condenser_duty_mwth": 99.50250077793905,
+      "condenser_ttd_c": 5.291590331494433,
+      "fw_final_t_c": 206.80586076938278,
+      "da_t_c": 145.37986132957093,
+      "bfp_npsha_m": 12.0,
+      "gt_gen_mw": 28.0,
+      "stg_gen_mw": 62.622338781748866,
+      "gross_gen_mw": 90.62233878174887,
+      "plant_aux_mw": 7.159313248397069,
+      "net_gen_mw": 83.4630255333518,
+      "dc_it_mw": 60.0,
+      "dc_cooling_mw": 12.30958296362023,
+      "dc_ups_pdu_loss_mw": 3.123010967623159,
+      "dc_misc_mw": 1.6,
+      "dc_total_mw": 77.03259393124338,
+      "dc_whr_mwth": 0.07858793169111733,
+      "dc_pue": 1.2838765655207232,
+      "grid_import_mw": 0.0,
+      "grid_export_mw": 6.430431602108413,
+      "grid_net_mw": 6.430431602108413,
+      "plant_net_lhv_eff_pct": 36.49257824589531,
+      "mass_residual_kg_s": 0.0,
+      "energy_residual_mw": -5.684341886080802e-14,
+      "elec_residual_mw": 0.0,
+      "streams": {
+        "S01_HP_HDR": {
+          "tag": "S01",
+          "description": "HP Ring Steam Header",
+          "fluid": "Steam",
+          "p_bar": 72.0,
+          "t_c": 525.0,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.8615217209348165,
+          "mass_flow_kg_s": 63.913363274603626,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S02_STG_IN": {
+          "tag": "S02",
+          "description": "STG Stop Valve Inlet",
+          "fluid": "Steam",
+          "p_bar": 70.0,
+          "t_c": 524.1118787134328,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.873883660835025,
+          "mass_flow_kg_s": 63.4020563684068,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S03_STG_EXH": {
+          "tag": "S03",
+          "description": "LP Turbine Exhaust",
+          "fluid": "Wet Steam",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 2313.7943728236164,
+          "s_kj_kgk": 7.419824013419438,
+          "mass_flow_kg_s": 46.32971079411992,
+          "quality": 0.8917936978375929,
+          "phase": "Two phases"
+        },
+        "S04_COND": {
+          "tag": "S04",
+          "description": "Condenser Hotwell",
+          "fluid": "Water",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 168.7596420769365,
+          "s_kj_kgk": 0.5763188293431066,
+          "mass_flow_kg_s": 54.73740974250296,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S05_CEP_OUT": {
+          "tag": "S05",
+          "description": "CEP Discharge",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 40.38821533250808,
+          "h_kj_kg": 170.04197386910667,
+          "s_kj_kgk": 0.5772186985608204,
+          "mass_flow_kg_s": 54.73740974250296,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S06_LPFWH1": {
+          "tag": "S06",
+          "description": "LP-FWH 1 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 84.99302512752627,
+          "h_kj_kg": 356.6562580998104,
+          "s_kj_kgk": 1.1336691574322926,
+          "mass_flow_kg_s": 54.73740974250296,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S07_LPFWH2": {
+          "tag": "S07",
+          "description": "LP-FWH 2 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 117.21154593648885,
+          "h_kj_kg": 492.51934197022973,
+          "s_kj_kgk": 1.4968933639287767,
+          "mass_flow_kg_s": 54.73740974250296,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S08_DA_OUT": {
+          "tag": "S08",
+          "description": "Deaerator Outlet",
+          "fluid": "Sat Water",
+          "p_bar": 4.2,
+          "t_c": 145.37986132957093,
+          "h_kj_kg": 612.3295582079883,
+          "s_kj_kgk": 1.7947580490161013,
+          "mass_flow_kg_s": 64.57599177249256,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S09_BFP_OUT": {
+          "tag": "S09",
+          "description": "BFP Discharge",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 146.75400855733324,
+          "h_kj_kg": 623.5361134576236,
+          "s_kj_kgk": 1.7998318489742318,
+          "mass_flow_kg_s": 64.57599177249256,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S10_HPFWH3": {
+          "tag": "S10",
+          "description": "HP-FWH 3 Outlet",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 172.3578221170128,
+          "h_kj_kg": 733.8739152534671,
+          "s_kj_kgk": 2.054880933856687,
+          "mass_flow_kg_s": 64.57599177249256,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S11_FW_FINAL": {
+          "tag": "S11",
+          "description": "Final Feedwater to OTSG/CFB",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 206.80586076938278,
+          "h_kj_kg": 885.823981005957,
+          "s_kj_kgk": 2.3833440758272215,
+          "mass_flow_kg_s": 64.57599177249256,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S12_BLOWDOWN": {
+          "tag": "S12",
+          "description": "CFB Boiler Blowdown",
+          "fluid": "Sat Water",
+          "p_bar": 74.0,
+          "t_c": 289.6150234758661,
+          "h_kj_kg": 1287.7185070812113,
+          "s_kj_kgk": 3.157185672039799,
+          "mass_flow_kg_s": 0.6626284978889341,
+          "quality": 0.0,
+          "phase": "Liquid"
+        }
+      },
+      "checks": [
+        {
+          "name": "Mass balance residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "kg/s",
+          "detail": ""
+        },
+        {
+          "name": "Steam First-Law residual",
+          "passed": true,
+          "actual": 5.684341886080802e-14,
+          "limit": "< 0.05",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "CFB turndown load",
+          "passed": true,
+          "actual": 100.0,
+          "limit": ">= 25%",
+          "unit": "%",
+          "detail": ""
+        },
+        {
+          "name": "Electrical bus residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "LP exhaust steam quality",
+          "passed": true,
+          "actual": 0.8917936978375929,
+          "limit": ">= 0.88",
+          "unit": "-",
+          "detail": ""
+        },
+        {
+          "name": "Condenser TTD",
+          "passed": true,
+          "actual": 5.291590331494433,
+          "limit": ">= 2.5",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "BFP NPSHa",
+          "passed": true,
+          "actual": 12.0,
+          "limit": ">= 8.5",
+          "unit": "m",
+          "detail": "NPSHr=6.5 m, margin=5.5 m"
+        },
+        {
+          "name": "OTSG min pinch point",
+          "passed": true,
+          "actual": 10.00000000767156,
+          "limit": ">= 10.0",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "OTSG stack temp floor",
+          "passed": true,
+          "actual": 217.5676984331692,
+          "limit": ">= 110",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "CFB stack vs acid dew point",
+          "passed": true,
+          "actual": 138.0,
+          "limit": ">= 125",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "Second-Law turbine entropy",
+          "passed": true,
+          "actual": 0.5459403525844131,
+          "limit": ">= 0.0",
+          "unit": "kJ/kg-K",
+          "detail": ""
+        },
+        {
+          "name": "Grid intertie N+1 transformer",
+          "passed": true,
+          "actual": 6.768875370640435,
+          "limit": "<= 100",
+          "unit": "MVA",
+          "detail": ""
+        },
+        {
+          "name": "Grid import/export MW limit",
+          "passed": true,
+          "actual": 6.430431602108413,
+          "limit": "<= 90",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Data Center power continuity",
+          "passed": true,
+          "actual": 77.03259393124338,
+          "limit": "100% served",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Self-sufficient (no grid import)",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.01",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Zero wasted steam dump",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.05",
+          "unit": "kg/s",
+          "detail": ""
+        }
+      ],
+      "equipment_status": {
+        "10EKG10/20": "RUNNING",
+        "10MBA10": "MAINTENANCE",
+        "10MBA20": "RUNNING",
+        "10HAA10": "MAINTENANCE",
+        "10HAA20": "RUNNING",
+        "20HFA10": "RUNNING",
+        "20HFA20": "RUNNING",
+        "20HFB10": "RUNNING",
+        "20HAA10": "RUNNING",
+        "20HAA20": "RUNNING",
+        "20HLA10": "RUNNING",
+        "20HLA20": "RUNNING",
+        "20HLE10": "RUNNING",
+        "30LBA10/20": "RUNNING",
+        "30MAA10": "RUNNING",
+        "30MAA20": "RUNNING",
+        "40MAG10": "RUNNING",
+        "40MAG20": "RUNNING",
+        "40LAA10": "RUNNING",
+        "40LAA20": "RUNNING",
+        "40LCB10/20/30": "RUNNING",
+        "40LAC10/20/30": "RUNNING",
+        "40LCD10/20": "RUNNING",
+        "40LAD10/20": "RUNNING",
+        "80DCS10/20": "RUNNING",
+        "50PAC10..60": "RUNNING",
+        "40GCA10/20": "RUNNING",
+        "60BKA10..60": "STANDBY",
+        "60ABA10/20": "EXPORTING",
+        "60BAT10": "RUNNING",
+        "60BAT20": "RUNNING",
+        "70HDA10": "RUNNING",
+        "70HDA20": "RUNNING",
+        "70HDA30": "RUNNING",
+        "70HDA40": "RUNNING",
+        "70UPS10": "RUNNING",
+        "70UPS20": "RUNNING",
+        "70KCH10..60": "RUNNING"
+      },
+      "otsg_tq_profile": [
+        {
+          "q_mw": 0.0,
+          "t_water_c": 206.9,
+          "t_gas_c": 217.57,
+          "pinch_c": 10.67
+        },
+        {
+          "q_mw": 2.217,
+          "t_water_c": 231.5,
+          "t_gas_c": 241.5,
+          "pinch_c": 10.0
+        },
+        {
+          "q_mw": 4.434,
+          "t_water_c": 255.13,
+          "t_gas_c": 265.43,
+          "pinch_c": 10.3
+        },
+        {
+          "q_mw": 6.652,
+          "t_water_c": 277.49,
+          "t_gas_c": 289.35,
+          "pinch_c": 11.87
+        },
+        {
+          "q_mw": 8.869,
+          "t_water_c": 292.35,
+          "t_gas_c": 313.28,
+          "pinch_c": 20.93
+        },
+        {
+          "q_mw": 11.086,
+          "t_water_c": 292.35,
+          "t_gas_c": 337.21,
+          "pinch_c": 44.86
+        },
+        {
+          "q_mw": 13.303,
+          "t_water_c": 292.35,
+          "t_gas_c": 361.14,
+          "pinch_c": 68.79
+        },
+        {
+          "q_mw": 15.521,
+          "t_water_c": 292.35,
+          "t_gas_c": 385.07,
+          "pinch_c": 92.72
+        },
+        {
+          "q_mw": 17.738,
+          "t_water_c": 292.35,
+          "t_gas_c": 409.0,
+          "pinch_c": 116.65
+        },
+        {
+          "q_mw": 19.955,
+          "t_water_c": 292.35,
+          "t_gas_c": 432.93,
+          "pinch_c": 140.57
+        },
+        {
+          "q_mw": 22.172,
+          "t_water_c": 292.35,
+          "t_gas_c": 456.86,
+          "pinch_c": 164.5
+        },
+        {
+          "q_mw": 24.39,
+          "t_water_c": 292.35,
+          "t_gas_c": 480.78,
+          "pinch_c": 188.43
+        },
+        {
+          "q_mw": 26.607,
+          "t_water_c": 292.35,
+          "t_gas_c": 504.71,
+          "pinch_c": 212.36
+        },
+        {
+          "q_mw": 28.824,
+          "t_water_c": 292.35,
+          "t_gas_c": 528.64,
+          "pinch_c": 236.29
+        },
+        {
+          "q_mw": 31.041,
+          "t_water_c": 292.35,
+          "t_gas_c": 552.57,
+          "pinch_c": 260.22
+        },
+        {
+          "q_mw": 33.259,
+          "t_water_c": 292.35,
+          "t_gas_c": 576.5,
+          "pinch_c": 284.15
+        },
+        {
+          "q_mw": 35.476,
+          "t_water_c": 292.35,
+          "t_gas_c": 600.43,
+          "pinch_c": 308.08
+        },
+        {
+          "q_mw": 37.693,
+          "t_water_c": 298.41,
+          "t_gas_c": 624.36,
+          "pinch_c": 325.95
+        },
+        {
+          "q_mw": 39.91,
+          "t_water_c": 324.45,
+          "t_gas_c": 648.29,
+          "pinch_c": 323.83
+        },
+        {
+          "q_mw": 42.128,
+          "t_water_c": 357.28,
+          "t_gas_c": 672.21,
+          "pinch_c": 314.94
+        },
+        {
+          "q_mw": 44.345,
+          "t_water_c": 395.38,
+          "t_gas_c": 696.14,
+          "pinch_c": 300.77
+        },
+        {
+          "q_mw": 46.562,
+          "t_water_c": 437.22,
+          "t_gas_c": 720.07,
+          "pinch_c": 282.85
+        },
+        {
+          "q_mw": 48.779,
+          "t_water_c": 481.49,
+          "t_gas_c": 744.0,
+          "pinch_c": 262.51
+        },
+        {
+          "q_mw": 50.997,
+          "t_water_c": 527.2,
+          "t_gas_c": 767.93,
+          "pinch_c": 240.73
+        }
+      ],
+      "ts_curve_points": [
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        },
+        {
+          "label": "CEP Out",
+          "s": 0.5772,
+          "t": 40.39
+        },
+        {
+          "label": "LP-FWH1",
+          "s": 1.1337,
+          "t": 84.99
+        },
+        {
+          "label": "LP-FWH2",
+          "s": 1.4969,
+          "t": 117.21
+        },
+        {
+          "label": "DA Out",
+          "s": 1.7948,
+          "t": 145.38
+        },
+        {
+          "label": "BFP Out",
+          "s": 1.7998,
+          "t": 146.75
+        },
+        {
+          "label": "HP-FWH3",
+          "s": 2.0549,
+          "t": 172.36
+        },
+        {
+          "label": "HP-FWH4",
+          "s": 2.3833,
+          "t": 206.81
+        },
+        {
+          "label": "Boiler Sat Liq",
+          "s": 3.1398,
+          "t": 287.74
+        },
+        {
+          "label": "Boiler Sat Vap",
+          "s": 5.8003,
+          "t": 287.74
+        },
+        {
+          "label": "HP Header",
+          "s": 6.8615,
+          "t": 525.0
+        },
+        {
+          "label": "HP Ext",
+          "s": 6.9785,
+          "t": 348.33
+        },
+        {
+          "label": "IP Ext",
+          "s": 7.0324,
+          "t": 262.62
+        },
+        {
+          "label": "DA Ext",
+          "s": 7.0878,
+          "t": 186.72
+        },
+        {
+          "label": "LP2 Ext",
+          "s": 7.1522,
+          "t": 124.85
+        },
+        {
+          "label": "LP1 Ext",
+          "s": 7.2454,
+          "t": 87.99
+        },
+        {
+          "label": "STG Exhaust",
+          "s": 7.4198,
+          "t": 40.29
+        },
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        }
+      ]
+    },
+    {
+      "mode_id": "maint_cfb2",
+      "label": "Maint: CFB-2 Out",
+      "description": "CFB Boiler 2 isolated for cyclone refractory and baghouse maintenance; GT+OTSG fleet and CFB-1 sustain Data Center.",
+      "maintenance_task": "CFB-2 cyclone refractory repair and pulse-jet bag replacement",
+      "isolated_tags": [
+        "20HAA20",
+        "20HLA20"
+      ],
+      "feasible": true,
+      "gt_fuel_mwth": 153.4246575342466,
+      "duct_fuel_mwth": 44.0,
+      "cfb_coal_mwth": 39.0,
+      "cfb_biomass_mwth": 26.0,
+      "total_fuel_lhv_mwth": 262.4246575342466,
+      "coal_t_h": 5.29811320754717,
+      "biomass_t_h": 5.348571428571429,
+      "gas_t_h": 14.214575342465755,
+      "limestone_t_h": 0.34580490620852283,
+      "ash_t_h": 0.9649816888043683,
+      "fossil_co2_t_h": 51.86865819669096,
+      "biogenic_co2_t_h": 9.015043638569407,
+      "co2_intensity_kg_per_mwh_net": 468.94532416576624,
+      "otsg_steam_kg_s": 39.47626016401603,
+      "cfb_steam_kg_s": 22.087616596297803,
+      "total_hp_steam_kg_s": 61.56387676031383,
+      "steam_dump_kg_s": 0.0,
+      "condensate_kg_s": 52.4650468133799,
+      "makeup_water_kg_s": 0.8238252630269778,
+      "blowdown_kg_s": 0.33131424894446704,
+      "cw_flow_kg_s": 2295.0794461430837,
+      "cw_makeup_t_h": 148.7211481100718,
+      "otsg_gas_in_c": 767.9300669112886,
+      "otsg_stack_c": 217.5676984331692,
+      "otsg_min_pinch_c": 10.00000000767156,
+      "cfb_stack_c": 138.0,
+      "stg_exhaust_quality": 0.8917936978375929,
+      "condenser_duty_mwth": 96.02612402662663,
+      "condenser_ttd_c": 5.291590331494433,
+      "fw_final_t_c": 206.80586076938278,
+      "da_t_c": 145.37986132957093,
+      "bfp_npsha_m": 12.0,
+      "gt_gen_mw": 56.0,
+      "stg_gen_mw": 60.36223029625016,
+      "gross_gen_mw": 116.36223029625016,
+      "plant_aux_mw": 5.755181832843283,
+      "net_gen_mw": 110.60704846340688,
+      "dc_it_mw": 60.0,
+      "dc_cooling_mw": 12.30958296362023,
+      "dc_ups_pdu_loss_mw": 3.123010967623159,
+      "dc_misc_mw": 1.6,
+      "dc_total_mw": 77.03259393124338,
+      "dc_whr_mwth": 0.05515015840807801,
+      "dc_pue": 1.2838765655207232,
+      "grid_import_mw": 0.0,
+      "grid_export_mw": 33.5744545321635,
+      "grid_net_mw": 33.5744545321635,
+      "plant_net_lhv_eff_pct": 42.14811576879836,
+      "mass_residual_kg_s": 0.0,
+      "energy_residual_mw": -1.4210854715202004e-14,
+      "elec_residual_mw": 0.0,
+      "streams": {
+        "S01_HP_HDR": {
+          "tag": "S01",
+          "description": "HP Ring Steam Header",
+          "fluid": "Steam",
+          "p_bar": 72.0,
+          "t_c": 525.0,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.8615217209348165,
+          "mass_flow_kg_s": 61.56387676031383,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S02_STG_IN": {
+          "tag": "S02",
+          "description": "STG Stop Valve Inlet",
+          "fluid": "Steam",
+          "p_bar": 70.0,
+          "t_c": 524.1118787134328,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.873883660835025,
+          "mass_flow_kg_s": 61.07136574623132,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S03_STG_EXH": {
+          "tag": "S03",
+          "description": "LP Turbine Exhaust",
+          "fluid": "Wet Steam",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 2313.7943728236164,
+          "s_kj_kgk": 7.419824013419438,
+          "mass_flow_kg_s": 44.70775968626721,
+          "quality": 0.8917936978375929,
+          "phase": "Two phases"
+        },
+        "S04_COND": {
+          "tag": "S04",
+          "description": "Condenser Hotwell",
+          "fluid": "Water",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 168.7596420769365,
+          "s_kj_kgk": 0.5763188293431066,
+          "mass_flow_kg_s": 52.4650468133799,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S05_CEP_OUT": {
+          "tag": "S05",
+          "description": "CEP Discharge",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 40.38821533250808,
+          "h_kj_kg": 170.04197386910667,
+          "s_kj_kgk": 0.5772186985608204,
+          "mass_flow_kg_s": 52.4650468133799,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S06_LPFWH1": {
+          "tag": "S06",
+          "description": "LP-FWH 1 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 84.99302512752627,
+          "h_kj_kg": 356.6562580998104,
+          "s_kj_kgk": 1.1336691574322926,
+          "mass_flow_kg_s": 52.4650468133799,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S07_LPFWH2": {
+          "tag": "S07",
+          "description": "LP-FWH 2 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 117.21154593648885,
+          "h_kj_kg": 492.51934197022973,
+          "s_kj_kgk": 1.4968933639287767,
+          "mass_flow_kg_s": 52.4650468133799,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S08_DA_OUT": {
+          "tag": "S08",
+          "description": "Deaerator Outlet",
+          "fluid": "Sat Water",
+          "p_bar": 4.2,
+          "t_c": 145.37986132957093,
+          "h_kj_kg": 612.3295582079883,
+          "s_kj_kgk": 1.7947580490161013,
+          "mass_flow_kg_s": 61.8951910092583,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S09_BFP_OUT": {
+          "tag": "S09",
+          "description": "BFP Discharge",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 146.75400855733324,
+          "h_kj_kg": 623.5361134576236,
+          "s_kj_kgk": 1.7998318489742318,
+          "mass_flow_kg_s": 61.8951910092583,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S10_HPFWH3": {
+          "tag": "S10",
+          "description": "HP-FWH 3 Outlet",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 172.3578221170128,
+          "h_kj_kg": 733.8739152534671,
+          "s_kj_kgk": 2.054880933856687,
+          "mass_flow_kg_s": 61.8951910092583,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S11_FW_FINAL": {
+          "tag": "S11",
+          "description": "Final Feedwater to OTSG/CFB",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 206.80586076938278,
+          "h_kj_kg": 885.823981005957,
+          "s_kj_kgk": 2.3833440758272215,
+          "mass_flow_kg_s": 61.8951910092583,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S12_BLOWDOWN": {
+          "tag": "S12",
+          "description": "CFB Boiler Blowdown",
+          "fluid": "Sat Water",
+          "p_bar": 74.0,
+          "t_c": 289.6150234758661,
+          "h_kj_kg": 1287.7185070812113,
+          "s_kj_kgk": 3.157185672039799,
+          "mass_flow_kg_s": 0.33131424894446704,
+          "quality": 0.0,
+          "phase": "Liquid"
+        }
+      },
+      "checks": [
+        {
+          "name": "Mass balance residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "kg/s",
+          "detail": ""
+        },
+        {
+          "name": "Steam First-Law residual",
+          "passed": true,
+          "actual": 1.4210854715202004e-14,
+          "limit": "< 0.05",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "CFB turndown load",
+          "passed": true,
+          "actual": 100.0,
+          "limit": ">= 25%",
+          "unit": "%",
+          "detail": ""
+        },
+        {
+          "name": "Electrical bus residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "LP exhaust steam quality",
+          "passed": true,
+          "actual": 0.8917936978375929,
+          "limit": ">= 0.88",
+          "unit": "-",
+          "detail": ""
+        },
+        {
+          "name": "Condenser TTD",
+          "passed": true,
+          "actual": 5.291590331494433,
+          "limit": ">= 2.5",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "BFP NPSHa",
+          "passed": true,
+          "actual": 12.0,
+          "limit": ">= 8.5",
+          "unit": "m",
+          "detail": "NPSHr=6.5 m, margin=5.5 m"
+        },
+        {
+          "name": "OTSG min pinch point",
+          "passed": true,
+          "actual": 10.00000000767156,
+          "limit": ">= 10.0",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "OTSG stack temp floor",
+          "passed": true,
+          "actual": 217.5676984331692,
+          "limit": ">= 110",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "CFB stack vs acid dew point",
+          "passed": true,
+          "actual": 138.0,
+          "limit": ">= 125",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "Second-Law turbine entropy",
+          "passed": true,
+          "actual": 0.5459403525844131,
+          "limit": ">= 0.0",
+          "unit": "kJ/kg-K",
+          "detail": ""
+        },
+        {
+          "name": "Grid intertie N+1 transformer",
+          "passed": true,
+          "actual": 35.3415310864879,
+          "limit": "<= 100",
+          "unit": "MVA",
+          "detail": ""
+        },
+        {
+          "name": "Grid import/export MW limit",
+          "passed": true,
+          "actual": 33.5744545321635,
+          "limit": "<= 90",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Data Center power continuity",
+          "passed": true,
+          "actual": 77.03259393124338,
+          "limit": "100% served",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Self-sufficient (no grid import)",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.01",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Zero wasted steam dump",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.05",
+          "unit": "kg/s",
+          "detail": ""
+        }
+      ],
+      "equipment_status": {
+        "10EKG10/20": "RUNNING",
+        "10MBA10": "RUNNING",
+        "10MBA20": "RUNNING",
+        "10HAA10": "RUNNING",
+        "10HAA20": "RUNNING",
+        "20HFA10": "RUNNING",
+        "20HFA20": "RUNNING",
+        "20HFB10": "RUNNING",
+        "20HAA10": "RUNNING",
+        "20HAA20": "MAINTENANCE",
+        "20HLA10": "RUNNING",
+        "20HLA20": "MAINTENANCE",
+        "20HLE10": "RUNNING",
+        "30LBA10/20": "RUNNING",
+        "30MAA10": "RUNNING",
+        "30MAA20": "RUNNING",
+        "40MAG10": "RUNNING",
+        "40MAG20": "RUNNING",
+        "40LAA10": "RUNNING",
+        "40LAA20": "RUNNING",
+        "40LCB10/20/30": "RUNNING",
+        "40LAC10/20/30": "RUNNING",
+        "40LCD10/20": "RUNNING",
+        "40LAD10/20": "RUNNING",
+        "80DCS10/20": "RUNNING",
+        "50PAC10..60": "RUNNING",
+        "40GCA10/20": "RUNNING",
+        "60BKA10..60": "STANDBY",
+        "60ABA10/20": "EXPORTING",
+        "60BAT10": "RUNNING",
+        "60BAT20": "RUNNING",
+        "70HDA10": "RUNNING",
+        "70HDA20": "RUNNING",
+        "70HDA30": "RUNNING",
+        "70HDA40": "RUNNING",
+        "70UPS10": "RUNNING",
+        "70UPS20": "RUNNING",
+        "70KCH10..60": "RUNNING"
+      },
+      "otsg_tq_profile": [
+        {
+          "q_mw": 0.0,
+          "t_water_c": 206.9,
+          "t_gas_c": 217.57,
+          "pinch_c": 10.67
+        },
+        {
+          "q_mw": 2.217,
+          "t_water_c": 231.5,
+          "t_gas_c": 241.5,
+          "pinch_c": 10.0
+        },
+        {
+          "q_mw": 4.434,
+          "t_water_c": 255.13,
+          "t_gas_c": 265.43,
+          "pinch_c": 10.3
+        },
+        {
+          "q_mw": 6.652,
+          "t_water_c": 277.49,
+          "t_gas_c": 289.35,
+          "pinch_c": 11.87
+        },
+        {
+          "q_mw": 8.869,
+          "t_water_c": 292.35,
+          "t_gas_c": 313.28,
+          "pinch_c": 20.93
+        },
+        {
+          "q_mw": 11.086,
+          "t_water_c": 292.35,
+          "t_gas_c": 337.21,
+          "pinch_c": 44.86
+        },
+        {
+          "q_mw": 13.303,
+          "t_water_c": 292.35,
+          "t_gas_c": 361.14,
+          "pinch_c": 68.79
+        },
+        {
+          "q_mw": 15.521,
+          "t_water_c": 292.35,
+          "t_gas_c": 385.07,
+          "pinch_c": 92.72
+        },
+        {
+          "q_mw": 17.738,
+          "t_water_c": 292.35,
+          "t_gas_c": 409.0,
+          "pinch_c": 116.65
+        },
+        {
+          "q_mw": 19.955,
+          "t_water_c": 292.35,
+          "t_gas_c": 432.93,
+          "pinch_c": 140.57
+        },
+        {
+          "q_mw": 22.172,
+          "t_water_c": 292.35,
+          "t_gas_c": 456.86,
+          "pinch_c": 164.5
+        },
+        {
+          "q_mw": 24.39,
+          "t_water_c": 292.35,
+          "t_gas_c": 480.78,
+          "pinch_c": 188.43
+        },
+        {
+          "q_mw": 26.607,
+          "t_water_c": 292.35,
+          "t_gas_c": 504.71,
+          "pinch_c": 212.36
+        },
+        {
+          "q_mw": 28.824,
+          "t_water_c": 292.35,
+          "t_gas_c": 528.64,
+          "pinch_c": 236.29
+        },
+        {
+          "q_mw": 31.041,
+          "t_water_c": 292.35,
+          "t_gas_c": 552.57,
+          "pinch_c": 260.22
+        },
+        {
+          "q_mw": 33.259,
+          "t_water_c": 292.35,
+          "t_gas_c": 576.5,
+          "pinch_c": 284.15
+        },
+        {
+          "q_mw": 35.476,
+          "t_water_c": 292.35,
+          "t_gas_c": 600.43,
+          "pinch_c": 308.08
+        },
+        {
+          "q_mw": 37.693,
+          "t_water_c": 298.41,
+          "t_gas_c": 624.36,
+          "pinch_c": 325.95
+        },
+        {
+          "q_mw": 39.91,
+          "t_water_c": 324.45,
+          "t_gas_c": 648.29,
+          "pinch_c": 323.83
+        },
+        {
+          "q_mw": 42.128,
+          "t_water_c": 357.28,
+          "t_gas_c": 672.21,
+          "pinch_c": 314.94
+        },
+        {
+          "q_mw": 44.345,
+          "t_water_c": 395.38,
+          "t_gas_c": 696.14,
+          "pinch_c": 300.77
+        },
+        {
+          "q_mw": 46.562,
+          "t_water_c": 437.22,
+          "t_gas_c": 720.07,
+          "pinch_c": 282.85
+        },
+        {
+          "q_mw": 48.779,
+          "t_water_c": 481.49,
+          "t_gas_c": 744.0,
+          "pinch_c": 262.51
+        },
+        {
+          "q_mw": 50.997,
+          "t_water_c": 527.2,
+          "t_gas_c": 767.93,
+          "pinch_c": 240.73
+        }
+      ],
+      "ts_curve_points": [
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        },
+        {
+          "label": "CEP Out",
+          "s": 0.5772,
+          "t": 40.39
+        },
+        {
+          "label": "LP-FWH1",
+          "s": 1.1337,
+          "t": 84.99
+        },
+        {
+          "label": "LP-FWH2",
+          "s": 1.4969,
+          "t": 117.21
+        },
+        {
+          "label": "DA Out",
+          "s": 1.7948,
+          "t": 145.38
+        },
+        {
+          "label": "BFP Out",
+          "s": 1.7998,
+          "t": 146.75
+        },
+        {
+          "label": "HP-FWH3",
+          "s": 2.0549,
+          "t": 172.36
+        },
+        {
+          "label": "HP-FWH4",
+          "s": 2.3833,
+          "t": 206.81
+        },
+        {
+          "label": "Boiler Sat Liq",
+          "s": 3.1398,
+          "t": 287.74
+        },
+        {
+          "label": "Boiler Sat Vap",
+          "s": 5.8003,
+          "t": 287.74
+        },
+        {
+          "label": "HP Header",
+          "s": 6.8615,
+          "t": 525.0
+        },
+        {
+          "label": "HP Ext",
+          "s": 6.9785,
+          "t": 348.33
+        },
+        {
+          "label": "IP Ext",
+          "s": 7.0324,
+          "t": 262.62
+        },
+        {
+          "label": "DA Ext",
+          "s": 7.0878,
+          "t": 186.72
+        },
+        {
+          "label": "LP2 Ext",
+          "s": 7.1522,
+          "t": 124.85
+        },
+        {
+          "label": "LP1 Ext",
+          "s": 7.2454,
+          "t": 87.99
+        },
+        {
+          "label": "STG Exhaust",
+          "s": 7.4198,
+          "t": 40.29
+        },
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        }
+      ]
+    },
+    {
+      "mode_id": "maint_stg2",
+      "label": "Maint: STG-2 Out",
+      "description": "STG-2 and Condenser-2 isolated for bearing/blade overhaul; STG-1 runs up to 42 MWe with excess steam dumped via bypass.",
+      "maintenance_task": "STG-2 LP rotor overhaul and Condenser-2 titanium tube eddy-current test",
+      "isolated_tags": [
+        "30MAA20",
+        "40MAG20"
+      ],
+      "feasible": true,
+      "gt_fuel_mwth": 153.4246575342466,
+      "duct_fuel_mwth": 0.0,
+      "cfb_coal_mwth": 62.4,
+      "cfb_biomass_mwth": 41.6,
+      "total_fuel_lhv_mwth": 257.4246575342466,
+      "coal_t_h": 8.47698113207547,
+      "biomass_t_h": 8.557714285714287,
+      "gas_t_h": 11.046575342465756,
+      "limestone_t_h": 0.5532878499336364,
+      "ash_t_h": 1.5439707020869888,
+      "fossil_co2_t_h": 50.93167562266682,
+      "biogenic_co2_t_h": 14.424069821711054,
+      "co2_intensity_kg_per_mwh_net": 561.8635180626383,
+      "otsg_steam_kg_s": 20.634554747659656,
+      "cfb_steam_kg_s": 35.34018655407649,
+      "total_hp_steam_kg_s": 55.974741301736145,
+      "steam_dump_kg_s": 11.733324706105186,
+      "condensate_kg_s": 47.89595512272155,
+      "makeup_water_kg_s": 0.9779007287250364,
+      "blowdown_kg_s": 0.5301027983111473,
+      "cw_flow_kg_s": 2407.579293102147,
+      "cw_makeup_t_h": 156.01113819301912,
+      "otsg_gas_in_c": 540.0,
+      "otsg_stack_c": 252.3212184682779,
+      "otsg_min_pinch_c": 10.000000005164736,
+      "cfb_stack_c": 138.0,
+      "stg_exhaust_quality": 0.8917936978375929,
+      "condenser_duty_mwth": 100.73311762339384,
+      "condenser_ttd_c": 5.291590331494433,
+      "fw_final_t_c": 206.80586076938278,
+      "da_t_c": 145.37986132957093,
+      "bfp_npsha_m": 12.0,
+      "gt_gen_mw": 56.0,
+      "stg_gen_mw": 41.62987610724974,
+      "gross_gen_mw": 97.62987610724974,
+      "plant_aux_mw": 6.982104922026065,
+      "net_gen_mw": 90.64777118522368,
+      "dc_it_mw": 60.0,
+      "dc_cooling_mw": 12.30958296362023,
+      "dc_ups_pdu_loss_mw": 3.123010967623159,
+      "dc_misc_mw": 1.6,
+      "dc_total_mw": 77.03259393124338,
+      "dc_whr_mwth": 0.06546458638376884,
+      "dc_pue": 1.2838765655207232,
+      "grid_import_mw": 0.0,
+      "grid_export_mw": 13.615177253980292,
+      "grid_net_mw": 13.615177253980292,
+      "plant_net_lhv_eff_pct": 35.21332107557114,
+      "mass_residual_kg_s": 0.0,
+      "energy_residual_mw": -4.973799150320701e-14,
+      "elec_residual_mw": 0.0,
+      "streams": {
+        "S01_HP_HDR": {
+          "tag": "S01",
+          "description": "HP Ring Steam Header",
+          "fluid": "Steam",
+          "p_bar": 72.0,
+          "t_c": 525.0,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.8615217209348165,
+          "mass_flow_kg_s": 55.974741301736145,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S02_STG_IN": {
+          "tag": "S02",
+          "description": "STG Stop Valve Inlet",
+          "fluid": "Steam",
+          "p_bar": 70.0,
+          "t_c": 524.1118787134328,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.873883660835025,
+          "mass_flow_kg_s": 43.79361866521707,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S03_STG_EXH": {
+          "tag": "S03",
+          "description": "LP Turbine Exhaust",
+          "fluid": "Wet Steam",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 2313.7943728236164,
+          "s_kj_kgk": 7.419824013419438,
+          "mass_flow_kg_s": 28.85509122461905,
+          "quality": 0.8917936978375929,
+          "phase": "Two phases"
+        },
+        "S04_COND": {
+          "tag": "S04",
+          "description": "Condenser Hotwell",
+          "fluid": "Water",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 168.7596420769365,
+          "s_kj_kgk": 0.5763188293431066,
+          "mass_flow_kg_s": 47.89595512272155,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S05_CEP_OUT": {
+          "tag": "S05",
+          "description": "CEP Discharge",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 40.38821533250808,
+          "h_kj_kg": 170.04197386910667,
+          "s_kj_kgk": 0.5772186985608204,
+          "mass_flow_kg_s": 47.89595512272155,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S06_LPFWH1": {
+          "tag": "S06",
+          "description": "LP-FWH 1 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 84.99302512752627,
+          "h_kj_kg": 356.6562580998104,
+          "s_kj_kgk": 1.1336691574322926,
+          "mass_flow_kg_s": 47.89595512272155,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S07_LPFWH2": {
+          "tag": "S07",
+          "description": "LP-FWH 2 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 117.21154593648885,
+          "h_kj_kg": 492.51934197022973,
+          "s_kj_kgk": 1.4968933639287767,
+          "mass_flow_kg_s": 47.89595512272155,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S08_DA_OUT": {
+          "tag": "S08",
+          "description": "Deaerator Outlet",
+          "fluid": "Sat Water",
+          "p_bar": 4.2,
+          "t_c": 145.37986132957093,
+          "h_kj_kg": 612.3295582079883,
+          "s_kj_kgk": 1.7947580490161013,
+          "mass_flow_kg_s": 56.50484410004729,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S09_BFP_OUT": {
+          "tag": "S09",
+          "description": "BFP Discharge",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 146.75400855733324,
+          "h_kj_kg": 623.5361134576236,
+          "s_kj_kgk": 1.7998318489742318,
+          "mass_flow_kg_s": 56.50484410004729,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S10_HPFWH3": {
+          "tag": "S10",
+          "description": "HP-FWH 3 Outlet",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 172.3578221170128,
+          "h_kj_kg": 733.8739152534671,
+          "s_kj_kgk": 2.054880933856687,
+          "mass_flow_kg_s": 56.50484410004729,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S11_FW_FINAL": {
+          "tag": "S11",
+          "description": "Final Feedwater to OTSG/CFB",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 206.80586076938278,
+          "h_kj_kg": 885.823981005957,
+          "s_kj_kgk": 2.3833440758272215,
+          "mass_flow_kg_s": 56.50484410004729,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S12_BLOWDOWN": {
+          "tag": "S12",
+          "description": "CFB Boiler Blowdown",
+          "fluid": "Sat Water",
+          "p_bar": 74.0,
+          "t_c": 289.6150234758661,
+          "h_kj_kg": 1287.7185070812113,
+          "s_kj_kgk": 3.157185672039799,
+          "mass_flow_kg_s": 0.5301027983111473,
+          "quality": 0.0,
+          "phase": "Liquid"
+        }
+      },
+      "checks": [
+        {
+          "name": "Mass balance residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "kg/s",
+          "detail": ""
+        },
+        {
+          "name": "Steam First-Law residual",
+          "passed": true,
+          "actual": 4.973799150320701e-14,
+          "limit": "< 0.05",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "CFB turndown load",
+          "passed": true,
+          "actual": 80.0,
+          "limit": ">= 25%",
+          "unit": "%",
+          "detail": ""
+        },
+        {
+          "name": "Electrical bus residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "LP exhaust steam quality",
+          "passed": true,
+          "actual": 0.8917936978375929,
+          "limit": ">= 0.88",
+          "unit": "-",
+          "detail": ""
+        },
+        {
+          "name": "Condenser TTD",
+          "passed": true,
+          "actual": 5.291590331494433,
+          "limit": ">= 2.5",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "BFP NPSHa",
+          "passed": true,
+          "actual": 12.0,
+          "limit": ">= 8.5",
+          "unit": "m",
+          "detail": "NPSHr=6.5 m, margin=5.5 m"
+        },
+        {
+          "name": "OTSG min pinch point",
+          "passed": true,
+          "actual": 10.000000005164736,
+          "limit": ">= 10.0",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "OTSG stack temp floor",
+          "passed": true,
+          "actual": 252.3212184682779,
+          "limit": ">= 110",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "CFB stack vs acid dew point",
+          "passed": true,
+          "actual": 138.0,
+          "limit": ">= 125",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "Second-Law turbine entropy",
+          "passed": true,
+          "actual": 0.5459403525844131,
+          "limit": ">= 0.0",
+          "unit": "kJ/kg-K",
+          "detail": ""
+        },
+        {
+          "name": "Grid intertie N+1 transformer",
+          "passed": true,
+          "actual": 14.331765530505571,
+          "limit": "<= 100",
+          "unit": "MVA",
+          "detail": ""
+        },
+        {
+          "name": "Grid import/export MW limit",
+          "passed": true,
+          "actual": 13.615177253980292,
+          "limit": "<= 90",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Data Center power continuity",
+          "passed": true,
+          "actual": 77.03259393124338,
+          "limit": "100% served",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Self-sufficient (no grid import)",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.01",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Bypass dump steam flow",
+          "passed": true,
+          "actual": 11.733324706105186,
+          "limit": "dump condenser",
+          "unit": "kg/s",
+          "detail": ""
+        }
+      ],
+      "equipment_status": {
+        "10EKG10/20": "RUNNING",
+        "10MBA10": "RUNNING",
+        "10MBA20": "RUNNING",
+        "10HAA10": "RUNNING",
+        "10HAA20": "RUNNING",
+        "20HFA10": "RUNNING",
+        "20HFA20": "RUNNING",
+        "20HFB10": "RUNNING",
+        "20HAA10": "RUNNING",
+        "20HAA20": "RUNNING",
+        "20HLA10": "RUNNING",
+        "20HLA20": "RUNNING",
+        "20HLE10": "RUNNING",
+        "30LBA10/20": "RUNNING",
+        "30MAA10": "RUNNING",
+        "30MAA20": "MAINTENANCE",
+        "40MAG10": "RUNNING",
+        "40MAG20": "MAINTENANCE",
+        "40LAA10": "RUNNING",
+        "40LAA20": "RUNNING",
+        "40LCB10/20/30": "RUNNING",
+        "40LAC10/20/30": "RUNNING",
+        "40LCD10/20": "RUNNING",
+        "40LAD10/20": "RUNNING",
+        "80DCS10/20": "RUNNING",
+        "50PAC10..60": "RUNNING",
+        "40GCA10/20": "RUNNING",
+        "60BKA10..60": "STANDBY",
+        "60ABA10/20": "EXPORTING",
+        "60BAT10": "RUNNING",
+        "60BAT20": "RUNNING",
+        "70HDA10": "RUNNING",
+        "70HDA20": "RUNNING",
+        "70HDA30": "RUNNING",
+        "70HDA40": "RUNNING",
+        "70UPS10": "RUNNING",
+        "70UPS20": "RUNNING",
+        "70KCH10..60": "RUNNING"
+      },
+      "otsg_tq_profile": [
+        {
+          "q_mw": 0.0,
+          "t_water_c": 206.9,
+          "t_gas_c": 252.32,
+          "pinch_c": 45.42
+        },
+        {
+          "q_mw": 1.159,
+          "t_water_c": 231.5,
+          "t_gas_c": 264.83,
+          "pinch_c": 33.33
+        },
+        {
+          "q_mw": 2.318,
+          "t_water_c": 255.13,
+          "t_gas_c": 277.34,
+          "pinch_c": 22.21
+        },
+        {
+          "q_mw": 3.477,
+          "t_water_c": 277.49,
+          "t_gas_c": 289.84,
+          "pinch_c": 12.36
+        },
+        {
+          "q_mw": 4.636,
+          "t_water_c": 292.35,
+          "t_gas_c": 302.35,
+          "pinch_c": 10.0
+        },
+        {
+          "q_mw": 5.795,
+          "t_water_c": 292.35,
+          "t_gas_c": 314.86,
+          "pinch_c": 22.51
+        },
+        {
+          "q_mw": 6.954,
+          "t_water_c": 292.35,
+          "t_gas_c": 327.37,
+          "pinch_c": 35.02
+        },
+        {
+          "q_mw": 8.113,
+          "t_water_c": 292.35,
+          "t_gas_c": 339.88,
+          "pinch_c": 47.52
+        },
+        {
+          "q_mw": 9.272,
+          "t_water_c": 292.35,
+          "t_gas_c": 352.38,
+          "pinch_c": 60.03
+        },
+        {
+          "q_mw": 10.431,
+          "t_water_c": 292.35,
+          "t_gas_c": 364.89,
+          "pinch_c": 72.54
+        },
+        {
+          "q_mw": 11.59,
+          "t_water_c": 292.35,
+          "t_gas_c": 377.4,
+          "pinch_c": 85.05
+        },
+        {
+          "q_mw": 12.749,
+          "t_water_c": 292.35,
+          "t_gas_c": 389.91,
+          "pinch_c": 97.55
+        },
+        {
+          "q_mw": 13.908,
+          "t_water_c": 292.35,
+          "t_gas_c": 402.41,
+          "pinch_c": 110.06
+        },
+        {
+          "q_mw": 15.067,
+          "t_water_c": 292.35,
+          "t_gas_c": 414.92,
+          "pinch_c": 122.57
+        },
+        {
+          "q_mw": 16.226,
+          "t_water_c": 292.35,
+          "t_gas_c": 427.43,
+          "pinch_c": 135.08
+        },
+        {
+          "q_mw": 17.385,
+          "t_water_c": 292.35,
+          "t_gas_c": 439.94,
+          "pinch_c": 147.59
+        },
+        {
+          "q_mw": 18.544,
+          "t_water_c": 292.35,
+          "t_gas_c": 452.45,
+          "pinch_c": 160.09
+        },
+        {
+          "q_mw": 19.702,
+          "t_water_c": 298.41,
+          "t_gas_c": 464.95,
+          "pinch_c": 166.54
+        },
+        {
+          "q_mw": 20.861,
+          "t_water_c": 324.45,
+          "t_gas_c": 477.46,
+          "pinch_c": 153.01
+        },
+        {
+          "q_mw": 22.02,
+          "t_water_c": 357.28,
+          "t_gas_c": 489.97,
+          "pinch_c": 132.69
+        },
+        {
+          "q_mw": 23.179,
+          "t_water_c": 395.38,
+          "t_gas_c": 502.48,
+          "pinch_c": 107.1
+        },
+        {
+          "q_mw": 24.338,
+          "t_water_c": 437.22,
+          "t_gas_c": 514.98,
+          "pinch_c": 77.76
+        },
+        {
+          "q_mw": 25.497,
+          "t_water_c": 481.49,
+          "t_gas_c": 527.49,
+          "pinch_c": 46.0
+        },
+        {
+          "q_mw": 26.656,
+          "t_water_c": 527.2,
+          "t_gas_c": 540.0,
+          "pinch_c": 12.8
+        }
+      ],
+      "ts_curve_points": [
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        },
+        {
+          "label": "CEP Out",
+          "s": 0.5772,
+          "t": 40.39
+        },
+        {
+          "label": "LP-FWH1",
+          "s": 1.1337,
+          "t": 84.99
+        },
+        {
+          "label": "LP-FWH2",
+          "s": 1.4969,
+          "t": 117.21
+        },
+        {
+          "label": "DA Out",
+          "s": 1.7948,
+          "t": 145.38
+        },
+        {
+          "label": "BFP Out",
+          "s": 1.7998,
+          "t": 146.75
+        },
+        {
+          "label": "HP-FWH3",
+          "s": 2.0549,
+          "t": 172.36
+        },
+        {
+          "label": "HP-FWH4",
+          "s": 2.3833,
+          "t": 206.81
+        },
+        {
+          "label": "Boiler Sat Liq",
+          "s": 3.1398,
+          "t": 287.74
+        },
+        {
+          "label": "Boiler Sat Vap",
+          "s": 5.8003,
+          "t": 287.74
+        },
+        {
+          "label": "HP Header",
+          "s": 6.8615,
+          "t": 525.0
+        },
+        {
+          "label": "HP Ext",
+          "s": 6.9785,
+          "t": 348.33
+        },
+        {
+          "label": "IP Ext",
+          "s": 7.0324,
+          "t": 262.62
+        },
+        {
+          "label": "DA Ext",
+          "s": 7.0878,
+          "t": 186.72
+        },
+        {
+          "label": "LP2 Ext",
+          "s": 7.1522,
+          "t": 124.85
+        },
+        {
+          "label": "LP1 Ext",
+          "s": 7.2454,
+          "t": 87.99
+        },
+        {
+          "label": "STG Exhaust",
+          "s": 7.4198,
+          "t": 40.29
+        },
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        }
+      ]
+    },
+    {
+      "mode_id": "maint_fw_string_b",
+      "label": "Maint: Feedwater String B",
+      "description": "Deaerator-2, BFP-3, CEP-3, and HP-FWH String B isolated online; redundant A/standby trains keep full output.",
+      "maintenance_task": "DA-2 internal tray inspection, BFP-3 mechanical seal swap, HP-FWH-B tube plugging",
+      "isolated_tags": [
+        "40LAA20",
+        "40LAC30",
+        "40LCB30",
+        "40LAD20"
+      ],
+      "feasible": true,
+      "gt_fuel_mwth": 153.4246575342466,
+      "duct_fuel_mwth": 44.0,
+      "cfb_coal_mwth": 78.0,
+      "cfb_biomass_mwth": 52.0,
+      "total_fuel_lhv_mwth": 327.4246575342466,
+      "coal_t_h": 10.59622641509434,
+      "biomass_t_h": 10.697142857142858,
+      "gas_t_h": 14.214575342465755,
+      "limestone_t_h": 0.6916098124170457,
+      "ash_t_h": 1.9299633776087366,
+      "fossil_co2_t_h": 64.77832640963413,
+      "biogenic_co2_t_h": 18.030087277138815,
+      "co2_intensity_kg_per_mwh_net": 499.2675607351249,
+      "otsg_steam_kg_s": 39.47626016401603,
+      "cfb_steam_kg_s": 44.175233192595606,
+      "total_hp_steam_kg_s": 83.65149335661164,
+      "steam_dump_kg_s": 0.0,
+      "condensate_kg_s": 71.46830437058857,
+      "makeup_water_kg_s": 1.331840444741827,
+      "blowdown_kg_s": 0.6626284978889341,
+      "cw_flow_kg_s": 3115.497527160064,
+      "cw_makeup_t_h": 201.8842397599721,
+      "otsg_gas_in_c": 767.9300669112886,
+      "otsg_stack_c": 217.5676984331692,
+      "otsg_min_pinch_c": 10.00000000767156,
+      "cfb_stack_c": 138.0,
+      "stg_exhaust_quality": 0.8917936978375929,
+      "condenser_duty_mwth": 130.3524165363771,
+      "condenser_ttd_c": 5.291590331494433,
+      "fw_final_t_c": 206.80586076938278,
+      "da_t_c": 145.37986132957093,
+      "bfp_npsha_m": 12.0,
+      "gt_gen_mw": 56.0,
+      "stg_gen_mw": 81.98971271866601,
+      "gross_gen_mw": 137.989712718666,
+      "plant_aux_mw": 8.242996720826902,
+      "net_gen_mw": 129.7467159978391,
+      "dc_it_mw": 60.0,
+      "dc_cooling_mw": 12.30958296362023,
+      "dc_ups_pdu_loss_mw": 3.123010967623159,
+      "dc_misc_mw": 1.6,
+      "dc_total_mw": 77.03259393124338,
+      "dc_whr_mwth": 0.08915872673279687,
+      "dc_pue": 1.2838765655207232,
+      "grid_import_mw": 0.0,
+      "grid_export_mw": 52.714122066595706,
+      "grid_net_mw": 52.714122066595706,
+      "plant_net_lhv_eff_pct": 39.626434055067584,
+      "mass_residual_kg_s": 0.0,
+      "energy_residual_mw": -2.842170943040401e-14,
+      "elec_residual_mw": 0.0,
+      "streams": {
+        "S01_HP_HDR": {
+          "tag": "S01",
+          "description": "HP Ring Steam Header",
+          "fluid": "Steam",
+          "p_bar": 72.0,
+          "t_c": 525.0,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.8615217209348165,
+          "mass_flow_kg_s": 83.65149335661164,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S02_STG_IN": {
+          "tag": "S02",
+          "description": "STG Stop Valve Inlet",
+          "fluid": "Steam",
+          "p_bar": 70.0,
+          "t_c": 524.1118787134328,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.873883660835025,
+          "mass_flow_kg_s": 82.98228140975874,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S03_STG_EXH": {
+          "tag": "S03",
+          "description": "LP Turbine Exhaust",
+          "fluid": "Wet Steam",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 2313.7943728236164,
+          "s_kj_kgk": 7.419824013419438,
+          "mass_flow_kg_s": 60.691646986924745,
+          "quality": 0.8917936978375929,
+          "phase": "Two phases"
+        },
+        "S04_COND": {
+          "tag": "S04",
+          "description": "Condenser Hotwell",
+          "fluid": "Water",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 168.7596420769365,
+          "s_kj_kgk": 0.5763188293431066,
+          "mass_flow_kg_s": 71.46830437058857,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S05_CEP_OUT": {
+          "tag": "S05",
+          "description": "CEP Discharge",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 40.38821533250808,
+          "h_kj_kg": 170.04197386910667,
+          "s_kj_kgk": 0.5772186985608204,
+          "mass_flow_kg_s": 71.46830437058857,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S06_LPFWH1": {
+          "tag": "S06",
+          "description": "LP-FWH 1 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 84.99302512752627,
+          "h_kj_kg": 356.6562580998104,
+          "s_kj_kgk": 1.1336691574322926,
+          "mass_flow_kg_s": 71.46830437058857,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S07_LPFWH2": {
+          "tag": "S07",
+          "description": "LP-FWH 2 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 117.21154593648885,
+          "h_kj_kg": 492.51934197022973,
+          "s_kj_kgk": 1.4968933639287767,
+          "mass_flow_kg_s": 71.46830437058857,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S08_DA_OUT": {
+          "tag": "S08",
+          "description": "Deaerator Outlet",
+          "fluid": "Sat Water",
+          "p_bar": 4.2,
+          "t_c": 145.37986132957093,
+          "h_kj_kg": 612.3295582079883,
+          "s_kj_kgk": 1.7947580490161013,
+          "mass_flow_kg_s": 84.31412185450057,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S09_BFP_OUT": {
+          "tag": "S09",
+          "description": "BFP Discharge",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 146.75400855733324,
+          "h_kj_kg": 623.5361134576236,
+          "s_kj_kgk": 1.7998318489742318,
+          "mass_flow_kg_s": 84.31412185450057,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S10_HPFWH3": {
+          "tag": "S10",
+          "description": "HP-FWH 3 Outlet",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 172.3578221170128,
+          "h_kj_kg": 733.8739152534671,
+          "s_kj_kgk": 2.054880933856687,
+          "mass_flow_kg_s": 84.31412185450057,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S11_FW_FINAL": {
+          "tag": "S11",
+          "description": "Final Feedwater to OTSG/CFB",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 206.80586076938278,
+          "h_kj_kg": 885.823981005957,
+          "s_kj_kgk": 2.3833440758272215,
+          "mass_flow_kg_s": 84.31412185450057,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S12_BLOWDOWN": {
+          "tag": "S12",
+          "description": "CFB Boiler Blowdown",
+          "fluid": "Sat Water",
+          "p_bar": 74.0,
+          "t_c": 289.6150234758661,
+          "h_kj_kg": 1287.7185070812113,
+          "s_kj_kgk": 3.157185672039799,
+          "mass_flow_kg_s": 0.6626284978889341,
+          "quality": 0.0,
+          "phase": "Liquid"
+        }
+      },
+      "checks": [
+        {
+          "name": "Mass balance residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "kg/s",
+          "detail": ""
+        },
+        {
+          "name": "Steam First-Law residual",
+          "passed": true,
+          "actual": 2.842170943040401e-14,
+          "limit": "< 0.05",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "CFB turndown load",
+          "passed": true,
+          "actual": 100.0,
+          "limit": ">= 25%",
+          "unit": "%",
+          "detail": ""
+        },
+        {
+          "name": "Electrical bus residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "LP exhaust steam quality",
+          "passed": true,
+          "actual": 0.8917936978375929,
+          "limit": ">= 0.88",
+          "unit": "-",
+          "detail": ""
+        },
+        {
+          "name": "Condenser TTD",
+          "passed": true,
+          "actual": 5.291590331494433,
+          "limit": ">= 2.5",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "BFP NPSHa",
+          "passed": true,
+          "actual": 12.0,
+          "limit": ">= 8.5",
+          "unit": "m",
+          "detail": "NPSHr=6.5 m, margin=5.5 m"
+        },
+        {
+          "name": "OTSG min pinch point",
+          "passed": true,
+          "actual": 10.00000000767156,
+          "limit": ">= 10.0",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "OTSG stack temp floor",
+          "passed": true,
+          "actual": 217.5676984331692,
+          "limit": ">= 110",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "CFB stack vs acid dew point",
+          "passed": true,
+          "actual": 138.0,
+          "limit": ">= 125",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "Second-Law turbine entropy",
+          "passed": true,
+          "actual": 0.5459403525844131,
+          "limit": ">= 0.0",
+          "unit": "kJ/kg-K",
+          "detail": ""
+        },
+        {
+          "name": "Grid intertie N+1 transformer",
+          "passed": true,
+          "actual": 55.488549543784956,
+          "limit": "<= 100",
+          "unit": "MVA",
+          "detail": ""
+        },
+        {
+          "name": "Grid import/export MW limit",
+          "passed": true,
+          "actual": 52.714122066595706,
+          "limit": "<= 90",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Data Center power continuity",
+          "passed": true,
+          "actual": 77.03259393124338,
+          "limit": "100% served",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Self-sufficient (no grid import)",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.01",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Zero wasted steam dump",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.05",
+          "unit": "kg/s",
+          "detail": ""
+        }
+      ],
+      "equipment_status": {
+        "10EKG10/20": "RUNNING",
+        "10MBA10": "RUNNING",
+        "10MBA20": "RUNNING",
+        "10HAA10": "RUNNING",
+        "10HAA20": "RUNNING",
+        "20HFA10": "RUNNING",
+        "20HFA20": "RUNNING",
+        "20HFB10": "RUNNING",
+        "20HAA10": "RUNNING",
+        "20HAA20": "RUNNING",
+        "20HLA10": "RUNNING",
+        "20HLA20": "RUNNING",
+        "20HLE10": "RUNNING",
+        "30LBA10/20": "RUNNING",
+        "30MAA10": "RUNNING",
+        "30MAA20": "RUNNING",
+        "40MAG10": "RUNNING",
+        "40MAG20": "RUNNING",
+        "40LAA10": "RUNNING",
+        "40LAA20": "MAINTENANCE",
+        "40LCB10/20/30": "RUNNING",
+        "40LAC10/20/30": "RUNNING",
+        "40LCD10/20": "RUNNING",
+        "40LAD10/20": "RUNNING",
+        "80DCS10/20": "RUNNING",
+        "50PAC10..60": "RUNNING",
+        "40GCA10/20": "RUNNING",
+        "60BKA10..60": "STANDBY",
+        "60ABA10/20": "EXPORTING",
+        "60BAT10": "RUNNING",
+        "60BAT20": "RUNNING",
+        "70HDA10": "RUNNING",
+        "70HDA20": "RUNNING",
+        "70HDA30": "RUNNING",
+        "70HDA40": "RUNNING",
+        "70UPS10": "RUNNING",
+        "70UPS20": "RUNNING",
+        "70KCH10..60": "RUNNING"
+      },
+      "otsg_tq_profile": [
+        {
+          "q_mw": 0.0,
+          "t_water_c": 206.9,
+          "t_gas_c": 217.57,
+          "pinch_c": 10.67
+        },
+        {
+          "q_mw": 2.217,
+          "t_water_c": 231.5,
+          "t_gas_c": 241.5,
+          "pinch_c": 10.0
+        },
+        {
+          "q_mw": 4.434,
+          "t_water_c": 255.13,
+          "t_gas_c": 265.43,
+          "pinch_c": 10.3
+        },
+        {
+          "q_mw": 6.652,
+          "t_water_c": 277.49,
+          "t_gas_c": 289.35,
+          "pinch_c": 11.87
+        },
+        {
+          "q_mw": 8.869,
+          "t_water_c": 292.35,
+          "t_gas_c": 313.28,
+          "pinch_c": 20.93
+        },
+        {
+          "q_mw": 11.086,
+          "t_water_c": 292.35,
+          "t_gas_c": 337.21,
+          "pinch_c": 44.86
+        },
+        {
+          "q_mw": 13.303,
+          "t_water_c": 292.35,
+          "t_gas_c": 361.14,
+          "pinch_c": 68.79
+        },
+        {
+          "q_mw": 15.521,
+          "t_water_c": 292.35,
+          "t_gas_c": 385.07,
+          "pinch_c": 92.72
+        },
+        {
+          "q_mw": 17.738,
+          "t_water_c": 292.35,
+          "t_gas_c": 409.0,
+          "pinch_c": 116.65
+        },
+        {
+          "q_mw": 19.955,
+          "t_water_c": 292.35,
+          "t_gas_c": 432.93,
+          "pinch_c": 140.57
+        },
+        {
+          "q_mw": 22.172,
+          "t_water_c": 292.35,
+          "t_gas_c": 456.86,
+          "pinch_c": 164.5
+        },
+        {
+          "q_mw": 24.39,
+          "t_water_c": 292.35,
+          "t_gas_c": 480.78,
+          "pinch_c": 188.43
+        },
+        {
+          "q_mw": 26.607,
+          "t_water_c": 292.35,
+          "t_gas_c": 504.71,
+          "pinch_c": 212.36
+        },
+        {
+          "q_mw": 28.824,
+          "t_water_c": 292.35,
+          "t_gas_c": 528.64,
+          "pinch_c": 236.29
+        },
+        {
+          "q_mw": 31.041,
+          "t_water_c": 292.35,
+          "t_gas_c": 552.57,
+          "pinch_c": 260.22
+        },
+        {
+          "q_mw": 33.259,
+          "t_water_c": 292.35,
+          "t_gas_c": 576.5,
+          "pinch_c": 284.15
+        },
+        {
+          "q_mw": 35.476,
+          "t_water_c": 292.35,
+          "t_gas_c": 600.43,
+          "pinch_c": 308.08
+        },
+        {
+          "q_mw": 37.693,
+          "t_water_c": 298.41,
+          "t_gas_c": 624.36,
+          "pinch_c": 325.95
+        },
+        {
+          "q_mw": 39.91,
+          "t_water_c": 324.45,
+          "t_gas_c": 648.29,
+          "pinch_c": 323.83
+        },
+        {
+          "q_mw": 42.128,
+          "t_water_c": 357.28,
+          "t_gas_c": 672.21,
+          "pinch_c": 314.94
+        },
+        {
+          "q_mw": 44.345,
+          "t_water_c": 395.38,
+          "t_gas_c": 696.14,
+          "pinch_c": 300.77
+        },
+        {
+          "q_mw": 46.562,
+          "t_water_c": 437.22,
+          "t_gas_c": 720.07,
+          "pinch_c": 282.85
+        },
+        {
+          "q_mw": 48.779,
+          "t_water_c": 481.49,
+          "t_gas_c": 744.0,
+          "pinch_c": 262.51
+        },
+        {
+          "q_mw": 50.997,
+          "t_water_c": 527.2,
+          "t_gas_c": 767.93,
+          "pinch_c": 240.73
+        }
+      ],
+      "ts_curve_points": [
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        },
+        {
+          "label": "CEP Out",
+          "s": 0.5772,
+          "t": 40.39
+        },
+        {
+          "label": "LP-FWH1",
+          "s": 1.1337,
+          "t": 84.99
+        },
+        {
+          "label": "LP-FWH2",
+          "s": 1.4969,
+          "t": 117.21
+        },
+        {
+          "label": "DA Out",
+          "s": 1.7948,
+          "t": 145.38
+        },
+        {
+          "label": "BFP Out",
+          "s": 1.7998,
+          "t": 146.75
+        },
+        {
+          "label": "HP-FWH3",
+          "s": 2.0549,
+          "t": 172.36
+        },
+        {
+          "label": "HP-FWH4",
+          "s": 2.3833,
+          "t": 206.81
+        },
+        {
+          "label": "Boiler Sat Liq",
+          "s": 3.1398,
+          "t": 287.74
+        },
+        {
+          "label": "Boiler Sat Vap",
+          "s": 5.8003,
+          "t": 287.74
+        },
+        {
+          "label": "HP Header",
+          "s": 6.8615,
+          "t": 525.0
+        },
+        {
+          "label": "HP Ext",
+          "s": 6.9785,
+          "t": 348.33
+        },
+        {
+          "label": "IP Ext",
+          "s": 7.0324,
+          "t": 262.62
+        },
+        {
+          "label": "DA Ext",
+          "s": 7.0878,
+          "t": 186.72
+        },
+        {
+          "label": "LP2 Ext",
+          "s": 7.1522,
+          "t": 124.85
+        },
+        {
+          "label": "LP1 Ext",
+          "s": 7.2454,
+          "t": 87.99
+        },
+        {
+          "label": "STG Exhaust",
+          "s": 7.4198,
+          "t": 40.29
+        },
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        }
+      ]
+    },
+    {
+      "mode_id": "gas_only",
+      "label": "Gas-Only (CFB Turnaround)",
+      "description": "Both CFB boilers offline for annual statutory outage; 2 GT+OTSG with full duct firing drive the Data Center.",
+      "maintenance_task": "Statutory annual inspection on CFB-1 and CFB-2",
+      "isolated_tags": [
+        "20HAA10",
+        "20HAA20",
+        "20HLA10",
+        "20HLA20"
+      ],
+      "feasible": true,
+      "gt_fuel_mwth": 153.4246575342466,
+      "duct_fuel_mwth": 44.0,
+      "cfb_coal_mwth": 0.0,
+      "cfb_biomass_mwth": 0.0,
+      "total_fuel_lhv_mwth": 197.4246575342466,
+      "coal_t_h": 0.0,
+      "biomass_t_h": 0.0,
+      "gas_t_h": 14.214575342465755,
+      "limestone_t_h": 0.0,
+      "ash_t_h": 0.0,
+      "fossil_co2_t_h": 38.958989983747784,
+      "biogenic_co2_t_h": 0.0,
+      "co2_intensity_kg_per_mwh_net": 425.93315330631185,
+      "otsg_steam_kg_s": 39.47626016401603,
+      "cfb_steam_kg_s": 0.0,
+      "total_hp_steam_kg_s": 39.47626016401603,
+      "steam_dump_kg_s": 0.0,
+      "condensate_kg_s": 33.46178925617122,
+      "makeup_water_kg_s": 0.3158100813121283,
+      "blowdown_kg_s": 0.0,
+      "cw_flow_kg_s": 1474.6613651261034,
+      "cw_makeup_t_h": 95.5580564601715,
+      "otsg_gas_in_c": 767.9300669112886,
+      "otsg_stack_c": 217.5676984331692,
+      "otsg_min_pinch_c": 10.00000000767156,
+      "cfb_stack_c": 25.0,
+      "stg_exhaust_quality": 0.8917936978375929,
+      "condenser_duty_mwth": 61.699831516876166,
+      "condenser_ttd_c": 5.291590331494433,
+      "fw_final_t_c": 206.80586076938278,
+      "da_t_c": 145.37986132957093,
+      "bfp_npsha_m": 12.0,
+      "gt_gen_mw": 56.0,
+      "stg_gen_mw": 38.73474787383431,
+      "gross_gen_mw": 94.73474787383431,
+      "plant_aux_mw": 3.2673669448596643,
+      "net_gen_mw": 91.46738092897465,
+      "dc_it_mw": 60.0,
+      "dc_cooling_mw": 12.30958296362023,
+      "dc_ups_pdu_loss_mw": 3.123010967623159,
+      "dc_misc_mw": 1.6,
+      "dc_total_mw": 77.03259393124338,
+      "dc_whr_mwth": 0.021141590083359117,
+      "dc_pue": 1.2838765655207232,
+      "grid_import_mw": 0.0,
+      "grid_export_mw": 14.434786997731266,
+      "grid_net_mw": 14.434786997731266,
+      "plant_net_lhv_eff_pct": 46.33027204978594,
+      "mass_residual_kg_s": 0.0,
+      "energy_residual_mw": -2.842170943040401e-14,
+      "elec_residual_mw": 0.0,
+      "streams": {
+        "S01_HP_HDR": {
+          "tag": "S01",
+          "description": "HP Ring Steam Header",
+          "fluid": "Steam",
+          "p_bar": 72.0,
+          "t_c": 525.0,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.8615217209348165,
+          "mass_flow_kg_s": 39.47626016401603,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S02_STG_IN": {
+          "tag": "S02",
+          "description": "STG Stop Valve Inlet",
+          "fluid": "Steam",
+          "p_bar": 70.0,
+          "t_c": 524.1118787134328,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.873883660835025,
+          "mass_flow_kg_s": 39.1604500827039,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S03_STG_EXH": {
+          "tag": "S03",
+          "description": "LP Turbine Exhaust",
+          "fluid": "Wet Steam",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 2313.7943728236164,
+          "s_kj_kgk": 7.419824013419438,
+          "mass_flow_kg_s": 28.723872385609674,
+          "quality": 0.8917936978375929,
+          "phase": "Two phases"
+        },
+        "S04_COND": {
+          "tag": "S04",
+          "description": "Condenser Hotwell",
+          "fluid": "Water",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 168.7596420769365,
+          "s_kj_kgk": 0.5763188293431066,
+          "mass_flow_kg_s": 33.46178925617122,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S05_CEP_OUT": {
+          "tag": "S05",
+          "description": "CEP Discharge",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 40.38821533250808,
+          "h_kj_kg": 170.04197386910667,
+          "s_kj_kgk": 0.5772186985608204,
+          "mass_flow_kg_s": 33.46178925617122,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S06_LPFWH1": {
+          "tag": "S06",
+          "description": "LP-FWH 1 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 84.99302512752627,
+          "h_kj_kg": 356.6562580998104,
+          "s_kj_kgk": 1.1336691574322926,
+          "mass_flow_kg_s": 33.46178925617122,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S07_LPFWH2": {
+          "tag": "S07",
+          "description": "LP-FWH 2 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 117.21154593648885,
+          "h_kj_kg": 492.51934197022973,
+          "s_kj_kgk": 1.4968933639287767,
+          "mass_flow_kg_s": 33.46178925617122,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S08_DA_OUT": {
+          "tag": "S08",
+          "description": "Deaerator Outlet",
+          "fluid": "Sat Water",
+          "p_bar": 4.2,
+          "t_c": 145.37986132957093,
+          "h_kj_kg": 612.3295582079883,
+          "s_kj_kgk": 1.7947580490161013,
+          "mass_flow_kg_s": 39.47626016401603,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S09_BFP_OUT": {
+          "tag": "S09",
+          "description": "BFP Discharge",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 146.75400855733324,
+          "h_kj_kg": 623.5361134576236,
+          "s_kj_kgk": 1.7998318489742318,
+          "mass_flow_kg_s": 39.47626016401603,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S10_HPFWH3": {
+          "tag": "S10",
+          "description": "HP-FWH 3 Outlet",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 172.3578221170128,
+          "h_kj_kg": 733.8739152534671,
+          "s_kj_kgk": 2.054880933856687,
+          "mass_flow_kg_s": 39.47626016401603,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S11_FW_FINAL": {
+          "tag": "S11",
+          "description": "Final Feedwater to OTSG/CFB",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 206.80586076938278,
+          "h_kj_kg": 885.823981005957,
+          "s_kj_kgk": 2.3833440758272215,
+          "mass_flow_kg_s": 39.47626016401603,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S12_BLOWDOWN": {
+          "tag": "S12",
+          "description": "CFB Boiler Blowdown",
+          "fluid": "Sat Water",
+          "p_bar": 74.0,
+          "t_c": 289.6150234758661,
+          "h_kj_kg": 1287.7185070812113,
+          "s_kj_kgk": 3.157185672039799,
+          "mass_flow_kg_s": 0.0,
+          "quality": 0.0,
+          "phase": "Liquid"
+        }
+      },
+      "checks": [
+        {
+          "name": "Mass balance residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "kg/s",
+          "detail": ""
+        },
+        {
+          "name": "Steam First-Law residual",
+          "passed": true,
+          "actual": 2.842170943040401e-14,
+          "limit": "< 0.05",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "CFB turndown load",
+          "passed": true,
+          "actual": 0.0,
+          "limit": ">= 25%",
+          "unit": "%",
+          "detail": ""
+        },
+        {
+          "name": "Electrical bus residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "LP exhaust steam quality",
+          "passed": true,
+          "actual": 0.8917936978375929,
+          "limit": ">= 0.88",
+          "unit": "-",
+          "detail": ""
+        },
+        {
+          "name": "Condenser TTD",
+          "passed": true,
+          "actual": 5.291590331494433,
+          "limit": ">= 2.5",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "BFP NPSHa",
+          "passed": true,
+          "actual": 12.0,
+          "limit": ">= 8.5",
+          "unit": "m",
+          "detail": "NPSHr=6.5 m, margin=5.5 m"
+        },
+        {
+          "name": "OTSG min pinch point",
+          "passed": true,
+          "actual": 10.00000000767156,
+          "limit": ">= 10.0",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "OTSG stack temp floor",
+          "passed": true,
+          "actual": 217.5676984331692,
+          "limit": ">= 110",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "CFB stack vs acid dew point",
+          "passed": true,
+          "actual": 138.0,
+          "limit": ">= 125",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "Second-Law turbine entropy",
+          "passed": true,
+          "actual": 0.5459403525844131,
+          "limit": ">= 0.0",
+          "unit": "kJ/kg-K",
+          "detail": ""
+        },
+        {
+          "name": "Grid intertie N+1 transformer",
+          "passed": true,
+          "actual": 15.194512629190806,
+          "limit": "<= 100",
+          "unit": "MVA",
+          "detail": ""
+        },
+        {
+          "name": "Grid import/export MW limit",
+          "passed": true,
+          "actual": 14.434786997731266,
+          "limit": "<= 90",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Data Center power continuity",
+          "passed": true,
+          "actual": 77.03259393124338,
+          "limit": "100% served",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Self-sufficient (no grid import)",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.01",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Zero wasted steam dump",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.05",
+          "unit": "kg/s",
+          "detail": ""
+        }
+      ],
+      "equipment_status": {
+        "10EKG10/20": "RUNNING",
+        "10MBA10": "RUNNING",
+        "10MBA20": "RUNNING",
+        "10HAA10": "RUNNING",
+        "10HAA20": "RUNNING",
+        "20HFA10": "OFFLINE",
+        "20HFA20": "OFFLINE",
+        "20HFB10": "STANDBY",
+        "20HAA10": "MAINTENANCE",
+        "20HAA20": "MAINTENANCE",
+        "20HLA10": "MAINTENANCE",
+        "20HLA20": "MAINTENANCE",
+        "20HLE10": "OFFLINE",
+        "30LBA10/20": "RUNNING",
+        "30MAA10": "RUNNING",
+        "30MAA20": "RUNNING",
+        "40MAG10": "RUNNING",
+        "40MAG20": "RUNNING",
+        "40LAA10": "RUNNING",
+        "40LAA20": "RUNNING",
+        "40LCB10/20/30": "RUNNING",
+        "40LAC10/20/30": "RUNNING",
+        "40LCD10/20": "RUNNING",
+        "40LAD10/20": "RUNNING",
+        "80DCS10/20": "RUNNING",
+        "50PAC10..60": "RUNNING",
+        "40GCA10/20": "RUNNING",
+        "60BKA10..60": "STANDBY",
+        "60ABA10/20": "EXPORTING",
+        "60BAT10": "RUNNING",
+        "60BAT20": "RUNNING",
+        "70HDA10": "RUNNING",
+        "70HDA20": "RUNNING",
+        "70HDA30": "RUNNING",
+        "70HDA40": "RUNNING",
+        "70UPS10": "RUNNING",
+        "70UPS20": "RUNNING",
+        "70KCH10..60": "RUNNING"
+      },
+      "otsg_tq_profile": [
+        {
+          "q_mw": 0.0,
+          "t_water_c": 206.9,
+          "t_gas_c": 217.57,
+          "pinch_c": 10.67
+        },
+        {
+          "q_mw": 2.217,
+          "t_water_c": 231.5,
+          "t_gas_c": 241.5,
+          "pinch_c": 10.0
+        },
+        {
+          "q_mw": 4.434,
+          "t_water_c": 255.13,
+          "t_gas_c": 265.43,
+          "pinch_c": 10.3
+        },
+        {
+          "q_mw": 6.652,
+          "t_water_c": 277.49,
+          "t_gas_c": 289.35,
+          "pinch_c": 11.87
+        },
+        {
+          "q_mw": 8.869,
+          "t_water_c": 292.35,
+          "t_gas_c": 313.28,
+          "pinch_c": 20.93
+        },
+        {
+          "q_mw": 11.086,
+          "t_water_c": 292.35,
+          "t_gas_c": 337.21,
+          "pinch_c": 44.86
+        },
+        {
+          "q_mw": 13.303,
+          "t_water_c": 292.35,
+          "t_gas_c": 361.14,
+          "pinch_c": 68.79
+        },
+        {
+          "q_mw": 15.521,
+          "t_water_c": 292.35,
+          "t_gas_c": 385.07,
+          "pinch_c": 92.72
+        },
+        {
+          "q_mw": 17.738,
+          "t_water_c": 292.35,
+          "t_gas_c": 409.0,
+          "pinch_c": 116.65
+        },
+        {
+          "q_mw": 19.955,
+          "t_water_c": 292.35,
+          "t_gas_c": 432.93,
+          "pinch_c": 140.57
+        },
+        {
+          "q_mw": 22.172,
+          "t_water_c": 292.35,
+          "t_gas_c": 456.86,
+          "pinch_c": 164.5
+        },
+        {
+          "q_mw": 24.39,
+          "t_water_c": 292.35,
+          "t_gas_c": 480.78,
+          "pinch_c": 188.43
+        },
+        {
+          "q_mw": 26.607,
+          "t_water_c": 292.35,
+          "t_gas_c": 504.71,
+          "pinch_c": 212.36
+        },
+        {
+          "q_mw": 28.824,
+          "t_water_c": 292.35,
+          "t_gas_c": 528.64,
+          "pinch_c": 236.29
+        },
+        {
+          "q_mw": 31.041,
+          "t_water_c": 292.35,
+          "t_gas_c": 552.57,
+          "pinch_c": 260.22
+        },
+        {
+          "q_mw": 33.259,
+          "t_water_c": 292.35,
+          "t_gas_c": 576.5,
+          "pinch_c": 284.15
+        },
+        {
+          "q_mw": 35.476,
+          "t_water_c": 292.35,
+          "t_gas_c": 600.43,
+          "pinch_c": 308.08
+        },
+        {
+          "q_mw": 37.693,
+          "t_water_c": 298.41,
+          "t_gas_c": 624.36,
+          "pinch_c": 325.95
+        },
+        {
+          "q_mw": 39.91,
+          "t_water_c": 324.45,
+          "t_gas_c": 648.29,
+          "pinch_c": 323.83
+        },
+        {
+          "q_mw": 42.128,
+          "t_water_c": 357.28,
+          "t_gas_c": 672.21,
+          "pinch_c": 314.94
+        },
+        {
+          "q_mw": 44.345,
+          "t_water_c": 395.38,
+          "t_gas_c": 696.14,
+          "pinch_c": 300.77
+        },
+        {
+          "q_mw": 46.562,
+          "t_water_c": 437.22,
+          "t_gas_c": 720.07,
+          "pinch_c": 282.85
+        },
+        {
+          "q_mw": 48.779,
+          "t_water_c": 481.49,
+          "t_gas_c": 744.0,
+          "pinch_c": 262.51
+        },
+        {
+          "q_mw": 50.997,
+          "t_water_c": 527.2,
+          "t_gas_c": 767.93,
+          "pinch_c": 240.73
+        }
+      ],
+      "ts_curve_points": [
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        },
+        {
+          "label": "CEP Out",
+          "s": 0.5772,
+          "t": 40.39
+        },
+        {
+          "label": "LP-FWH1",
+          "s": 1.1337,
+          "t": 84.99
+        },
+        {
+          "label": "LP-FWH2",
+          "s": 1.4969,
+          "t": 117.21
+        },
+        {
+          "label": "DA Out",
+          "s": 1.7948,
+          "t": 145.38
+        },
+        {
+          "label": "BFP Out",
+          "s": 1.7998,
+          "t": 146.75
+        },
+        {
+          "label": "HP-FWH3",
+          "s": 2.0549,
+          "t": 172.36
+        },
+        {
+          "label": "HP-FWH4",
+          "s": 2.3833,
+          "t": 206.81
+        },
+        {
+          "label": "Boiler Sat Liq",
+          "s": 3.1398,
+          "t": 287.74
+        },
+        {
+          "label": "Boiler Sat Vap",
+          "s": 5.8003,
+          "t": 287.74
+        },
+        {
+          "label": "HP Header",
+          "s": 6.8615,
+          "t": 525.0
+        },
+        {
+          "label": "HP Ext",
+          "s": 6.9785,
+          "t": 348.33
+        },
+        {
+          "label": "IP Ext",
+          "s": 7.0324,
+          "t": 262.62
+        },
+        {
+          "label": "DA Ext",
+          "s": 7.0878,
+          "t": 186.72
+        },
+        {
+          "label": "LP2 Ext",
+          "s": 7.1522,
+          "t": 124.85
+        },
+        {
+          "label": "LP1 Ext",
+          "s": 7.2454,
+          "t": 87.99
+        },
+        {
+          "label": "STG Exhaust",
+          "s": 7.4198,
+          "t": 40.29
+        },
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        }
+      ]
+    },
+    {
+      "mode_id": "coal_biomass_grid_import",
+      "label": "Solid Fuel + Grid Import",
+      "description": "Natural gas supply interrupted; 2 CFB boilers run at 100% while 132 kV grid import covers the remaining Data Center load.",
+      "maintenance_task": "Utility gas pipeline outage response (bidirectional grid import)",
+      "isolated_tags": [
+        "10EKG10/20",
+        "10MBA10",
+        "10MBA20",
+        "10HAA10",
+        "10HAA20"
+      ],
+      "feasible": true,
+      "gt_fuel_mwth": 0.0,
+      "duct_fuel_mwth": 0.0,
+      "cfb_coal_mwth": 78.0,
+      "cfb_biomass_mwth": 52.0,
+      "total_fuel_lhv_mwth": 130.0,
+      "coal_t_h": 10.59622641509434,
+      "biomass_t_h": 10.697142857142858,
+      "gas_t_h": 0.0,
+      "limestone_t_h": 0.6916098124170457,
+      "ash_t_h": 1.9299633776087366,
+      "fossil_co2_t_h": 25.81933642588634,
+      "biogenic_co2_t_h": 18.030087277138815,
+      "co2_intensity_kg_per_mwh_net": 694.4539588473847,
+      "otsg_steam_kg_s": 0.0,
+      "cfb_steam_kg_s": 44.175233192595606,
+      "total_hp_steam_kg_s": 44.175233192595606,
+      "steam_dump_kg_s": 0.0,
+      "condensate_kg_s": 38.00651511441735,
+      "makeup_water_kg_s": 1.016030363429699,
+      "blowdown_kg_s": 0.6626284978889341,
+      "cw_flow_kg_s": 1640.8361620339615,
+      "cw_makeup_t_h": 106.3261832998007,
+      "otsg_gas_in_c": 25.0,
+      "otsg_stack_c": 25.0,
+      "otsg_min_pinch_c": 999.0,
+      "cfb_stack_c": 138.0,
+      "stg_exhaust_quality": 0.8917936978375929,
+      "condenser_duty_mwth": 68.65258501950096,
+      "condenser_ttd_c": 5.291590331494433,
+      "fw_final_t_c": 206.80586076938278,
+      "da_t_c": 145.37986132957093,
+      "bfp_npsha_m": 12.0,
+      "gt_gen_mw": 0.0,
+      "stg_gen_mw": 43.25496484483172,
+      "gross_gen_mw": 43.25496484483172,
+      "plant_aux_mw": 6.075629775967237,
+      "net_gen_mw": 37.17933506886448,
+      "dc_it_mw": 60.0,
+      "dc_cooling_mw": 12.30958296362023,
+      "dc_ups_pdu_loss_mw": 3.123010967623159,
+      "dc_misc_mw": 1.6,
+      "dc_total_mw": 77.03259393124338,
+      "dc_whr_mwth": 0.06801713664943777,
+      "dc_pue": 1.2838765655207232,
+      "grid_import_mw": 39.8532588623789,
+      "grid_export_mw": 0.0,
+      "grid_net_mw": -39.8532588623789,
+      "plant_net_lhv_eff_pct": 28.59948851451114,
+      "mass_residual_kg_s": 0.0,
+      "energy_residual_mw": -1.4210854715202004e-14,
+      "elec_residual_mw": -1.4210854715202004e-14,
+      "streams": {
+        "S01_HP_HDR": {
+          "tag": "S01",
+          "description": "HP Ring Steam Header",
+          "fluid": "Steam",
+          "p_bar": 72.0,
+          "t_c": 525.0,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.8615217209348165,
+          "mass_flow_kg_s": 44.175233192595606,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S02_STG_IN": {
+          "tag": "S02",
+          "description": "STG Stop Valve Inlet",
+          "fluid": "Steam",
+          "p_bar": 70.0,
+          "t_c": 524.1118787134328,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.873883660835025,
+          "mass_flow_kg_s": 43.82183132705484,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S03_STG_EXH": {
+          "tag": "S03",
+          "description": "LP Turbine Exhaust",
+          "fluid": "Wet Steam",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 2313.7943728236164,
+          "s_kj_kgk": 7.419824013419438,
+          "mass_flow_kg_s": 31.967774601315075,
+          "quality": 0.8917936978375929,
+          "phase": "Two phases"
+        },
+        "S04_COND": {
+          "tag": "S04",
+          "description": "Condenser Hotwell",
+          "fluid": "Water",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 168.7596420769365,
+          "s_kj_kgk": 0.5763188293431066,
+          "mass_flow_kg_s": 38.00651511441735,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S05_CEP_OUT": {
+          "tag": "S05",
+          "description": "CEP Discharge",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 40.38821533250808,
+          "h_kj_kg": 170.04197386910667,
+          "s_kj_kgk": 0.5772186985608204,
+          "mass_flow_kg_s": 38.00651511441735,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S06_LPFWH1": {
+          "tag": "S06",
+          "description": "LP-FWH 1 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 84.99302512752627,
+          "h_kj_kg": 356.6562580998104,
+          "s_kj_kgk": 1.1336691574322926,
+          "mass_flow_kg_s": 38.00651511441735,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S07_LPFWH2": {
+          "tag": "S07",
+          "description": "LP-FWH 2 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 117.21154593648885,
+          "h_kj_kg": 492.51934197022973,
+          "s_kj_kgk": 1.4968933639287767,
+          "mass_flow_kg_s": 38.00651511441735,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S08_DA_OUT": {
+          "tag": "S08",
+          "description": "Deaerator Outlet",
+          "fluid": "Sat Water",
+          "p_bar": 4.2,
+          "t_c": 145.37986132957093,
+          "h_kj_kg": 612.3295582079883,
+          "s_kj_kgk": 1.7947580490161013,
+          "mass_flow_kg_s": 44.83786169048454,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S09_BFP_OUT": {
+          "tag": "S09",
+          "description": "BFP Discharge",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 146.75400855733324,
+          "h_kj_kg": 623.5361134576236,
+          "s_kj_kgk": 1.7998318489742318,
+          "mass_flow_kg_s": 44.83786169048454,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S10_HPFWH3": {
+          "tag": "S10",
+          "description": "HP-FWH 3 Outlet",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 172.3578221170128,
+          "h_kj_kg": 733.8739152534671,
+          "s_kj_kgk": 2.054880933856687,
+          "mass_flow_kg_s": 44.83786169048454,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S11_FW_FINAL": {
+          "tag": "S11",
+          "description": "Final Feedwater to OTSG/CFB",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 206.80586076938278,
+          "h_kj_kg": 885.823981005957,
+          "s_kj_kgk": 2.3833440758272215,
+          "mass_flow_kg_s": 44.83786169048454,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S12_BLOWDOWN": {
+          "tag": "S12",
+          "description": "CFB Boiler Blowdown",
+          "fluid": "Sat Water",
+          "p_bar": 74.0,
+          "t_c": 289.6150234758661,
+          "h_kj_kg": 1287.7185070812113,
+          "s_kj_kgk": 3.157185672039799,
+          "mass_flow_kg_s": 0.6626284978889341,
+          "quality": 0.0,
+          "phase": "Liquid"
+        }
+      },
+      "checks": [
+        {
+          "name": "Mass balance residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "kg/s",
+          "detail": ""
+        },
+        {
+          "name": "Steam First-Law residual",
+          "passed": true,
+          "actual": 1.4210854715202004e-14,
+          "limit": "< 0.05",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "CFB turndown load",
+          "passed": true,
+          "actual": 100.0,
+          "limit": ">= 25%",
+          "unit": "%",
+          "detail": ""
+        },
+        {
+          "name": "Electrical bus residual",
+          "passed": true,
+          "actual": 1.4210854715202004e-14,
+          "limit": "< 1e-4",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "LP exhaust steam quality",
+          "passed": true,
+          "actual": 0.8917936978375929,
+          "limit": ">= 0.88",
+          "unit": "-",
+          "detail": ""
+        },
+        {
+          "name": "Condenser TTD",
+          "passed": true,
+          "actual": 5.291590331494433,
+          "limit": ">= 2.5",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "BFP NPSHa",
+          "passed": true,
+          "actual": 12.0,
+          "limit": ">= 8.5",
+          "unit": "m",
+          "detail": "NPSHr=6.5 m, margin=5.5 m"
+        },
+        {
+          "name": "OTSG min pinch point",
+          "passed": true,
+          "actual": 999.0,
+          "limit": ">= 10.0",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "OTSG stack temp floor",
+          "passed": true,
+          "actual": 25.0,
+          "limit": ">= 110",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "CFB stack vs acid dew point",
+          "passed": true,
+          "actual": 138.0,
+          "limit": ">= 125",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "Second-Law turbine entropy",
+          "passed": true,
+          "actual": 0.5459403525844131,
+          "limit": ">= 0.0",
+          "unit": "kJ/kg-K",
+          "detail": ""
+        },
+        {
+          "name": "Grid intertie N+1 transformer",
+          "passed": true,
+          "actual": 41.95079880250411,
+          "limit": "<= 100",
+          "unit": "MVA",
+          "detail": ""
+        },
+        {
+          "name": "Grid import/export MW limit",
+          "passed": true,
+          "actual": 39.8532588623789,
+          "limit": "<= 90",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Data Center power continuity",
+          "passed": true,
+          "actual": 77.03259393124338,
+          "limit": "100% served",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Zero wasted steam dump",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.05",
+          "unit": "kg/s",
+          "detail": ""
+        }
+      ],
+      "equipment_status": {
+        "10EKG10/20": "MAINTENANCE",
+        "10MBA10": "MAINTENANCE",
+        "10MBA20": "MAINTENANCE",
+        "10HAA10": "MAINTENANCE",
+        "10HAA20": "MAINTENANCE",
+        "20HFA10": "RUNNING",
+        "20HFA20": "RUNNING",
+        "20HFB10": "RUNNING",
+        "20HAA10": "RUNNING",
+        "20HAA20": "RUNNING",
+        "20HLA10": "RUNNING",
+        "20HLA20": "RUNNING",
+        "20HLE10": "RUNNING",
+        "30LBA10/20": "RUNNING",
+        "30MAA10": "RUNNING",
+        "30MAA20": "RUNNING",
+        "40MAG10": "RUNNING",
+        "40MAG20": "RUNNING",
+        "40LAA10": "RUNNING",
+        "40LAA20": "RUNNING",
+        "40LCB10/20/30": "RUNNING",
+        "40LAC10/20/30": "RUNNING",
+        "40LCD10/20": "RUNNING",
+        "40LAD10/20": "RUNNING",
+        "80DCS10/20": "RUNNING",
+        "50PAC10..60": "RUNNING",
+        "40GCA10/20": "RUNNING",
+        "60BKA10..60": "STANDBY",
+        "60ABA10/20": "IMPORTING",
+        "60BAT10": "RUNNING",
+        "60BAT20": "RUNNING",
+        "70HDA10": "RUNNING",
+        "70HDA20": "RUNNING",
+        "70HDA30": "RUNNING",
+        "70HDA40": "RUNNING",
+        "70UPS10": "RUNNING",
+        "70UPS20": "RUNNING",
+        "70KCH10..60": "RUNNING"
+      },
+      "otsg_tq_profile": [],
+      "ts_curve_points": [
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        },
+        {
+          "label": "CEP Out",
+          "s": 0.5772,
+          "t": 40.39
+        },
+        {
+          "label": "LP-FWH1",
+          "s": 1.1337,
+          "t": 84.99
+        },
+        {
+          "label": "LP-FWH2",
+          "s": 1.4969,
+          "t": 117.21
+        },
+        {
+          "label": "DA Out",
+          "s": 1.7948,
+          "t": 145.38
+        },
+        {
+          "label": "BFP Out",
+          "s": 1.7998,
+          "t": 146.75
+        },
+        {
+          "label": "HP-FWH3",
+          "s": 2.0549,
+          "t": 172.36
+        },
+        {
+          "label": "HP-FWH4",
+          "s": 2.3833,
+          "t": 206.81
+        },
+        {
+          "label": "Boiler Sat Liq",
+          "s": 3.1398,
+          "t": 287.74
+        },
+        {
+          "label": "Boiler Sat Vap",
+          "s": 5.8003,
+          "t": 287.74
+        },
+        {
+          "label": "HP Header",
+          "s": 6.8615,
+          "t": 525.0
+        },
+        {
+          "label": "HP Ext",
+          "s": 6.9785,
+          "t": 348.33
+        },
+        {
+          "label": "IP Ext",
+          "s": 7.0324,
+          "t": 262.62
+        },
+        {
+          "label": "DA Ext",
+          "s": 7.0878,
+          "t": 186.72
+        },
+        {
+          "label": "LP2 Ext",
+          "s": 7.1522,
+          "t": 124.85
+        },
+        {
+          "label": "LP1 Ext",
+          "s": 7.2454,
+          "t": 87.99
+        },
+        {
+          "label": "STG Exhaust",
+          "s": 7.4198,
+          "t": 40.29
+        },
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        }
+      ]
+    },
+    {
+      "mode_id": "biomass_100",
+      "label": "100% Biomass + Gas",
+      "description": "Coal feeders isolated; CFB boilers burn 100% woody biomass pellets with limestone capture plus 2 GT+OTSG.",
+      "maintenance_task": "Coal silo cleaning and crusher liner replacement",
+      "isolated_tags": [
+        "20HFA10",
+        "20HFA20"
+      ],
+      "feasible": true,
+      "gt_fuel_mwth": 153.4246575342466,
+      "duct_fuel_mwth": 44.0,
+      "cfb_coal_mwth": 0.0,
+      "cfb_biomass_mwth": 130.0,
+      "total_fuel_lhv_mwth": 327.4246575342466,
+      "coal_t_h": 0.0,
+      "biomass_t_h": 26.742857142857144,
+      "gas_t_h": 14.214575342465755,
+      "limestone_t_h": 0.09182194403332519,
+      "ash_t_h": 0.4672546568468513,
+      "fossil_co2_t_h": 38.958989983747784,
+      "biogenic_co2_t_h": 45.07521819284704,
+      "co2_intensity_kg_per_mwh_net": 301.58749729587913,
+      "otsg_steam_kg_s": 39.47626016401603,
+      "cfb_steam_kg_s": 43.57284364906022,
+      "total_hp_steam_kg_s": 83.04910381307624,
+      "steam_dump_kg_s": 0.0,
+      "condensate_kg_s": 70.95003370993743,
+      "makeup_water_kg_s": 1.3179854852405133,
+      "blowdown_kg_s": 0.6535926547359032,
+      "cw_flow_kg_s": 3093.1224885868737,
+      "cw_makeup_t_h": 200.4343372604294,
+      "otsg_gas_in_c": 767.9300669112886,
+      "otsg_stack_c": 217.5676984331692,
+      "otsg_min_pinch_c": 10.00000000767156,
+      "cfb_stack_c": 138.0,
+      "stg_exhaust_quality": 0.8917936978375929,
+      "condenser_duty_mwth": 129.41624492247482,
+      "condenser_ttd_c": 5.291590331494433,
+      "fw_final_t_c": 206.80586076938278,
+      "da_t_c": 145.37986132957093,
+      "bfp_npsha_m": 12.0,
+      "gt_gen_mw": 56.0,
+      "stg_gen_mw": 81.39987228896378,
+      "gross_gen_mw": 137.39987228896376,
+      "plant_aux_mw": 8.220147223881893,
+      "net_gen_mw": 129.17972506508187,
+      "dc_it_mw": 60.0,
+      "dc_cooling_mw": 12.30958296362023,
+      "dc_ups_pdu_loss_mw": 3.123010967623159,
+      "dc_misc_mw": 1.6,
+      "dc_total_mw": 77.03259393124338,
+      "dc_whr_mwth": 0.08823122032394093,
+      "dc_pue": 1.2838765655207232,
+      "grid_import_mw": 0.0,
+      "grid_export_mw": 52.147131133838485,
+      "grid_net_mw": 52.147131133838485,
+      "plant_net_lhv_eff_pct": 39.45326721509069,
+      "mass_residual_kg_s": 0.0,
+      "energy_residual_mw": 2.842170943040401e-14,
+      "elec_residual_mw": 0.0,
+      "streams": {
+        "S01_HP_HDR": {
+          "tag": "S01",
+          "description": "HP Ring Steam Header",
+          "fluid": "Steam",
+          "p_bar": 72.0,
+          "t_c": 525.0,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.8615217209348165,
+          "mass_flow_kg_s": 83.04910381307624,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S02_STG_IN": {
+          "tag": "S02",
+          "description": "STG Stop Valve Inlet",
+          "fluid": "Steam",
+          "p_bar": 70.0,
+          "t_c": 524.1118787134328,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.873883660835025,
+          "mass_flow_kg_s": 82.38471098257163,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S03_STG_EXH": {
+          "tag": "S03",
+          "description": "LP Turbine Exhaust",
+          "fluid": "Wet Steam",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 2313.7943728236164,
+          "s_kj_kgk": 7.419824013419438,
+          "mass_flow_kg_s": 60.25572278781591,
+          "quality": 0.8917936978375929,
+          "phase": "Two phases"
+        },
+        "S04_COND": {
+          "tag": "S04",
+          "description": "Condenser Hotwell",
+          "fluid": "Water",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 168.7596420769365,
+          "s_kj_kgk": 0.5763188293431066,
+          "mass_flow_kg_s": 70.95003370993743,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S05_CEP_OUT": {
+          "tag": "S05",
+          "description": "CEP Discharge",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 40.38821533250808,
+          "h_kj_kg": 170.04197386910667,
+          "s_kj_kgk": 0.5772186985608204,
+          "mass_flow_kg_s": 70.95003370993743,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S06_LPFWH1": {
+          "tag": "S06",
+          "description": "LP-FWH 1 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 84.99302512752627,
+          "h_kj_kg": 356.6562580998104,
+          "s_kj_kgk": 1.1336691574322926,
+          "mass_flow_kg_s": 70.95003370993743,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S07_LPFWH2": {
+          "tag": "S07",
+          "description": "LP-FWH 2 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 117.21154593648885,
+          "h_kj_kg": 492.51934197022973,
+          "s_kj_kgk": 1.4968933639287767,
+          "mass_flow_kg_s": 70.95003370993743,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S08_DA_OUT": {
+          "tag": "S08",
+          "description": "Deaerator Outlet",
+          "fluid": "Sat Water",
+          "p_bar": 4.2,
+          "t_c": 145.37986132957093,
+          "h_kj_kg": 612.3295582079883,
+          "s_kj_kgk": 1.7947580490161013,
+          "mass_flow_kg_s": 83.70269646781215,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S09_BFP_OUT": {
+          "tag": "S09",
+          "description": "BFP Discharge",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 146.75400855733324,
+          "h_kj_kg": 623.5361134576236,
+          "s_kj_kgk": 1.7998318489742318,
+          "mass_flow_kg_s": 83.70269646781215,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S10_HPFWH3": {
+          "tag": "S10",
+          "description": "HP-FWH 3 Outlet",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 172.3578221170128,
+          "h_kj_kg": 733.8739152534671,
+          "s_kj_kgk": 2.054880933856687,
+          "mass_flow_kg_s": 83.70269646781215,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S11_FW_FINAL": {
+          "tag": "S11",
+          "description": "Final Feedwater to OTSG/CFB",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 206.80586076938278,
+          "h_kj_kg": 885.823981005957,
+          "s_kj_kgk": 2.3833440758272215,
+          "mass_flow_kg_s": 83.70269646781215,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S12_BLOWDOWN": {
+          "tag": "S12",
+          "description": "CFB Boiler Blowdown",
+          "fluid": "Sat Water",
+          "p_bar": 74.0,
+          "t_c": 289.6150234758661,
+          "h_kj_kg": 1287.7185070812113,
+          "s_kj_kgk": 3.157185672039799,
+          "mass_flow_kg_s": 0.6535926547359032,
+          "quality": 0.0,
+          "phase": "Liquid"
+        }
+      },
+      "checks": [
+        {
+          "name": "Mass balance residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "kg/s",
+          "detail": ""
+        },
+        {
+          "name": "Steam First-Law residual",
+          "passed": true,
+          "actual": 2.842170943040401e-14,
+          "limit": "< 0.05",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "CFB turndown load",
+          "passed": true,
+          "actual": 100.0,
+          "limit": ">= 25%",
+          "unit": "%",
+          "detail": ""
+        },
+        {
+          "name": "Electrical bus residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "LP exhaust steam quality",
+          "passed": true,
+          "actual": 0.8917936978375929,
+          "limit": ">= 0.88",
+          "unit": "-",
+          "detail": ""
+        },
+        {
+          "name": "Condenser TTD",
+          "passed": true,
+          "actual": 5.291590331494433,
+          "limit": ">= 2.5",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "BFP NPSHa",
+          "passed": true,
+          "actual": 12.0,
+          "limit": ">= 8.5",
+          "unit": "m",
+          "detail": "NPSHr=6.5 m, margin=5.5 m"
+        },
+        {
+          "name": "OTSG min pinch point",
+          "passed": true,
+          "actual": 10.00000000767156,
+          "limit": ">= 10.0",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "OTSG stack temp floor",
+          "passed": true,
+          "actual": 217.5676984331692,
+          "limit": ">= 110",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "CFB stack vs acid dew point",
+          "passed": true,
+          "actual": 138.0,
+          "limit": ">= 125",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "Second-Law turbine entropy",
+          "passed": true,
+          "actual": 0.5459403525844131,
+          "limit": ">= 0.0",
+          "unit": "kJ/kg-K",
+          "detail": ""
+        },
+        {
+          "name": "Grid intertie N+1 transformer",
+          "passed": true,
+          "actual": 54.89171698298788,
+          "limit": "<= 100",
+          "unit": "MVA",
+          "detail": ""
+        },
+        {
+          "name": "Grid import/export MW limit",
+          "passed": true,
+          "actual": 52.147131133838485,
+          "limit": "<= 90",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Data Center power continuity",
+          "passed": true,
+          "actual": 77.03259393124338,
+          "limit": "100% served",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Self-sufficient (no grid import)",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.01",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Zero wasted steam dump",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.05",
+          "unit": "kg/s",
+          "detail": ""
+        }
+      ],
+      "equipment_status": {
+        "10EKG10/20": "RUNNING",
+        "10MBA10": "RUNNING",
+        "10MBA20": "RUNNING",
+        "10HAA10": "RUNNING",
+        "10HAA20": "RUNNING",
+        "20HFA10": "MAINTENANCE",
+        "20HFA20": "MAINTENANCE",
+        "20HFB10": "RUNNING",
+        "20HAA10": "RUNNING",
+        "20HAA20": "RUNNING",
+        "20HLA10": "RUNNING",
+        "20HLA20": "RUNNING",
+        "20HLE10": "RUNNING",
+        "30LBA10/20": "RUNNING",
+        "30MAA10": "RUNNING",
+        "30MAA20": "RUNNING",
+        "40MAG10": "RUNNING",
+        "40MAG20": "RUNNING",
+        "40LAA10": "RUNNING",
+        "40LAA20": "RUNNING",
+        "40LCB10/20/30": "RUNNING",
+        "40LAC10/20/30": "RUNNING",
+        "40LCD10/20": "RUNNING",
+        "40LAD10/20": "RUNNING",
+        "80DCS10/20": "RUNNING",
+        "50PAC10..60": "RUNNING",
+        "40GCA10/20": "RUNNING",
+        "60BKA10..60": "STANDBY",
+        "60ABA10/20": "EXPORTING",
+        "60BAT10": "RUNNING",
+        "60BAT20": "RUNNING",
+        "70HDA10": "RUNNING",
+        "70HDA20": "RUNNING",
+        "70HDA30": "RUNNING",
+        "70HDA40": "RUNNING",
+        "70UPS10": "RUNNING",
+        "70UPS20": "RUNNING",
+        "70KCH10..60": "RUNNING"
+      },
+      "otsg_tq_profile": [
+        {
+          "q_mw": 0.0,
+          "t_water_c": 206.9,
+          "t_gas_c": 217.57,
+          "pinch_c": 10.67
+        },
+        {
+          "q_mw": 2.217,
+          "t_water_c": 231.5,
+          "t_gas_c": 241.5,
+          "pinch_c": 10.0
+        },
+        {
+          "q_mw": 4.434,
+          "t_water_c": 255.13,
+          "t_gas_c": 265.43,
+          "pinch_c": 10.3
+        },
+        {
+          "q_mw": 6.652,
+          "t_water_c": 277.49,
+          "t_gas_c": 289.35,
+          "pinch_c": 11.87
+        },
+        {
+          "q_mw": 8.869,
+          "t_water_c": 292.35,
+          "t_gas_c": 313.28,
+          "pinch_c": 20.93
+        },
+        {
+          "q_mw": 11.086,
+          "t_water_c": 292.35,
+          "t_gas_c": 337.21,
+          "pinch_c": 44.86
+        },
+        {
+          "q_mw": 13.303,
+          "t_water_c": 292.35,
+          "t_gas_c": 361.14,
+          "pinch_c": 68.79
+        },
+        {
+          "q_mw": 15.521,
+          "t_water_c": 292.35,
+          "t_gas_c": 385.07,
+          "pinch_c": 92.72
+        },
+        {
+          "q_mw": 17.738,
+          "t_water_c": 292.35,
+          "t_gas_c": 409.0,
+          "pinch_c": 116.65
+        },
+        {
+          "q_mw": 19.955,
+          "t_water_c": 292.35,
+          "t_gas_c": 432.93,
+          "pinch_c": 140.57
+        },
+        {
+          "q_mw": 22.172,
+          "t_water_c": 292.35,
+          "t_gas_c": 456.86,
+          "pinch_c": 164.5
+        },
+        {
+          "q_mw": 24.39,
+          "t_water_c": 292.35,
+          "t_gas_c": 480.78,
+          "pinch_c": 188.43
+        },
+        {
+          "q_mw": 26.607,
+          "t_water_c": 292.35,
+          "t_gas_c": 504.71,
+          "pinch_c": 212.36
+        },
+        {
+          "q_mw": 28.824,
+          "t_water_c": 292.35,
+          "t_gas_c": 528.64,
+          "pinch_c": 236.29
+        },
+        {
+          "q_mw": 31.041,
+          "t_water_c": 292.35,
+          "t_gas_c": 552.57,
+          "pinch_c": 260.22
+        },
+        {
+          "q_mw": 33.259,
+          "t_water_c": 292.35,
+          "t_gas_c": 576.5,
+          "pinch_c": 284.15
+        },
+        {
+          "q_mw": 35.476,
+          "t_water_c": 292.35,
+          "t_gas_c": 600.43,
+          "pinch_c": 308.08
+        },
+        {
+          "q_mw": 37.693,
+          "t_water_c": 298.41,
+          "t_gas_c": 624.36,
+          "pinch_c": 325.95
+        },
+        {
+          "q_mw": 39.91,
+          "t_water_c": 324.45,
+          "t_gas_c": 648.29,
+          "pinch_c": 323.83
+        },
+        {
+          "q_mw": 42.128,
+          "t_water_c": 357.28,
+          "t_gas_c": 672.21,
+          "pinch_c": 314.94
+        },
+        {
+          "q_mw": 44.345,
+          "t_water_c": 395.38,
+          "t_gas_c": 696.14,
+          "pinch_c": 300.77
+        },
+        {
+          "q_mw": 46.562,
+          "t_water_c": 437.22,
+          "t_gas_c": 720.07,
+          "pinch_c": 282.85
+        },
+        {
+          "q_mw": 48.779,
+          "t_water_c": 481.49,
+          "t_gas_c": 744.0,
+          "pinch_c": 262.51
+        },
+        {
+          "q_mw": 50.997,
+          "t_water_c": 527.2,
+          "t_gas_c": 767.93,
+          "pinch_c": 240.73
+        }
+      ],
+      "ts_curve_points": [
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        },
+        {
+          "label": "CEP Out",
+          "s": 0.5772,
+          "t": 40.39
+        },
+        {
+          "label": "LP-FWH1",
+          "s": 1.1337,
+          "t": 84.99
+        },
+        {
+          "label": "LP-FWH2",
+          "s": 1.4969,
+          "t": 117.21
+        },
+        {
+          "label": "DA Out",
+          "s": 1.7948,
+          "t": 145.38
+        },
+        {
+          "label": "BFP Out",
+          "s": 1.7998,
+          "t": 146.75
+        },
+        {
+          "label": "HP-FWH3",
+          "s": 2.0549,
+          "t": 172.36
+        },
+        {
+          "label": "HP-FWH4",
+          "s": 2.3833,
+          "t": 206.81
+        },
+        {
+          "label": "Boiler Sat Liq",
+          "s": 3.1398,
+          "t": 287.74
+        },
+        {
+          "label": "Boiler Sat Vap",
+          "s": 5.8003,
+          "t": 287.74
+        },
+        {
+          "label": "HP Header",
+          "s": 6.8615,
+          "t": 525.0
+        },
+        {
+          "label": "HP Ext",
+          "s": 6.9785,
+          "t": 348.33
+        },
+        {
+          "label": "IP Ext",
+          "s": 7.0324,
+          "t": 262.62
+        },
+        {
+          "label": "DA Ext",
+          "s": 7.0878,
+          "t": 186.72
+        },
+        {
+          "label": "LP2 Ext",
+          "s": 7.1522,
+          "t": 124.85
+        },
+        {
+          "label": "LP1 Ext",
+          "s": 7.2454,
+          "t": 87.99
+        },
+        {
+          "label": "STG Exhaust",
+          "s": 7.4198,
+          "t": 40.29
+        },
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        }
+      ]
+    },
+    {
+      "mode_id": "islanded_offgrid",
+      "label": "Islanded (Grid Outage)",
+      "description": "132 kV utility grid breaker open; plant throttles CFB and GT load autonomously to match 60 MW IT load exactly.",
+      "maintenance_task": "Grid blackout survival / 132 kV substation bus protection maintenance",
+      "isolated_tags": [
+        "60ABA10/20"
+      ],
+      "feasible": true,
+      "gt_fuel_mwth": 97.38108830905927,
+      "duct_fuel_mwth": 26.4,
+      "cfb_coal_mwth": 41.33961319550872,
+      "cfb_biomass_mwth": 27.559742130339146,
+      "total_fuel_lhv_mwth": 192.68044363490714,
+      "coal_t_h": 5.61594745297477,
+      "biomass_t_h": 5.669432666812625,
+      "gas_t_h": 8.912238358252267,
+      "limestone_t_h": 0.36654977086588475,
+      "ash_t_h": 1.0228710193825987,
+      "fossil_co2_t_h": 38.110583707794724,
+      "biogenic_co2_t_h": 9.555856845104893,
+      "co2_intensity_kg_per_mwh_net": 494.7332258270796,
+      "otsg_steam_kg_s": 26.703941673421856,
+      "cfb_steam_kg_s": 23.412654525683337,
+      "total_hp_steam_kg_s": 50.11659619910519,
+      "steam_dump_kg_s": 0.0,
+      "condensate_kg_s": 42.77868300871686,
+      "makeup_water_kg_s": 0.7521225874780916,
+      "blowdown_kg_s": 0.35118981788525006,
+      "cw_flow_kg_s": 1867.1781325150748,
+      "cw_makeup_t_h": 120.99314298697684,
+      "otsg_gas_in_c": 702.5308207009913,
+      "otsg_stack_c": 225.22855430856106,
+      "otsg_min_pinch_c": 10.000000001002206,
+      "cfb_stack_c": 138.0,
+      "stg_exhaust_quality": 0.8917936978375929,
+      "condenser_duty_mwth": 78.12273306443073,
+      "condenser_ttd_c": 5.291590331494433,
+      "fw_final_t_c": 206.80586076938278,
+      "da_t_c": 145.37986132957093,
+      "bfp_npsha_m": 12.0,
+      "gt_gen_mw": 33.6,
+      "stg_gen_mw": 49.12725831427377,
+      "gross_gen_mw": 82.72725831427377,
+      "plant_aux_mw": 5.694664345913063,
+      "net_gen_mw": 77.0325939683607,
+      "dc_it_mw": 60.0,
+      "dc_cooling_mw": 12.30958296362023,
+      "dc_ups_pdu_loss_mw": 3.123010967623159,
+      "dc_misc_mw": 1.6,
+      "dc_total_mw": 77.03259393124338,
+      "dc_whr_mwth": 0.05035009449613337,
+      "dc_pue": 1.2838765655207232,
+      "grid_import_mw": 0.0,
+      "grid_export_mw": 3.71173172197814e-08,
+      "grid_net_mw": 3.71173172197814e-08,
+      "plant_net_lhv_eff_pct": 39.97945640727444,
+      "mass_residual_kg_s": 0.0,
+      "energy_residual_mw": 0.0,
+      "elec_residual_mw": 0.0,
+      "streams": {
+        "S01_HP_HDR": {
+          "tag": "S01",
+          "description": "HP Ring Steam Header",
+          "fluid": "Steam",
+          "p_bar": 72.0,
+          "t_c": 525.0,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.8615217209348165,
+          "mass_flow_kg_s": 50.11659619910519,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S02_STG_IN": {
+          "tag": "S02",
+          "description": "STG Stop Valve Inlet",
+          "fluid": "Steam",
+          "p_bar": 70.0,
+          "t_c": 524.1118787134328,
+          "h_kj_kg": 3469.481949177303,
+          "s_kj_kgk": 6.873883660835025,
+          "mass_flow_kg_s": 49.71566342951235,
+          "quality": 1.0,
+          "phase": "Gas"
+        },
+        "S03_STG_EXH": {
+          "tag": "S03",
+          "description": "LP Turbine Exhaust",
+          "fluid": "Wet Steam",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 2313.7943728236164,
+          "s_kj_kgk": 7.419824013419438,
+          "mass_flow_kg_s": 36.373189553358245,
+          "quality": 0.8917936978375929,
+          "phase": "Two phases"
+        },
+        "S04_COND": {
+          "tag": "S04",
+          "description": "Condenser Hotwell",
+          "fluid": "Water",
+          "p_bar": 0.075,
+          "t_c": 40.29159033149443,
+          "h_kj_kg": 168.7596420769365,
+          "s_kj_kgk": 0.5763188293431066,
+          "mass_flow_kg_s": 42.77868300871686,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S05_CEP_OUT": {
+          "tag": "S05",
+          "description": "CEP Discharge",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 40.38821533250808,
+          "h_kj_kg": 170.04197386910667,
+          "s_kj_kgk": 0.5772186985608204,
+          "mass_flow_kg_s": 42.77868300871686,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S06_LPFWH1": {
+          "tag": "S06",
+          "description": "LP-FWH 1 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 84.99302512752627,
+          "h_kj_kg": 356.6562580998104,
+          "s_kj_kgk": 1.1336691574322926,
+          "mass_flow_kg_s": 42.77868300871686,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S07_LPFWH2": {
+          "tag": "S07",
+          "description": "LP-FWH 2 Outlet",
+          "fluid": "Water",
+          "p_bar": 10.0,
+          "t_c": 117.21154593648885,
+          "h_kj_kg": 492.51934197022973,
+          "s_kj_kgk": 1.4968933639287767,
+          "mass_flow_kg_s": 42.77868300871686,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S08_DA_OUT": {
+          "tag": "S08",
+          "description": "Deaerator Outlet",
+          "fluid": "Sat Water",
+          "p_bar": 4.2,
+          "t_c": 145.37986132957093,
+          "h_kj_kg": 612.3295582079883,
+          "s_kj_kgk": 1.7947580490161013,
+          "mass_flow_kg_s": 50.46778601699044,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S09_BFP_OUT": {
+          "tag": "S09",
+          "description": "BFP Discharge",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 146.75400855733324,
+          "h_kj_kg": 623.5361134576236,
+          "s_kj_kgk": 1.7998318489742318,
+          "mass_flow_kg_s": 50.46778601699044,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S10_HPFWH3": {
+          "tag": "S10",
+          "description": "HP-FWH 3 Outlet",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 172.3578221170128,
+          "h_kj_kg": 733.8739152534671,
+          "s_kj_kgk": 2.054880933856687,
+          "mass_flow_kg_s": 50.46778601699044,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S11_FW_FINAL": {
+          "tag": "S11",
+          "description": "Final Feedwater to OTSG/CFB",
+          "fluid": "HP Water",
+          "p_bar": 88.0,
+          "t_c": 206.80586076938278,
+          "h_kj_kg": 885.823981005957,
+          "s_kj_kgk": 2.3833440758272215,
+          "mass_flow_kg_s": 50.46778601699044,
+          "quality": 0.0,
+          "phase": "Liquid"
+        },
+        "S12_BLOWDOWN": {
+          "tag": "S12",
+          "description": "CFB Boiler Blowdown",
+          "fluid": "Sat Water",
+          "p_bar": 74.0,
+          "t_c": 289.6150234758661,
+          "h_kj_kg": 1287.7185070812113,
+          "s_kj_kgk": 3.157185672039799,
+          "mass_flow_kg_s": 0.35118981788525006,
+          "quality": 0.0,
+          "phase": "Liquid"
+        }
+      },
+      "checks": [
+        {
+          "name": "Mass balance residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "kg/s",
+          "detail": ""
+        },
+        {
+          "name": "Steam First-Law residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 0.05",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "CFB turndown load",
+          "passed": true,
+          "actual": 52.99950409680605,
+          "limit": ">= 25%",
+          "unit": "%",
+          "detail": ""
+        },
+        {
+          "name": "Electrical bus residual",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "< 1e-4",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "LP exhaust steam quality",
+          "passed": true,
+          "actual": 0.8917936978375929,
+          "limit": ">= 0.88",
+          "unit": "-",
+          "detail": ""
+        },
+        {
+          "name": "Condenser TTD",
+          "passed": true,
+          "actual": 5.291590331494433,
+          "limit": ">= 2.5",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "BFP NPSHa",
+          "passed": true,
+          "actual": 12.0,
+          "limit": ">= 8.5",
+          "unit": "m",
+          "detail": "NPSHr=6.5 m, margin=5.5 m"
+        },
+        {
+          "name": "OTSG min pinch point",
+          "passed": true,
+          "actual": 10.000000001002206,
+          "limit": ">= 10.0",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "OTSG stack temp floor",
+          "passed": true,
+          "actual": 225.22855430856106,
+          "limit": ">= 110",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "CFB stack vs acid dew point",
+          "passed": true,
+          "actual": 138.0,
+          "limit": ">= 125",
+          "unit": "C",
+          "detail": ""
+        },
+        {
+          "name": "Second-Law turbine entropy",
+          "passed": true,
+          "actual": 0.5459403525844131,
+          "limit": ">= 0.0",
+          "unit": "kJ/kg-K",
+          "detail": ""
+        },
+        {
+          "name": "Grid intertie N+1 transformer",
+          "passed": true,
+          "actual": 3.907086023134884e-08,
+          "limit": "<= 100",
+          "unit": "MVA",
+          "detail": ""
+        },
+        {
+          "name": "Grid import/export MW limit",
+          "passed": true,
+          "actual": 3.71173172197814e-08,
+          "limit": "<= 90",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Data Center power continuity",
+          "passed": true,
+          "actual": 77.03259393124338,
+          "limit": "100% served",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Islanded zero-grid tolerance",
+          "passed": true,
+          "actual": 3.71173172197814e-08,
+          "limit": "<= 0.15",
+          "unit": "MW",
+          "detail": ""
+        },
+        {
+          "name": "Zero wasted steam dump",
+          "passed": true,
+          "actual": 0.0,
+          "limit": "<= 0.05",
+          "unit": "kg/s",
+          "detail": ""
+        }
+      ],
+      "equipment_status": {
+        "10EKG10/20": "RUNNING",
+        "10MBA10": "RUNNING",
+        "10MBA20": "RUNNING",
+        "10HAA10": "RUNNING",
+        "10HAA20": "RUNNING",
+        "20HFA10": "RUNNING",
+        "20HFA20": "RUNNING",
+        "20HFB10": "RUNNING",
+        "20HAA10": "RUNNING",
+        "20HAA20": "RUNNING",
+        "20HLA10": "RUNNING",
+        "20HLA20": "RUNNING",
+        "20HLE10": "RUNNING",
+        "30LBA10/20": "RUNNING",
+        "30MAA10": "RUNNING",
+        "30MAA20": "RUNNING",
+        "40MAG10": "RUNNING",
+        "40MAG20": "RUNNING",
+        "40LAA10": "RUNNING",
+        "40LAA20": "RUNNING",
+        "40LCB10/20/30": "RUNNING",
+        "40LAC10/20/30": "RUNNING",
+        "40LCD10/20": "RUNNING",
+        "40LAD10/20": "RUNNING",
+        "80DCS10/20": "RUNNING",
+        "50PAC10..60": "RUNNING",
+        "40GCA10/20": "RUNNING",
+        "60BKA10..60": "STANDBY",
+        "60ABA10/20": "MAINTENANCE",
+        "60BAT10": "RUNNING",
+        "60BAT20": "RUNNING",
+        "70HDA10": "RUNNING",
+        "70HDA20": "RUNNING",
+        "70HDA30": "RUNNING",
+        "70HDA40": "RUNNING",
+        "70UPS10": "RUNNING",
+        "70UPS20": "RUNNING",
+        "70KCH10..60": "RUNNING"
+      },
+      "otsg_tq_profile": [
+        {
+          "q_mw": 0.0,
+          "t_water_c": 206.9,
+          "t_gas_c": 225.23,
+          "pinch_c": 18.33
+        },
+        {
+          "q_mw": 1.5,
+          "t_water_c": 231.5,
+          "t_gas_c": 245.98,
+          "pinch_c": 14.48
+        },
+        {
+          "q_mw": 3.0,
+          "t_water_c": 255.13,
+          "t_gas_c": 266.73,
+          "pinch_c": 11.61
+        },
+        {
+          "q_mw": 4.5,
+          "t_water_c": 277.49,
+          "t_gas_c": 287.49,
+          "pinch_c": 10.0
+        },
+        {
+          "q_mw": 5.999,
+          "t_water_c": 292.35,
+          "t_gas_c": 308.24,
+          "pinch_c": 15.89
+        },
+        {
+          "q_mw": 7.499,
+          "t_water_c": 292.35,
+          "t_gas_c": 328.99,
+          "pinch_c": 36.64
+        },
+        {
+          "q_mw": 8.999,
+          "t_water_c": 292.35,
+          "t_gas_c": 349.74,
+          "pinch_c": 57.39
+        },
+        {
+          "q_mw": 10.499,
+          "t_water_c": 292.35,
+          "t_gas_c": 370.49,
+          "pinch_c": 78.14
+        },
+        {
+          "q_mw": 11.999,
+          "t_water_c": 292.35,
+          "t_gas_c": 391.25,
+          "pinch_c": 98.89
+        },
+        {
+          "q_mw": 13.499,
+          "t_water_c": 292.35,
+          "t_gas_c": 412.0,
+          "pinch_c": 119.65
+        },
+        {
+          "q_mw": 14.999,
+          "t_water_c": 292.35,
+          "t_gas_c": 432.75,
+          "pinch_c": 140.4
+        },
+        {
+          "q_mw": 16.499,
+          "t_water_c": 292.35,
+          "t_gas_c": 453.5,
+          "pinch_c": 161.15
+        },
+        {
+          "q_mw": 17.998,
+          "t_water_c": 292.35,
+          "t_gas_c": 474.26,
+          "pinch_c": 181.9
+        },
+        {
+          "q_mw": 19.498,
+          "t_water_c": 292.35,
+          "t_gas_c": 495.01,
+          "pinch_c": 202.66
+        },
+        {
+          "q_mw": 20.998,
+          "t_water_c": 292.35,
+          "t_gas_c": 515.76,
+          "pinch_c": 223.41
+        },
+        {
+          "q_mw": 22.498,
+          "t_water_c": 292.35,
+          "t_gas_c": 536.51,
+          "pinch_c": 244.16
+        },
+        {
+          "q_mw": 23.998,
+          "t_water_c": 292.35,
+          "t_gas_c": 557.26,
+          "pinch_c": 264.91
+        },
+        {
+          "q_mw": 25.498,
+          "t_water_c": 298.41,
+          "t_gas_c": 578.02,
+          "pinch_c": 279.61
+        },
+        {
+          "q_mw": 26.998,
+          "t_water_c": 324.45,
+          "t_gas_c": 598.77,
+          "pinch_c": 274.32
+        },
+        {
+          "q_mw": 28.497,
+          "t_water_c": 357.28,
+          "t_gas_c": 619.52,
+          "pinch_c": 262.24
+        },
+        {
+          "q_mw": 29.997,
+          "t_water_c": 395.38,
+          "t_gas_c": 640.27,
+          "pinch_c": 244.9
+        },
+        {
+          "q_mw": 31.497,
+          "t_water_c": 437.22,
+          "t_gas_c": 661.03,
+          "pinch_c": 223.8
+        },
+        {
+          "q_mw": 32.997,
+          "t_water_c": 481.49,
+          "t_gas_c": 681.78,
+          "pinch_c": 200.29
+        },
+        {
+          "q_mw": 34.497,
+          "t_water_c": 527.2,
+          "t_gas_c": 702.53,
+          "pinch_c": 175.33
+        }
+      ],
+      "ts_curve_points": [
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        },
+        {
+          "label": "CEP Out",
+          "s": 0.5772,
+          "t": 40.39
+        },
+        {
+          "label": "LP-FWH1",
+          "s": 1.1337,
+          "t": 84.99
+        },
+        {
+          "label": "LP-FWH2",
+          "s": 1.4969,
+          "t": 117.21
+        },
+        {
+          "label": "DA Out",
+          "s": 1.7948,
+          "t": 145.38
+        },
+        {
+          "label": "BFP Out",
+          "s": 1.7998,
+          "t": 146.75
+        },
+        {
+          "label": "HP-FWH3",
+          "s": 2.0549,
+          "t": 172.36
+        },
+        {
+          "label": "HP-FWH4",
+          "s": 2.3833,
+          "t": 206.81
+        },
+        {
+          "label": "Boiler Sat Liq",
+          "s": 3.1398,
+          "t": 287.74
+        },
+        {
+          "label": "Boiler Sat Vap",
+          "s": 5.8003,
+          "t": 287.74
+        },
+        {
+          "label": "HP Header",
+          "s": 6.8615,
+          "t": 525.0
+        },
+        {
+          "label": "HP Ext",
+          "s": 6.9785,
+          "t": 348.33
+        },
+        {
+          "label": "IP Ext",
+          "s": 7.0324,
+          "t": 262.62
+        },
+        {
+          "label": "DA Ext",
+          "s": 7.0878,
+          "t": 186.72
+        },
+        {
+          "label": "LP2 Ext",
+          "s": 7.1522,
+          "t": 124.85
+        },
+        {
+          "label": "LP1 Ext",
+          "s": 7.2454,
+          "t": 87.99
+        },
+        {
+          "label": "STG Exhaust",
+          "s": 7.4198,
+          "t": 40.29
+        },
+        {
+          "label": "Cond Hotwell",
+          "s": 0.5763,
+          "t": 40.29
+        }
+      ]
+    }
+  ],
+  "layout_collisions": [],
+  "datasheet_failures": [],
+  "all_checks_passed": true
+}

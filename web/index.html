@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hybrid Power Plant &amp; 60 MW IT Data Center — 3D Digital Twin</title>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="topbar">
+      <div>
+        <h1>Hybrid Power Plant &amp; Data Center 3D</h1>
+        <p class="subtitle">140 MWe installed (2x GT+OTSG, 2x Coal/Biomass CFB, 2x STG, 132 kV Grid) &rarr; 60 MW IT Tier III Data Center</p>
+      </div>
+      <div class="kpi-strip" id="kpi-strip"></div>
+      <button id="debug-toggle" class="debug-toggle-btn" title="Toggle Debug Menu (F9 or `)">Debug</button>
+    </header>
+
+    <aside class="panel left-panel">
+      <h2>Operating &amp; maintenance mode</h2>
+      <div id="mode-list" class="mode-list"></div>
+      <div id="mode-desc" class="mode-desc"></div>
+
+      <h2 class="section-gap">Interactive dispatch scaling</h2>
+      <label class="slider-row">
+        <span>DC IT load <strong id="it-val">60 MW</strong></span>
+        <input id="it-slider" type="range" min="20" max="60" step="2" value="60" />
+      </label>
+      <label class="slider-row">
+        <span>Biomass share <strong id="bio-val">40%</strong></span>
+        <input id="bio-slider" type="range" min="0" max="100" step="5" value="40" />
+      </label>
+      <p class="note">Base mode numbers come from IAPWS-IF97 solver outputs. Slider scaling interpolates linearly across verified mode runs.</p>
+
+      <h2 class="section-gap">Camera presets</h2>
+      <div class="btn-grid" id="cam-presets"></div>
+
+      <h2 class="section-gap">Layers &amp; cutaway</h2>
+      <div class="toggle-grid">
+        <label><input type="checkbox" id="toggle-cutaway" checked /> Data Center cutaway</label>
+        <label><input type="checkbox" id="toggle-flows" checked /> Fluid &amp; power flows</label>
+        <label><input type="checkbox" id="toggle-plumes" checked /> Cooling &amp; flue plumes</label>
+        <label><input type="checkbox" id="toggle-labels" /> Zone signs</label>
+      </div>
+    </aside>
+
+    <aside class="panel right-panel" id="inspector">
+      <h2>Equipment inspector</h2>
+      <p class="hint" id="inspector-empty">Click any asset in the 3D campus to inspect KKS tag, redundancy, rating, isolation valves, and live maintenance state.</p>
+      <div id="inspector-body" class="hidden"></div>
+
+      <h2 class="section-gap">Flow legend</h2>
+      <ul class="legend">
+        <li><span class="swatch" style="background:#ef4444"></span>HP Steam (72 bar, 525 C)</li>
+        <li><span class="swatch" style="background:#3b82f6"></span>HP Feedwater (88 bar, 207 C)</li>
+        <li><span class="swatch" style="background:#22d3ee"></span>Condensate / Cooling Water</li>
+        <li><span class="swatch" style="background:#f59e0b"></span>Natural Gas Import</li>
+        <li><span class="swatch" style="background:#10b981"></span>DC Waste-Heat Preheat</li>
+        <li><span class="swatch" style="background:#a855f7"></span>132 kV Grid Import / Export</li>
+        <li><span class="swatch" style="background:#f97316"></span>Isolated / Maintenance</li>
+      </ul>
+    </aside>
+
+    <section class="debug-drawer hidden" id="debug-drawer" aria-label="Debug menu">
+      <div class="debug-head">
+        <h2>Debug &amp; diagnostics menu</h2>
+        <div class="debug-head-actions">
+          <button id="dbg-copy-cam" class="cam-btn">Copy Cam</button>
+          <button id="dbg-export" class="cam-btn">Export JSON</button>
+          <button id="dbg-close" class="cam-btn">Close</button>
+        </div>
+      </div>
+      <div class="debug-tabs">
+        <button class="dbg-tab active" data-tab="dbg-stats">Stats &amp; Helpers</button>
+        <button class="dbg-tab" data-tab="dbg-checks">Solver Checks</button>
+        <button class="dbg-tab" data-tab="dbg-streams">Streams (S01-S12)</button>
+        <button class="dbg-tab" data-tab="dbg-log">Event Log</button>
+      </div>
+      <div class="dbg-pane" id="dbg-stats">
+        <div class="dbg-metrics" id="dbg-metrics"></div>
+        <div class="dbg-row">
+          <label><input type="checkbox" id="dbg-wireframe" /> Wireframe</label>
+          <label><input type="checkbox" id="dbg-bboxes" /> Asset Bounding Boxes</label>
+          <label><input type="checkbox" id="dbg-axes" /> World Axes (X/Y/Z)</label>
+          <label><input type="checkbox" id="dbg-grid" checked /> Floor Grid</label>
+          <label><input type="checkbox" id="dbg-shadows" checked /> Sun Shadows</label>
+          <label><input type="checkbox" id="dbg-force-maint" /> Force Maint Halo on Selected</label>
+        </div>
+        <label class="slider-row" style="margin-top:6px">
+          <span>Sim animation speed <strong id="dbg-speed-val">1.0x</strong></span>
+          <input id="dbg-speed" type="range" min="0" max="3" step="0.25" value="1" />
+        </label>
+        <div class="dbg-actions">
+          <button id="dbg-reset-sliders" class="cam-btn">Reset Sliders</button>
+          <button id="dbg-reload-json" class="cam-btn">Reload Report JSON</button>
+        </div>
+      </div>
+      <div class="dbg-pane hidden" id="dbg-checks"></div>
+      <div class="dbg-pane hidden" id="dbg-streams"></div>
+      <div class="dbg-pane hidden" id="dbg-log"></div>
+    </section>
+
+    <footer class="bottombar" id="energy-bar"></footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
