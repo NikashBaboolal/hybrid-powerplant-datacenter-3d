@@ -49,7 +49,7 @@ jobs:
           print("OK: cross-OS design_report.json matches within 1e-9 and web/public/data is identical")
           PY
       - name: Run pytest behavioral tests
-        run: pytest -v
+        run: python -m pytest -v
 
   build-web:
     needs: verify-sim
