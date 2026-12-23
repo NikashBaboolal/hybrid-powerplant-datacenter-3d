@@ -24,7 +24,7 @@ jobs:
       - name: Run thermodynamic and layout verifier
         run: python sim/verify_plant.py
       - name: Assert generated JSON and Markdown match committed baseline
-        run: git diff --exit-code docs/generated web/public/data
+        run: git diff --ignore-cr-at-eol --exit-code docs/generated web/public/data
       - name: Run pytest behavioral tests
         run: pytest -v
 
