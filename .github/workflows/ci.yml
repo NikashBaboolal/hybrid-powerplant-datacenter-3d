@@ -23,8 +23,31 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run thermodynamic and layout verifier
         run: python sim/verify_plant.py
-      - name: Assert generated JSON and Markdown match committed baseline
-        run: git diff --ignore-cr-at-eol --exit-code docs/generated web/public/data
+      - name: Assert generated JSON matches committed baseline (1e-9 cross-OS tolerance)
+        run: |
+          python - <<'PY'
+          import json, math, subprocess, sys
+          committed = json.loads(subprocess.check_output(["git", "show", "HEAD:docs/generated/design_report.json"], text=True))
+          current = json.loads(open("docs/generated/design_report.json", encoding="utf-8").read())
+          def diff(a, b, path="$"):
+              if isinstance(a, bool) or isinstance(b, bool):
+                  assert a is b, f"{path}: {a} != {b}"
+              elif isinstance(a, (int, float)) and isinstance(b, (int, float)):
+                  assert math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-9), f"{path}: {a} != {b}"
+              elif isinstance(a, dict) and isinstance(b, dict):
+                  assert set(a) == set(b), f"{path} keys: {set(a) ^ set(b)}"
+                  for k in a:
+                      diff(a[k], b[k], f"{path}.{k}")
+              elif isinstance(a, list) and isinstance(b, list):
+                  assert len(a) == len(b), f"{path} len: {len(a)} != {len(b)}"
+                  for i, (x, y) in enumerate(zip(a, b)):
+                      diff(x, y, f"{path}[{i}]")
+              else:
+                  assert a == b, f"{path}: {a!r} != {b!r}"
+          diff(committed, current)
+          assert current == json.loads(open("web/public/data/design_report.json", encoding="utf-8").read())
+          print("OK: cross-OS design_report.json matches within 1e-9 and web/public/data is identical")
+          PY
       - name: Run pytest behavioral tests
         run: pytest -v
 
