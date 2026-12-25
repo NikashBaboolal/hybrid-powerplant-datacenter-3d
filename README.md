@@ -7,7 +7,7 @@ This repository holds a verified engineering design, parametric 3D CAD assembly,
 - **Thermodynamic and electrical solver (`sim/`).** Uses real `IAPWS-IF97` steam tables (`iapws`) to close mass, energy, entropy, pinch, NPSH, combustion, and grid-tie balances across 9 operating and N-1 maintenance modes.
 - **Parametric 3D CAD (`cad/build_plant_cad.py`).** Builds a 170-solid OpenCASCADE B-Rep campus model (`cad/exports/plant_master.step` and `plant_master.stl`) at 1:1000 scale (`1 mm = 1 m`) with zero overlaps and zero floating parts.
 - **AutoCAD DXF and ArtCraft CADCraft CLI (`cad/generate_dxf.py` + `cadcraft-cli 0.22.1`).** Generates `site_plot_plan.dxf` and orthogonal `plant_pid.dxf` directly from `docs/generated/design_report.json`, exports `.dwg`, `.pdf`, `.svg`, and `.png` sheets, and runs `roundtrip` checks (4/4 opened, 0 crashes; DXF/DWG header and text-insert normalization diffs are logged in `cad/exports/roundtrip_audit/report.md`).
-- **Interactive 3D web twin (`web/`).** Vite plus Three.js scene driven by `design_report.json` with mode switching, maintenance isolation halos, reversible grid import and export flows, cooling tower plumes, data center cutaway, click-to-inspect KKS metadata, and a toggleable **Debug** menu (`F9` or backtick) with live solver residuals, stream table, wireframe, bounding boxes, FPS stats, and event log.
+- **Interactive 3D web twin (`web/`).** Vite plus Three.js scene driven by `design_report.json` with modular engineering builders (`web/src/builders/turbines_fw.js`, `boilers_gas.js`, `yard_dc.js`), 7 seamless ArtCraft MaterialCraft PBR texture sets (`scripts/generate_materials.ps1`, `materialcraft-cli 0.5.0`), Daylight/Dusk procedural sky dome and `RoomEnvironment` PMREM lighting, mode switching, isolated maintenance amber wireframe halos, reversible grid import and export flows, cooling tower plumes, data center cutaway, click-to-inspect KKS metadata, and a toggleable **Debug** menu (`F9` or backtick) with live solver residuals, stream table, wireframe, bounding boxes, FPS stats, and event log.
 - **Decision trail (`decisions.tsv`).** Append-only log of architecture calls, root-cause fixes, and verification outputs.
 
 ## Campus architecture
@@ -67,7 +67,13 @@ All 9 modes pass every physics and continuity gate while serving 100% of the 60 
 
 ## Engineering visuals
 
-![Interactive 3D digital twin with debug menu](docs/images/web_digital_twin.png)
+![Campus overview in Daylight lighting](docs/images/realism_01_campus_overview.png)
+![Turbine and feedwater hall close-up](docs/images/realism_02_turbine_fw.png)
+![CFB boilers, cyclones, dome, and baghouses](docs/images/realism_03_cfb_boilers.png)
+![Gas turbines, intake louvers, and OTSGs](docs/images/realism_04_gas_otsg.png)
+![Cooling tower and 132 kV GIS switchyard](docs/images/realism_05_cooling_switchyard.png)
+![Data center cutaway with racks, LEDs, busways, and CDUs](docs/images/realism_06_datacenter_cutaway.png)
+![Interactive 3D digital twin with Solid Fuel amber halos and debug menu](docs/images/web_digital_twin.png)
 ![Master site plot plan rendered with ArtCraft CADCraft CLI](docs/images/site_plot_plan.png)
 ![Orthogonal P&ID rendered with ArtCraft CADCraft CLI](docs/images/plant_pid.png)
 ![T-s diagram](docs/images/ts_diagram.png)
@@ -98,9 +104,10 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-Run the interactive 3D web twin locally:
+Run the interactive 3D web twin locally (and optionally regenerate PBR textures with ArtCraft `materialcraft-cli 0.5.0`):
 
 ```powershell
+.\scripts\generate_materials.ps1
 cd web
 npm install
 npm run dev

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M18 4L8 18h7l-1 10 10-14h-7l1-10z' fill='%2338bdf8'/%3E%3C/svg%3E" />
     <title>Hybrid Power Plant &amp; 60 MW IT Data Center — 3D Digital Twin</title>
   </head>
   <body>
@@ -42,6 +43,13 @@
         <label><input type="checkbox" id="toggle-flows" checked /> Fluid &amp; power flows</label>
         <label><input type="checkbox" id="toggle-plumes" checked /> Cooling &amp; flue plumes</label>
         <label><input type="checkbox" id="toggle-labels" /> Zone signs</label>
+      </div>
+      <div class="lighting-switch">
+        <span>Lighting</span>
+        <div class="seg-btns">
+          <button id="light-day" class="seg-btn active" type="button">Daylight</button>
+          <button id="light-dusk" class="seg-btn" type="button">Dusk</button>
+        </div>
       </div>
     </aside>
 
@@ -86,9 +94,10 @@
           <label><input type="checkbox" id="dbg-grid" checked /> Floor Grid</label>
           <label><input type="checkbox" id="dbg-shadows" checked /> Sun Shadows</label>
           <label><input type="checkbox" id="dbg-force-maint" /> Force Maint Halo on Selected</label>
+          <label><input type="checkbox" id="dbg-dusk" /> Dusk Lighting</label>
         </div>
         <label class="slider-row" style="margin-top:6px">
-          <span>Sim animation speed <strong id="dbg-speed-val">1.0x</strong></span>
+          <span>Sim animation speed <strong id="dbg-speed-val">1.00x</strong></span>
           <input id="dbg-speed" type="range" min="0" max="3" step="0.25" value="1" />
         </label>
         <div class="dbg-actions">

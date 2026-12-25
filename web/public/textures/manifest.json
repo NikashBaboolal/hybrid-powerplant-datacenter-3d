@@ -1,0 +1,81 @@
+{
+    "generator":  "ArtCraft MaterialCraft CLI (materialcraft-cli 0.5.0 (c913d46 2026-12-07))",
+    "script":  "scripts/generate_materials.ps1",
+    "normalSpace":  "opengl",
+    "resolution":  512,
+    "maps":  [
+                 "albedo",
+                 "normal",
+                 "roughness"
+             ],
+    "omittedMaps":  [
+                        "height",
+                        "metallic",
+                        "ambientocclusion"
+                    ],
+    "materials":  {
+                      "concrete":  {
+                                       "albedo":  "concrete_albedo.png",
+                                       "normal":  "concrete_normal.png",
+                                       "roughness":  "concrete_roughness.png",
+                                       "repeat":  [
+                                                      4,
+                                                      4
+                                                  ]
+                                   },
+                      "asphalt":  {
+                                      "albedo":  "asphalt_albedo.png",
+                                      "normal":  "asphalt_normal.png",
+                                      "roughness":  "asphalt_roughness.png",
+                                      "repeat":  [
+                                                     8,
+                                                     8
+                                                 ]
+                                  },
+                      "corrugated":  {
+                                         "albedo":  "corrugated_albedo.png",
+                                         "normal":  "corrugated_normal.png",
+                                         "roughness":  "corrugated_roughness.png",
+                                         "repeat":  [
+                                                        3,
+                                                        2
+                                                    ]
+                                     },
+                      "brushed_metal":  {
+                                            "albedo":  "brushed_metal_albedo.png",
+                                            "normal":  "brushed_metal_normal.png",
+                                            "roughness":  "brushed_metal_roughness.png",
+                                            "repeat":  [
+                                                           2,
+                                                           2
+                                                       ]
+                                        },
+                      "louver":  {
+                                     "albedo":  "louver_albedo.png",
+                                     "normal":  "louver_normal.png",
+                                     "roughness":  "louver_roughness.png",
+                                     "repeat":  [
+                                                    2,
+                                                    2
+                                                ]
+                                 },
+                      "boiler_lagging":  {
+                                             "albedo":  "boiler_lagging_albedo.png",
+                                             "normal":  "boiler_lagging_normal.png",
+                                             "roughness":  "boiler_lagging_roughness.png",
+                                             "repeat":  [
+                                                            3,
+                                                            3
+                                                        ]
+                                         },
+                      "grating":  {
+                                      "albedo":  "grating_albedo.png",
+                                      "normal":  "grating_normal.png",
+                                      "roughness":  "grating_roughness.png",
+                                      "repeat":  [
+                                                     4,
+                                                     4
+                                                 ]
+                                  }
+                  }
+}

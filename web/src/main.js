@@ -1,108 +1,153 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import './style.css';
-
-const toW = (x, y, z = 0) => new THREE.Vector3(x, z, -y);
+import { createHelpers } from './helpers.js';
+import { createMaterials, createSkyDome } from './materials.js';
+import { buildTurbineFWAsset } from './builders/turbines_fw.js';
+import { buildBoilerGasAsset } from './builders/boilers_gas.js';
+import { buildYardDCAsset } from './builders/yard_dc.js';
 
 const CAMERA_PRESETS = [
-  { name: 'Campus', pos: [185, 128, 178], target: [4, 6, 0] },
-  { name: 'Gas / OTSG', pos: [-96, 36, 108], target: [-86, 8, 42] },
-  { name: 'CFB Boilers', pos: [-112, 54, 6], target: [-88, 16, -38] },
-  { name: 'Turbine & FW', pos: [-18, 38, 66], target: [-20, 9, 0] },
-  { name: 'Switchyard', pos: [72, 34, 112], target: [40, 5, 52] },
-  { name: 'Data Center', pos: [132, 38, -72], target: [94, 5, -12] },
+  { name: 'Campus', pos: [178, 114, 174], target: [-4, 8, -2] },
+  { name: 'Gas / OTSG', pos: [-102, 42, 134], target: [-98, 9, 44] },
+  { name: 'CFB Boilers', pos: [-108, 62, 34], target: [-90, 22, -40] },
+  { name: 'Turbine & FW', pos: [-10, 32, 56], target: [-22, 9, -4] },
+  { name: 'Switchyard', pos: [48, 48, 152], target: [26, 7, 56] },
+  { name: 'Data Center', pos: [148, 38, -68], target: [90, 5, -12] },
 ];
 
-const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('scene'), antialias: true });
+const LIGHTING_PRESETS = {
+  daylight: {
+    label: 'Daylight',
+    bg: '#b9cce0',
+    fogColor: '#c8d6e4',
+    fogNear: 280,
+    fogFar: 690,
+    exposure: 0.98,
+    envIntensity: 0.88,
+    skyZenith: '#4b7eb4',
+    skyHorizon: '#dce6f0',
+    skyGround: '#a8b4be',
+    sunColor: '#fff5df',
+    sunDir: [145, 195, 130],
+    sunIntensity: 2.35,
+    sunGlow: 0.32,
+    hemiSky: '#dfeeff',
+    hemiGround: '#6c7278',
+    hemiIntensity: 0.95,
+    fillColor: '#98c1e8',
+    fillIntensity: 0.62,
+    bounceColor: '#ffd9ad',
+    bounceIntensity: 0.28,
+    apronColor: '#8d959c',
+    padColor: '#76808a',
+    zoneEdgeColor: '#4b5563',
+    glassGlowEmissive: 0.6,
+    ledEmissive: 1.05,
+    gridOpacity: 0.16,
+  },
+  dusk: {
+    label: 'Dusk',
+    bg: '#101b2f',
+    fogColor: '#1a2842',
+    fogNear: 240,
+    fogFar: 600,
+    exposure: 1.06,
+    envIntensity: 0.42,
+    skyZenith: '#0c162c',
+    skyHorizon: '#e08b55',
+    skyGround: '#1b2434',
+    sunColor: '#ffaa64',
+    sunDir: [-165, 58, -110],
+    sunIntensity: 1.45,
+    sunGlow: 0.68,
+    hemiSky: '#587db5',
+    hemiGround: '#242933',
+    hemiIntensity: 0.58,
+    fillColor: '#6ea8f0',
+    fillIntensity: 0.72,
+    bounceColor: '#f59e0b',
+    bounceIntensity: 0.22,
+    apronColor: '#182233',
+    padColor: '#2d3748',
+    zoneEdgeColor: '#475569',
+    glassGlowEmissive: 1.75,
+    ledEmissive: 2.1,
+    gridOpacity: 0.26,
+  },
+};
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: document.getElementById('scene'),
+  antialias: true,
+  powerPreference: 'high-performance',
+});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.08;
+renderer.toneMappingExposure = LIGHTING_PRESETS.daylight.exposure;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#0c1424');
-scene.fog = new THREE.Fog('#0c1424', 260, 620);
+scene.background = new THREE.Color(LIGHTING_PRESETS.daylight.bg);
+scene.fog = new THREE.Fog(
+  LIGHTING_PRESETS.daylight.fogColor,
+  LIGHTING_PRESETS.daylight.fogNear,
+  LIGHTING_PRESETS.daylight.fogFar
+);
 
-const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.5, 1200);
+// Image-based reflections via RoomEnvironment for realistic metals & glass
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+scene.environment = envRT.texture;
+scene.environmentIntensity = LIGHTING_PRESETS.daylight.envIntensity;
+pmrem.dispose();
+
+// Procedural sky dome
+const sky = createSkyDome();
+scene.add(sky.mesh);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.5, 1400);
 camera.position.set(...CAMERA_PRESETS[0].pos);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
 controls.target.set(...CAMERA_PRESETS[0].target);
-controls.maxPolarAngle = Math.PI * 0.485;
-controls.minDistance = 18;
-controls.maxDistance = 420;
+controls.maxPolarAngle = Math.PI * 0.488;
+controls.minDistance = 16;
+controls.maxDistance = 440;
 
-// Lighting
-scene.add(new THREE.HemisphereLight('#b6d4fe', '#283244', 0.85));
-const sun = new THREE.DirectionalLight('#fff6e5', 1.65);
-sun.position.set(140, 195, 130);
+// Lighting rig
+const hemi = new THREE.HemisphereLight('#dfeeff', '#6c7278', 0.95);
+scene.add(hemi);
+
+const sun = new THREE.DirectionalLight('#fff5df', 2.35);
+sun.position.set(145, 195, 130);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.camera.left = -180;
-sun.shadow.camera.right = 180;
-sun.shadow.camera.top = 150;
-sun.shadow.camera.bottom = -150;
-sun.shadow.camera.near = 20;
-sun.shadow.camera.far = 520;
-sun.shadow.bias = -0.0005;
+sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.camera.left = -175;
+sun.shadow.camera.right = 175;
+sun.shadow.camera.top = 135;
+sun.shadow.camera.bottom = -135;
+sun.shadow.camera.near = 30;
+sun.shadow.camera.far = 540;
+sun.shadow.bias = -0.00025;
+sun.shadow.normalBias = 0.04;
 scene.add(sun);
 
-const rim = new THREE.DirectionalLight('#60a5fa', 0.45);
-rim.position.set(-160, 80, -140);
-scene.add(rim);
+const fill = new THREE.DirectionalLight('#98c1e8', 0.62);
+fill.position.set(-160, 85, -140);
+scene.add(fill);
 
-// Ground apron & campus slab
-const ground = new THREE.Mesh(
-  new THREE.PlaneGeometry(1400, 1400),
-  new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.96, metalness: 0.05 })
-);
-ground.rotation.x = -Math.PI / 2;
-ground.position.y = -3.1;
-ground.receiveShadow = true;
-scene.add(ground);
+const warmBounce = new THREE.DirectionalLight('#ffd9ad', 0.28);
+warmBounce.position.set(-110, 40, 140);
+scene.add(warmBounce);
 
-const slab = new THREE.Mesh(
-  new THREE.BoxGeometry(292, 3, 192),
-  new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.88, metalness: 0.08 })
-);
-slab.position.set(0, -1.5, 0);
-slab.receiveShadow = true;
-scene.add(slab);
-
-const grid = new THREE.GridHelper(320, 32, '#475569', '#1e293b');
-grid.position.y = 0.04;
-scene.add(grid);
-
-// State containers
-let report = null;
-let activeMode = null;
-let itOverride = 60;
-let bioOverride = 40;
-let selectedTag = null;
-const assetGroups = new Map();
-const maintHalos = new Map();
-const bboxHelpers = [];
-const dcRoofs = [];
-const flowSystems = [];
-const fanRotors = [];
-const plumes = [];
-const zoneSignMeshes = [];
+// Shared helpers & materials
 const debugLogs = [];
-let targetCam = null;
-let simSpeed = 1.0;
-let forceMaintSelected = false;
-let fpsSmoothed = 60;
-let lastHudTick = 0;
-
-const worldAxes = new THREE.AxesHelper(60);
-worldAxes.position.y = 0.2;
-worldAxes.visible = false;
-scene.add(worldAxes);
-
 function logDbg(msg, isError = false) {
   const ts = new Date().toISOString().slice(11, 19);
   debugLogs.unshift({ ts, msg, isError });
@@ -118,45 +163,149 @@ function logDbg(msg, isError = false) {
 window.addEventListener('error', (ev) => logDbg(`ERROR: ${ev.message}`, true));
 window.addEventListener('unhandledrejection', (ev) => logDbg(`REJECT: ${ev.reason}`, true));
 
-function stdMat(color, roughness = 0.55, metalness = 0.35, extras = {}) {
-  return new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extras });
-}
+const helpers = createHelpers(scene);
+const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+const mats = createMaterials(maxAniso, (msg) => logDbg(msg));
+const { toW, fanRotors, dcRoofs, plumes } = helpers;
 
-function addBox(parent, sx, sy, sz, lx, ly, lz, mat, cast = true) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sz, sy), mat);
-  m.position.set(lx, lz + sz / 2, -ly);
-  m.castShadow = cast;
+// Industrial ground apron, campus concrete slab & grid
+const apronMat = new THREE.MeshStandardMaterial({ color: LIGHTING_PRESETS.daylight.apronColor, roughness: 0.96, metalness: 0.02 });
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), apronMat);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.35;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const slab = new THREE.Mesh(new THREE.BoxGeometry(298, 0.4, 198), mats.concrete);
+slab.position.set(0, -0.2, 0);
+slab.receiveShadow = true;
+scene.add(slab);
+
+// Subtle chamfered concrete apron curb around campus slab
+const curbMat = mats.concreteDark;
+const curbH = 0.25;
+const mkCurb = (sx, sz, px, pz) => {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(sx, curbH, sz), curbMat);
+  m.position.set(px, curbH / 2 - 0.1, pz);
   m.receiveShadow = true;
-  parent.add(m);
-  return m;
-}
-
-function addCylV(parent, r, h, lx, ly, lz, mat, seg = 24) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), mat);
-  m.position.set(lx, lz + h / 2, -ly);
   m.castShadow = true;
-  m.receiveShadow = true;
-  parent.add(m);
-  return m;
+  scene.add(m);
+};
+mkCurb(300, 0.9, 0, -99);
+mkCurb(300, 0.9, 0, 99);
+mkCurb(0.9, 198, -149.5, 0);
+mkCurb(0.9, 198, 149.5, 0);
+
+// Rectangular floor grid clipped cleanly inside the 298x198 concrete slab
+const gridPts = [];
+const gridXHalf = 148;
+const gridZHalf = 98;
+const gridStep = 10;
+for (let x = -140; x <= 140; x += gridStep) {
+  gridPts.push(x, 0, -gridZHalf, x, 0, gridZHalf);
+}
+for (let z = -90; z <= 90; z += gridStep) {
+  gridPts.push(-gridXHalf, 0, z, gridXHalf, 0, z);
+}
+const gridGeo = new THREE.BufferGeometry();
+gridGeo.setAttribute('position', new THREE.Float32BufferAttribute(gridPts, 3));
+const gridMat = new THREE.LineBasicMaterial({
+  color: '#64748b',
+  transparent: true,
+  opacity: LIGHTING_PRESETS.daylight.gridOpacity,
+  depthWrite: false,
+});
+const grid = new THREE.LineSegments(gridGeo, gridMat);
+grid.position.y = 0.03;
+const gridMats = [gridMat];
+scene.add(grid);
+
+// State containers
+let report = null;
+let activeMode = null;
+let lightingMode = 'daylight';
+let itOverride = 60;
+let bioOverride = 40;
+let selectedTag = null;
+const assetGroups = new Map();
+const maintHalos = new Map();
+const bboxHelpers = [];
+const flowSystems = [];
+const zoneSignMeshes = [];
+const zonePadMats = [];
+const zoneEdgeMats = [];
+const beacons = [];
+let targetCam = null;
+let simSpeed = 1.0;
+let forceMaintSelected = false;
+let wireframeOn = false;
+let fpsSmoothed = 60;
+let lastHudTick = 0;
+
+const worldAxes = new THREE.AxesHelper(60);
+worldAxes.position.y = 0.25;
+worldAxes.visible = false;
+scene.add(worldAxes);
+
+function setLightingMode(mode) {
+  const p = LIGHTING_PRESETS[mode] || LIGHTING_PRESETS.daylight;
+  lightingMode = mode in LIGHTING_PRESETS ? mode : 'daylight';
+
+  scene.background.set(p.bg);
+  scene.fog.color.set(p.fogColor);
+  scene.fog.near = p.fogNear;
+  scene.fog.far = p.fogFar;
+  renderer.toneMappingExposure = p.exposure;
+  scene.environmentIntensity = p.envIntensity;
+
+  sky.uniforms.uZenith.value.set(p.skyZenith);
+  sky.uniforms.uHorizon.value.set(p.skyHorizon);
+  sky.uniforms.uGround.value.set(p.skyGround);
+  sky.uniforms.uSunColor.value.set(p.sunColor);
+  sky.uniforms.uSunDir.value.set(...p.sunDir).normalize();
+  sky.uniforms.uSunGlow.value = p.sunGlow;
+
+  sun.color.set(p.sunColor);
+  sun.position.set(...p.sunDir);
+  sun.intensity = p.sunIntensity;
+
+  hemi.color.set(p.hemiSky);
+  hemi.groundColor.set(p.hemiGround);
+  hemi.intensity = p.hemiIntensity;
+
+  fill.color.set(p.fillColor);
+  fill.intensity = p.fillIntensity;
+
+  warmBounce.color.set(p.bounceColor);
+  warmBounce.intensity = p.bounceIntensity;
+
+  apronMat.color.set(p.apronColor);
+  zonePadMats.forEach((zm) => zm.color.set(p.padColor));
+  zoneEdgeMats.forEach((em) => em.color.set(p.zoneEdgeColor));
+  gridMats.forEach((gm) => { gm.opacity = p.gridOpacity; });
+
+  mats.glassGlow.emissiveIntensity = p.glassGlowEmissive;
+  mats.ledTeal.emissiveIntensity = p.ledEmissive;
+  mats.ledBlue.emissiveIntensity = p.ledEmissive;
+
+  // Sync UI buttons & debug checkbox
+  const dayBtn = document.getElementById('light-day');
+  const duskBtn = document.getElementById('light-dusk');
+  const dbgDusk = document.getElementById('dbg-dusk');
+  if (dayBtn) dayBtn.classList.toggle('active', lightingMode === 'daylight');
+  if (duskBtn) duskBtn.classList.toggle('active', lightingMode === 'dusk');
+  if (dbgDusk) dbgDusk.checked = lightingMode === 'dusk';
+
+  logDbg(`Lighting -> ${p.label}`);
 }
 
-function addCylHX(parent, r, len, lx, ly, lcZ, mat, seg = 24) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat);
-  m.rotation.z = Math.PI / 2;
-  m.position.set(lx, lcZ, -ly);
-  m.castShadow = true;
-  m.receiveShadow = true;
-  parent.add(m);
-  return m;
-}
-
-function makeLabelSprite(text, color = '#e2e8f0') {
+function makeLabelSprite(text, color = '#f1f5f9') {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 96;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
   ctx.lineWidth = 4;
   ctx.fillRect(6, 10, 500, 76);
   ctx.strokeRect(6, 10, 500, 76);
@@ -166,235 +315,177 @@ function makeLabelSprite(text, color = '#e2e8f0') {
   ctx.textBaseline = 'middle';
   ctx.fillText(text, 256, 48);
   const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
   sp.scale.set(28, 5.2, 1);
   return sp;
 }
 
+function buildCampusRoadsAndFence() {
+  // Asphalt perimeter loop & central service avenue (x=38, clear of 60BAT/70UPS/80DCS & terminating at GIS switchyard)
+  const addRoad = (sx, sy, lx, ly) => helpers.box(scene, sx, sy, 0.08, lx, ly, 0.0, mats.asphalt, false);
+  addRoad(286, 6.2, 0, -90);
+  addRoad(286, 6.2, 0, 90);
+  addRoad(6.0, 125.9, 38.0, 23.95);  // y=-39..86.9 north of 60ABA10/20 switchyard (flush to N road)
+  addRoad(6.0, 13.9, 38.0, -79.95);  // y=-86.9..-73 south gate stub (flush between S road & switchyard)
+  addRoad(6.0, 173.8, -142, 0);      // y=-86.9..86.9 flush between N & S roads
+
+  // Painted yellow road center dashes & edge lines
+  const dashMat = new THREE.MeshBasicMaterial({ color: '#eab308' });
+  const addDashLineX = (x0, x1, y, step = 8.0) => {
+    for (let x = x0; x <= x1; x += step) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.03, 0.22), dashMat);
+      m.position.set(x, 0.09, -y);
+      scene.add(m);
+    }
+  };
+  const addDashLineY = (y0, y1, x, step = 8.0) => {
+    for (let y = y0; y <= y1; y += step) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.03, 3.4), dashMat);
+      m.position.set(x, 0.09, -y);
+      scene.add(m);
+    }
+  };
+  addDashLineX(-138, 138, -90);
+  addDashLineX(-138, 138, 90);
+  addDashLineY(-35, 84, 38.0);
+  addDashLineY(-85, -77, 38.0);
+  addDashLineY(-84, 84, -142);
+
+  // Crisp edge striping along north/south perimeter roads
+  const stripeMat = new THREE.MeshBasicMaterial({ color: '#f8fafc', transparent: true, opacity: 0.72 });
+  for (const y of [-92.6, -87.4, 87.4, 92.6]) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(284, 0.025, 0.14), stripeMat);
+    m.position.set(0, 0.088, -y);
+    scene.add(m);
+  }
+
+  // Pedestrian crosswalk stripes near DCS Control Room & Data Center avenue
+  for (let i = -2; i <= 2; i++) {
+    const cw = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.028, 3.2), stripeMat);
+    cw.position.set(38.0 + i * 0.9, 0.09, -24);
+    scene.add(cw);
+  }
+
+  // Perimeter security fence posts & dual rails (with openings at West gas, East grid, South gate)
+  const postGeo = new THREE.CylinderGeometry(0.08, 0.09, 2.6, 6);
+  const fenceGroup = new THREE.Group();
+  fenceGroup.name = 'PerimeterFence';
+  const addFenceSeg = (x1, y1, x2, y2) => {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    const nPosts = Math.max(2, Math.floor(len / 12) + 1);
+    for (let i = 0; i < nPosts; i++) {
+      const t = i / (nPosts - 1);
+      const px = x1 + dx * t;
+      const py = y1 + dy * t;
+      const post = new THREE.Mesh(postGeo, mats.steelGalv);
+      post.position.set(px, 1.3, -py);
+      post.castShadow = true;
+      fenceGroup.add(post);
+    }
+    const ang = Math.atan2(dy, dx);
+    for (const rz of [0.95, 2.25]) {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(len, 0.08, 0.08), mats.steelGalv);
+      rail.position.set((x1 + x2) / 2, rz, -((y1 + y2) / 2));
+      rail.rotation.y = ang;
+      fenceGroup.add(rail);
+    }
+  };
+  // North boundary
+  addFenceSeg(-148, 96, 148, 96);
+  // South boundary with main gate gap near x=32..44 aligned to x=38 avenue
+  addFenceSeg(-148, -96, 32, -96);
+  addFenceSeg(44, -96, 148, -96);
+  // West boundary with gas-import pipe opening near y=-64..-52
+  addFenceSeg(-148, -96, -148, -66);
+  addFenceSeg(-148, -50, -148, 96);
+  // East boundary with 132 kV transmission corridor opening near y=-74..-56
+  addFenceSeg(148, -96, 148, -76);
+  addFenceSeg(148, -54, 148, 96);
+  scene.add(fenceGroup);
+
+  // Subtle street/yard light poles along main avenue west curb (clear of switchyard, transformers & UPS)
+  const poleMat = mats.steelDark;
+  const lampMat = mats.glassGlow;
+  const addYardLight = (lx, ly) => {
+    helpers.cylV(scene, 0.09, 0.14, 9.0, lx, ly, 0, poleMat, 8);
+    helpers.box(scene, 1.6, 0.25, 0.16, lx + 0.7, ly, 8.9, poleMat, false);
+    const bulb = helpers.box(scene, 0.75, 0.35, 0.14, lx + 1.15, ly, 8.76, lampMat, false);
+    bulb.castShadow = false;
+  };
+  for (const ly of [-32, 8, 48, 82]) {
+    addYardLight(34.5, ly);
+  }
+}
+
 function buildCampusFromReport() {
-  // Zone outlines and optional signposts
+  // Zone concrete pads & subtle perimeter lines
   Object.values(report.layout.zones).forEach((z) => {
-    const pad = new THREE.Mesh(
-      new THREE.PlaneGeometry(z.w, z.d),
-      new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.92, polygonOffset: true, polygonOffsetFactor: -1 })
-    );
+    const padMat = new THREE.MeshStandardMaterial({
+      color: LIGHTING_PRESETS.daylight.padColor,
+      roughness: 0.9,
+      metalness: 0.04,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+    });
+    zonePadMats.push(padMat);
+    const pad = new THREE.Mesh(new THREE.PlaneGeometry(z.w, z.d), padMat);
     pad.rotation.x = -Math.PI / 2;
-    pad.position.set(z.x, 0.06, -z.y);
+    pad.position.set(z.x, 0.04, -z.y);
     pad.receiveShadow = true;
     scene.add(pad);
 
-    const edges = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.PlaneGeometry(z.w, z.d)),
-      new THREE.LineBasicMaterial({ color: '#475569' })
-    );
+    const edgeMat = new THREE.LineBasicMaterial({ color: LIGHTING_PRESETS.daylight.zoneEdgeColor });
+    zoneEdgeMats.push(edgeMat);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(z.w, z.d)), edgeMat);
     edges.rotation.x = -Math.PI / 2;
-    edges.position.set(z.x, 0.09, -z.y);
+    edges.position.set(z.x, 0.07, -z.y);
     scene.add(edges);
 
     const sp = makeLabelSprite(z.label);
-    sp.position.set(z.x, 22, -z.y);
+    sp.position.set(z.x, 23, -z.y);
     sp.visible = false;
     scene.add(sp);
     zoneSignMeshes.push(sp);
   });
 
-  // Perimeter campus road markings
-  const roadMat = stdMat('#1f2937', 0.9, 0.05);
-  addBox(scene, 286, 6, 0.12, 0, -90, 0.01, roadMat, false);
-  addBox(scene, 286, 6, 0.12, 0, 90, 0.01, roadMat, false);
-  addBox(scene, 6, 180, 0.12, 42, 0, 0.01, roadMat, false);
+  buildCampusRoadsAndFence();
 
-  // Build every asset with authentic silhouette
+  // Build every asset using the modular engineering builders
   report.layout.assets.forEach((a) => {
-    const g = new THREE.Group();
+    let g =
+      buildTurbineFWAsset(a, mats, helpers) ||
+      buildBoilerGasAsset(a, mats, helpers) ||
+      buildYardDCAsset(a, mats, helpers);
+
+    if (!g) {
+      logDbg(`No builder matched asset ${a.tag} (${a.type}); using placeholder`, true);
+      g = new THREE.Group();
+      helpers.box(g, a.sx || 6, a.sy || 6, a.sz || 6, a.x, a.y, a.z || 0, mats.orange);
+    }
+
     g.userData.tag = a.tag;
     g.userData.asset = a;
-    const baseCol = new THREE.Color(a.color);
-    const steel = stdMat('#64748b', 0.45, 0.65);
-    const concrete = stdMat('#475569', 0.85, 0.1);
 
-    if (a.type === 'gas_skid') {
-      addBox(g, 14, 10, 0.8, a.x, a.y, 0, concrete);
-      addCylHX(g, 1.0, 10, a.x, a.y - 2.5, 1.8, stdMat('#d97706', 0.4, 0.5));
-      addCylHX(g, 1.0, 10, a.x, a.y + 2.5, 1.8, stdMat('#d97706', 0.4, 0.5));
-    } else if (a.type === 'gt') {
-      addBox(g, 5.5, 6.8, 7.2, a.x - 6, a.y, 0, stdMat('#94a3b8', 0.5, 0.4));
-      addBox(g, 10.8, 4.8, 0.6, a.x + 2.5, a.y, 0, concrete);
-      addCylHX(g, 2.4, 11.2, a.x + 2.5, a.y, 3.0, stdMat(baseCol, 0.38, 0.55));
-    } else if (a.type === 'otsg') {
-      addBox(g, 15, 9.2, 14.5, a.x, a.y, 0, stdMat(baseCol, 0.48, 0.42));
-      addBox(g, 11, 5.0, 5.0, a.x - 13, a.y, 1.2, stdMat('#b45309', 0.55, 0.45));
-      addBox(g, 1.6, 3.6, 1.2, a.x - 13, a.y, 0, concrete);
-      addCylV(g, 1.45, 14, a.x + 4, a.y, 14.5, steel);
-      addCylV(g, 0.9, 13, a.x - 10, a.y, 6.2, steel);
-      addPlume(a.x + 4, a.y, 29.0, 1.2, a.tag, 'otsg');
-    } else if (a.type === 'silo') {
-      addCylV(g, 5.8, 19, a.x, a.y, 0, stdMat('#475569', 0.8, 0.15));
-      addCylV(g, 6.1, 1.4, a.x, a.y, 19, steel);
-      addBox(g, 24.4, 2.0, 1.8, a.x + 18, a.y, 11, steel);
-      addBox(g, 1.0, 1.8, 11, a.x + 18, a.y, 0, concrete);
-    } else if (a.type === 'dome') {
-      addCylV(g, 9.2, 5.0, a.x, a.y, 0, concrete, 32);
-      const cap = new THREE.Mesh(
-        new THREE.SphereGeometry(9.2, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2),
-        stdMat('#15803d', 0.55, 0.25)
-      );
-      cap.position.set(a.x, 5.0, -a.y);
-      cap.castShadow = true;
-      g.add(cap);
-    } else if (a.type === 'cfb') {
-      addBox(g, 13, 11, 32, a.x - 3, a.y, 0, stdMat(baseCol, 0.5, 0.45));
-      addCylV(g, 3.0, 15, a.x + 6.8, a.y, 9, stdMat('#b91c1c', 0.42, 0.5));
-      addBox(g, 6.2, 6.2, 9, a.x + 6.8, a.y, 0, concrete);
-      addBox(g, 5.4, 9, 22, a.x + 12.8, a.y, 0, stdMat('#7f1d1d', 0.55, 0.4));
-    } else if (a.type === 'baghouse') {
-      addBox(g, 10.5, 11, 15.5, a.x, a.y, 0, stdMat('#64748b', 0.58, 0.4));
-      const fy = a.y < 39 ? 32.8 : 45.2;
-      addBox(g, 2.4, 6.6, 2.6, a.x + 1.5, fy, 11, steel);
-      addBox(g, 1.0, 1.0, 11, a.x + 1.5, fy, 0, concrete);
-    } else if (a.type === 'stack') {
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 3.3, 56, 28), stdMat('#94a3b8', 0.65, 0.25));
-      m.position.set(a.x, 28, -a.y);
-      m.castShadow = true;
-      g.add(m);
-      // Warning aviation stripes
-      addCylV(g, 2.52, 3.2, a.x, a.y, 48, stdMat('#ef4444', 0.5, 0.1), 28);
-      addCylV(g, 2.42, 3.2, a.x, a.y, 52.8, stdMat('#ef4444', 0.5, 0.1), 28);
-      addPlume(a.x, a.y, 56.5, 2.2, a.tag, 'cfb');
-    } else if (a.type === 'pipe_rack') {
-      for (let ry = -45; ry <= 45; ry += 15) {
-        addBox(g, 6.8, 1.0, 9.0, a.x, ry, 0, concrete);
+    // Clone material on blinking beacons so shared mats.warningRed stays static elsewhere
+    g.traverse((obj) => {
+      if (obj.isMesh && obj.userData.isBeacon && obj.material) {
+        const bMat = obj.material.clone();
+        bMat.emissive = new THREE.Color('#ff2222');
+        bMat.emissiveIntensity = 1.6;
+        obj.material = bMat;
+        beacons.push({ mesh: obj, phase: beacons.length * 1.1 });
       }
-      addBox(g, 6.8, 100, 0.6, a.x, 0, 9.0, steel);
-      const mkHdr = (ox, r, col) => {
-        const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 100, 16), stdMat(col, 0.35, 0.55));
-        m.rotation.x = Math.PI / 2;
-        m.position.set(a.x + ox, 9.6 + r, 0);
-        g.add(m);
-      };
-      mkHdr(-2.0, 0.65, '#ef4444');
-      mkHdr(-0.4, 0.65, '#ef4444');
-      mkHdr(1.4, 0.55, '#3b82f6');
-      mkHdr(2.9, 0.45, '#f59e0b');
-    } else if (a.type === 'stg') {
-      addBox(g, 3.6, 8.6, 6.5, a.x - 9.8, a.y, 0, concrete);
-      addBox(g, 3.6, 8.6, 6.5, a.x + 9.8, a.y, 0, concrete);
-      addBox(g, 25, 9.0, 0.8, a.x, a.y, 6.5, steel);
-      addCylHX(g, 1.5, 4.4, a.x - 8.5, a.y, 8.8, stdMat('#0369a1', 0.32, 0.65));
-      addCylHX(g, 1.9, 5.2, a.x - 3.2, a.y, 9.2, stdMat('#0284c7', 0.32, 0.65));
-      addBox(g, 6.8, 6.2, 5.4, a.x + 3.0, a.y, 7.3, stdMat('#0ea5e9', 0.35, 0.6));
-      addCylHX(g, 2.1, 5.6, a.x + 9.5, a.y, 9.4, stdMat('#1e3a8a', 0.35, 0.65));
-    } else if (a.type === 'condenser') {
-      addBox(g, 13.5, 8.2, 6.0, a.x, a.y, 0, stdMat('#0284c7', 0.42, 0.5));
-    } else if (a.type === 'deaerator') {
-      addBox(g, 1.6, 3.2, 11.7, a.x - 3.7, a.y, 0, concrete);
-      addBox(g, 1.6, 3.2, 11.7, a.x + 3.7, a.y, 0, concrete);
-      addCylHX(g, 2.3, 11.5, a.x, a.y, 14.0, stdMat('#38bdf8', 0.32, 0.55));
-      addCylV(g, 1.15, 2.6, a.x, a.y, 16.3, stdMat('#7dd3fc', 0.35, 0.55));
-    } else if (a.type === 'pump_bank') {
-      addBox(g, a.sx, a.sy, 0.65, a.x, a.y, 0, concrete);
-      const isBfp = a.tag.startsWith('40LAC');
-      for (let i = -1; i <= 1; i++) {
-        const py = a.y + i * 3.1;
-        if (isBfp) {
-          addCylHX(g, 0.85, 3.6, a.x - 1.6, py, 1.5, stdMat('#1d4ed8', 0.35, 0.65));
-          addCylHX(g, 0.85, 3.2, a.x + 2.4, py, 1.5, stdMat('#1e293b', 0.4, 0.6));
-        } else {
-          addCylV(g, 0.65, 2.6, a.x - 1.6, py, 0.65, stdMat('#0369a1', 0.35, 0.65));
-          addCylHX(g, 0.55, 2.4, a.x + 1.2, py, 1.2, stdMat('#1e293b', 0.4, 0.6));
-        }
-      }
-    } else if (a.type === 'fwh_bank') {
-      addBox(g, 7.6, 9.0, 6.0, a.x, a.y, 0, concrete);
-      addCylHX(g, 1.25, 7.4, a.x, a.y - 2.2, 7.25, stdMat(baseCol, 0.38, 0.58));
-      addCylHX(g, 1.25, 7.4, a.x, a.y + 2.2, 7.25, stdMat(baseCol, 0.38, 0.58));
-    } else if (a.type === 'control_room') {
-      addBox(g, a.sx, a.sy, a.sz, a.x, a.y, 0, stdMat(baseCol, 0.45, 0.3));
-      // Glowing glass band
-      addBox(g, a.sx + 0.2, a.sy + 0.2, 1.6, a.x, a.y, 5.2, stdMat('#38bdf8', 0.15, 0.2, { emissive: '#0284c7', emissiveIntensity: 0.45 }));
-    } else if (a.type === 'cooling_tower') {
-      addBox(g, 44, 17.6, 2.0, a.x, a.y, 0, concrete);
-      addBox(g, 42.6, 16.2, 8.0, a.x, a.y, 2.0, stdMat('#0891b2', 0.55, 0.25));
-      for (let i = 0; i < 6; i++) {
-        const cx = a.x - 17.5 + i * 7.0;
-        addCylV(g, 2.7, 3.0, cx, a.y, 10.0, stdMat('#cbd5e1', 0.45, 0.35));
-        const bladeGrp = new THREE.Group();
-        bladeGrp.position.set(cx, 12.6, -a.y);
-        for (let b = 0; b < 4; b++) {
-          const bl = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.18, 0.55), stdMat('#1e293b', 0.4, 0.7));
-          bl.rotation.y = (b * Math.PI) / 4;
-          bladeGrp.add(bl);
-        }
-        g.add(bladeGrp);
-        fanRotors.push(bladeGrp);
-        addPlume(cx, a.y, 13.4, 1.8, a.tag, 'ct');
-      }
-    } else if (a.type === 'wtp') {
-      addBox(g, 11.5, 9.5, 6.2, a.x, a.y - 2.5, 0, stdMat('#0d9488', 0.5, 0.3));
-      addCylV(g, 2.9, 6.8, a.x, a.y + 5.5, 0, stdMat('#5eead4', 0.35, 0.4));
-    } else if (a.type === 'genset_bank') {
-      addBox(g, 42, 13.6, 0.5, a.x, a.y, 0, concrete);
-      for (let i = 0; i < 6; i++) {
-        addBox(g, 5.2, 10, 4.6, a.x - 17.5 + i * 7.0, a.y, 0.5, stdMat('#eab308', 0.48, 0.35));
-      }
-    } else if (a.type === 'switchyard') {
-      addBox(g, 41, 33, 0.6, a.x, a.y, 0, concrete);
-      addBox(g, 32, 12, 7.6, a.x, a.y - 6, 0.6, stdMat('#6d28d9', 0.48, 0.38));
-      addBox(g, 1.2, 1.2, 10.5, a.x - 14, a.y + 10, 0.6, steel);
-      addBox(g, 1.2, 1.2, 10.5, a.x + 14, a.y + 10, 0.6, steel);
-      addBox(g, 29.2, 1.2, 1.1, a.x, a.y + 10, 11.1, steel);
-      // Off-site 132 kV transmission tower exiting east
-      addBox(g, 1.6, 1.6, 18, a.x + 28, a.y - 10, 0, steel);
-      addBox(g, 10, 1.0, 0.9, a.x + 28, a.y - 10, 15, steel);
-    } else if (a.type === 'transformer') {
-      addBox(g, 7.8, 6.4, 5.6, a.x, a.y, 0, stdMat('#5b21b6', 0.42, 0.55));
-      for (const bx of [-2, 0, 2]) {
-        addCylV(g, 0.35, 2.4, a.x + bx, a.y, 5.6, stdMat('#e2e8f0', 0.25, 0.2), 12);
-      }
-    } else if (a.type === 'dc_hall' || a.type === 'dc_hall_dlc') {
-      const isDlc = a.type === 'dc_hall_dlc';
-      // Floor & perimeter walls
-      addBox(g, 34, 24, 0.8, a.x, a.y, 0, concrete);
-      const wallMat = stdMat(baseCol, 0.46, 0.32, { transparent: true, opacity: 0.94 });
-      addBox(g, 34, 0.9, 9.2, a.x, a.y - 11.55, 0.8, wallMat);
-      addBox(g, 34, 0.9, 9.2, a.x, a.y + 11.55, 0.8, wallMat);
-      addBox(g, 0.9, 22.2, 9.2, a.x + 16.55, a.y, 0.8, wallMat);
-      addBox(g, 0.9, 22.2, 9.2, a.x - 16.55, a.y, 0.8, stdMat(baseCol, 0.46, 0.32, { transparent: true, opacity: 0.35 }));
-      // Interior server rack rows + glowing LED strips + overhead A/B busways
-      for (let ri = 0; ri < 5; ri++) {
-        const ry = a.y - 8.0 + ri * 4.0;
-        addBox(g, 25, 1.8, 4.6, a.x - 1, ry, 0.8, stdMat('#111827', 0.4, 0.6));
-        addBox(g, 25, 0.5, 0.55, a.x - 1, ry, 5.4, stdMat(isDlc ? '#14b8a6' : '#f97316', 0.3, 0.4, {
-          emissive: isDlc ? '#0d9488' : '#ea580c', emissiveIntensity: 0.45,
-        }));
-        addBox(g, 24.4, 1.9, 0.25, a.x - 1, ry, 3.6, stdMat(isDlc ? '#2dd4bf' : '#60a5fa', 0.2, 0.1, {
-          emissive: isDlc ? '#0d9488' : '#2563eb', emissiveIntensity: 0.9,
-        }));
-      }
-      // Removable roof for Cutaway toggle
-      const roofGrp = new THREE.Group();
-      addBox(roofGrp, 34, 24, 0.9, a.x, a.y, 10.0, stdMat(baseCol, 0.5, 0.32));
-      for (let ci = 0; ci < 4; ci++) {
-        addBox(roofGrp, 4.4, 15, 1.6, a.x - 10.5 + ci * 7, a.y, 10.9, stdMat('#94a3b8', 0.45, 0.38));
-      }
-      g.add(roofGrp);
-      dcRoofs.push(roofGrp);
-    } else if (a.type === 'ups_vault') {
-      addBox(g, a.sx, a.sy, a.sz, a.x, a.y, 0, stdMat('#ea580c', 0.45, 0.42));
-      addBox(g, a.sx + 0.2, 4.0, 1.4, a.x, a.y, 5.2, stdMat('#facc15', 0.35, 0.2));
-    } else if (a.type === 'chiller_yard') {
-      addBox(g, 64, 17.6, 0.6, a.x, a.y, 0, concrete);
-      for (let i = 0; i < 6; i++) {
-        addBox(g, 8.2, 13.5, 5.8, a.x - 26.5 + i * 10.6, a.y, 0.6, stdMat('#0891b2', 0.42, 0.45));
-      }
-    }
+    });
 
     // Amber wireframe maintenance halo (hidden unless MAINTENANCE)
     const bbox = new THREE.Box3().setFromObject(g);
     const sz = bbox.getSize(new THREE.Vector3());
     const ctr = bbox.getCenter(new THREE.Vector3());
     const halo = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.BoxGeometry(sz.x + 1.8, sz.y + 1.8, sz.z + 1.8)),
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(sz.x + 1.6, sz.y + 1.6, sz.z + 1.6)),
       new THREE.LineBasicMaterial({ color: '#fb923c', transparent: true, opacity: 0.95 })
     );
     halo.position.copy(ctr);
@@ -414,33 +505,29 @@ function buildCampusFromReport() {
   buildFlowPipes();
 }
 
-function addPlume(x, y, z0, radius, tag, kind) {
-  const puffs = [];
-  for (let i = 0; i < 8; i++) {
-    const m = new THREE.Mesh(
-      new THREE.SphereGeometry(radius * (0.7 + i * 0.16), 12, 10),
-      new THREE.MeshBasicMaterial({ color: '#e2e8f0', transparent: true, opacity: 0.22 - i * 0.02, depthWrite: false })
-    );
-    m.position.set(x, z0 + i * 2.2, -y);
-    scene.add(m);
-    puffs.push({ mesh: m, phase: i / 8, x, z0, y });
-  }
-  plumes.push({ tag, kind, puffs });
-}
+// Sleek industrial flow pipes + elongated glowing pulse capsules (no bulky candy spheres!)
+const pulseGeo = new THREE.CapsuleGeometry(0.24, 0.85, 4, 8);
+pulseGeo.rotateX(Math.PI / 2); // Align capsule length with local +Z for lookAt tangent alignment
+const _tmpTangent = new THREE.Vector3();
+const _tmpLook = new THREE.Vector3();
 
-function addFlowLine(pts, color, kind, speed = 0.22, count = 14) {
-  const curve = new THREE.CatmullRomCurve3(pts.map(([x, y, z]) => toW(x, y, z)));
+function addFlowLine(pts, color, kind, speed = 0.22, count = 10) {
+  const curve = new THREE.CatmullRomCurve3(
+    pts.map(([x, y, z]) => toW(x, y, z)),
+    false,
+    'catmullrom',
+    0.18
+  );
   const tube = new THREE.Mesh(
-    new THREE.TubeGeometry(curve, 48, 0.34, 8, false),
-    new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.45 })
+    new THREE.TubeGeometry(curve, 52, 0.22, 8, false),
+    new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.34, depthWrite: false })
   );
   scene.add(tube);
 
+  const pulseMat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9 });
   const particles = [];
-  const geo = new THREE.SphereGeometry(0.68, 10, 8);
-  const mat = new THREE.MeshBasicMaterial({ color });
   for (let i = 0; i < count; i++) {
-    const m = new THREE.Mesh(geo, mat);
+    const m = new THREE.Mesh(pulseGeo, pulseMat);
     scene.add(m);
     particles.push({ mesh: m, t: i / count });
   }
@@ -449,28 +536,28 @@ function addFlowLine(pts, color, kind, speed = 0.22, count = 14) {
 
 function buildFlowPipes() {
   // Natural gas import -> GT-1 & GT-2
-  addFlowLine([[-144, -58, 2.2], [-125, -58, 2.2], [-112, -54, 2.4], [-102, -54, 2.4]], '#f59e0b', 'gt1_gas', 0.25, 8);
-  addFlowLine([[-125, -58, 2.2], [-115, -40, 2.4], [-102, -30, 2.4]], '#f59e0b', 'gt2_gas', 0.25, 8);
+  addFlowLine([[-144, -58, 2.2], [-125, -58, 2.2], [-112, -54, 2.4], [-102, -54, 2.4]], '#f59e0b', 'gt1_gas', 0.25, 6);
+  addFlowLine([[-125, -58, 2.2], [-116, -30, 2.4], [-102, -30, 2.4]], '#f59e0b', 'gt2_gas', 0.25, 6);
   // HP Steam (OTSG + CFB -> Ring Header -> STG-1 & STG-2)
-  addFlowLine([[-75, -54, 10.6], [-49, -54, 10.6], [-49, -16, 10.6], [-28, -16, 10.6]], '#ef4444', 'otsg1_stm', 0.32, 12);
-  addFlowLine([[-75, -30, 10.6], [-49, -30, 10.6], [-49, 14, 10.6], [-28, 14, 10.6]], '#ef4444', 'otsg2_stm', 0.32, 12);
-  addFlowLine([[-80, 24, 11.2], [-49, 24, 10.6], [-49, -16, 10.6]], '#ef4444', 'cfb1_stm', 0.28, 11);
-  addFlowLine([[-80, 54, 11.2], [-49, 54, 10.6], [-49, 14, 10.6]], '#ef4444', 'cfb2_stm', 0.28, 11);
+  addFlowLine([[-75, -54, 10.6], [-49, -54, 10.6], [-49, -16, 10.6], [-28, -16, 10.6]], '#ef4444', 'otsg1_stm', 0.3, 9);
+  addFlowLine([[-75, -30, 10.6], [-49, -30, 10.6], [-49, 14, 10.6], [-28, 14, 10.6]], '#ef4444', 'otsg2_stm', 0.3, 9);
+  addFlowLine([[-80, 24, 11.2], [-49, 24, 10.6], [-49, -16, 10.6]], '#ef4444', 'cfb1_stm', 0.26, 8);
+  addFlowLine([[-80, 54, 11.2], [-49, 54, 10.6], [-49, 14, 10.6]], '#ef4444', 'cfb2_stm', 0.26, 8);
   // HP Feedwater (BFP -> HP-FWH -> Rack -> Boilers/OTSGs)
-  addFlowLine([[-34, -28, 3.0], [-22, 28, 7.2], [-46.6, 28, 10.4], [-46.6, -48, 10.4], [-75, -52, 9.0]], '#3b82f6', 'fw', 0.20, 16);
+  addFlowLine([[-34, -28, 3.0], [-22, 28, 7.2], [-46.6, 28, 10.4], [-46.6, -48, 10.4], [-75, -52, 9.0]], '#3b82f6', 'fw', 0.2, 12);
   // Cooling water (Condensers <-> Cooling tower)
-  addFlowLine([[-18, -16, 2.5], [-20, -45, 2.5], [-22, -60, 2.5]], '#22d3ee', 'cw', 0.22, 10);
-  addFlowLine([[-18, 14, 2.5], [-8, -28, 2.5], [-10, -60, 2.5]], '#22d3ee', 'cw', 0.22, 10);
+  addFlowLine([[-18, -16, 2.5], [-20, -45, 2.5], [-22, -60, 2.5]], '#22d3ee', 'cw', 0.22, 7);
+  addFlowLine([[-18, 14, 2.5], [-8, -28, 2.5], [-10, -60, 2.5]], '#22d3ee', 'cw', 0.22, 7);
   // DC Waste heat recovery -> WTP preheat
-  addFlowLine([[96, 45, 2.2], [68, 40, 2.2], [35, -35, 2.2], [10, -58, 2.2]], '#10b981', 'whr', 0.14, 12);
-  // Electrical: STG -> Transformers -> Switchyard -> 2N UPS -> Data Center Halls
-  addFlowLine([[-8, -16, 9.5], [14, -22, 7.5], [28, -32, 7.0], [42, -52, 8.0]], '#a855f7', 'elec_gen', 0.35, 10);
-  addFlowLine([[-8, 14, 9.5], [24, -10, 7.5], [48, -32, 7.0], [42, -52, 8.0]], '#a855f7', 'elec_gen', 0.35, 10);
+  addFlowLine([[96, 45, 2.2], [68, 40, 2.2], [35, -35, 2.2], [10, -58, 2.2]], '#10b981', 'whr', 0.14, 9);
+  // Electrical: STG -> Transformers -> Switchyard
+  addFlowLine([[-8, -16, 9.5], [14, -22, 7.5], [28, -32, 7.0], [42, -52, 8.0]], '#a855f7', 'elec_gen', 0.34, 8);
+  addFlowLine([[-8, 14, 9.5], [24, -10, 7.5], [48, -32, 7.0], [42, -52, 8.0]], '#a855f7', 'elec_gen', 0.34, 8);
   // Bidirectional Utility Grid Tie (reverses direction in Import mode!)
-  addFlowLine([[42, -62, 11.5], [70, -66, 15.0], [115, -66, 15.0], [145, -66, 15.0]], '#a855f7', 'grid', 0.36, 12);
+  addFlowLine([[42, -62, 11.5], [70, -66, 15.0], [115, -66, 15.0], [145, -66, 15.0]], '#a855f7', 'grid', 0.36, 9);
   // 2N Power feeds to Data Center halls
-  addFlowLine([[48, -32, 6.0], [50, -6, 6.0], [76, -6, 6.0], [116, -6, 6.0]], '#38bdf8', 'dc_bus', 0.3, 12);
-  addFlowLine([[28, -32, 6.0], [50, 24, 6.0], [76, 24, 6.0], [116, 24, 6.0]], '#38bdf8', 'dc_bus', 0.3, 12);
+  addFlowLine([[48, -32, 6.0], [50, -6, 6.0], [76, -6, 6.0], [116, -6, 6.0]], '#38bdf8', 'dc_bus', 0.3, 9);
+  addFlowLine([[28, -32, 6.0], [50, 24, 6.0], [76, 24, 6.0], [116, 24, 6.0]], '#38bdf8', 'dc_bus', 0.3, 9);
 }
 
 function getScaledMetrics() {
@@ -499,6 +586,16 @@ function getScaledMetrics() {
   };
 }
 
+function syncWireframe(enabled) {
+  wireframeOn = enabled;
+  assetGroups.forEach((grp) => grp.traverse((obj) => {
+    if (!obj.isMesh) return;
+    if (obj.material && 'wireframe' in obj.material) obj.material.wireframe = enabled;
+    if (obj.userData._baseMat && 'wireframe' in obj.userData._baseMat) obj.userData._baseMat.wireframe = enabled;
+    if (obj.userData._maintMat && 'wireframe' in obj.userData._maintMat) obj.userData._maintMat.wireframe = enabled;
+  }));
+}
+
 function applyModeVisuals() {
   const m = activeMode;
   const iso = new Set(m.isolated_tags);
@@ -507,25 +604,35 @@ function applyModeVisuals() {
     const isMaint = iso.has(tag) || status === 'MAINTENANCE' || (forceMaintSelected && tag === selectedTag);
     const halo = maintHalos.get(tag);
     if (halo) halo.visible = isMaint;
+
+    // Clone material ONLY on isolated/maintenance meshes so shared mats are NEVER mutated!
     grp.traverse((obj) => {
-      if (obj.isMesh && obj.material && obj.material.color) {
-        if (isMaint) {
-          obj.material.emissive = new THREE.Color('#7c2d12');
-          obj.material.emissiveIntensity = 0.55;
-        } else {
-          if (obj.userData.origEmissive === undefined) {
-            obj.userData.origEmissive = obj.material.emissive ? obj.material.emissive.getHex() : 0;
-            obj.userData.origEmissiveInt = obj.material.emissiveIntensity || 0;
+      if (!obj.isMesh || !obj.material) return;
+      if (obj.userData.isBeacon) return;
+      if (!obj.userData._baseMat) obj.userData._baseMat = obj.material;
+
+      if (isMaint) {
+        if (!obj.userData._maintMat) {
+          const cloned = obj.userData._baseMat.clone();
+          if ('emissive' in cloned) {
+            cloned.emissive = new THREE.Color('#9a3412');
+            cloned.emissiveIntensity = 0.45;
           }
-          obj.material.emissive = new THREE.Color(obj.userData.origEmissive);
-          obj.material.emissiveIntensity = obj.userData.origEmissiveInt;
+          cloned.wireframe = wireframeOn;
+          obj.userData._maintMat = cloned;
         }
+        obj.userData._maintMat.wireframe = wireframeOn;
+        obj.material = obj.userData._maintMat;
+      } else {
+        obj.userData._baseMat.wireframe = wireframeOn;
+        obj.material = obj.userData._baseMat;
       }
     });
   });
 
   // Update flow particle states and directions
   const s = getScaledMetrics();
+  const flowsChecked = document.getElementById('toggle-flows')?.checked ?? true;
   flowSystems.forEach((fs) => {
     if (fs.kind === 'gt1_gas' || fs.kind === 'otsg1_stm') fs.active = !iso.has('10MBA10') && !iso.has('10HAA10');
     else if (fs.kind === 'gt2_gas' || fs.kind === 'otsg2_stm') fs.active = !iso.has('10MBA20') && !iso.has('10HAA20');
@@ -537,8 +644,9 @@ function applyModeVisuals() {
     } else {
       fs.active = true;
     }
-    fs.tube.material.opacity = fs.active ? 0.45 : 0.08;
-    fs.particles.forEach((p) => { p.mesh.visible = fs.active && document.getElementById('toggle-flows').checked; });
+    fs.tube.visible = flowsChecked;
+    fs.tube.material.opacity = fs.active ? 0.34 : 0.06;
+    fs.particles.forEach((p) => { p.mesh.visible = fs.active && flowsChecked; });
   });
 
   updateHUD();
@@ -715,6 +823,9 @@ function setupUI() {
     zoneSignMeshes.forEach((sp) => { sp.visible = e.target.checked; });
   };
 
+  document.getElementById('light-day').onclick = () => setLightingMode('daylight');
+  document.getElementById('light-dusk').onclick = () => setLightingMode('dusk');
+
   // Initial cutaway state matches checkbox checked=true
   dcRoofs.forEach((r) => { r.visible = false; });
 
@@ -766,9 +877,7 @@ function setupUI() {
   });
 
   document.getElementById('dbg-wireframe').onchange = (e) => {
-    assetGroups.forEach((grp) => grp.traverse((obj) => {
-      if (obj.isMesh && obj.material) obj.material.wireframe = e.target.checked;
-    }));
+    syncWireframe(e.target.checked);
     logDbg(`Wireframe -> ${e.target.checked}`);
   };
   document.getElementById('dbg-bboxes').onchange = (e) => {
@@ -788,6 +897,9 @@ function setupUI() {
   document.getElementById('dbg-force-maint').onchange = (e) => {
     forceMaintSelected = e.target.checked;
     applyModeVisuals();
+  };
+  document.getElementById('dbg-dusk').onchange = (e) => {
+    setLightingMode(e.target.checked ? 'dusk' : 'daylight');
   };
   document.getElementById('dbg-speed').oninput = (e) => {
     simSpeed = Number(e.target.value);
@@ -827,6 +939,7 @@ function setupUI() {
   document.getElementById('dbg-export').onclick = () => {
     const snap = {
       mode_id: activeMode.mode_id,
+      lightingMode,
       itOverride,
       bioOverride,
       selectedTag,
@@ -861,42 +974,58 @@ function animate(now = 0) {
 
   controls.update();
 
-  // Spin cooling tower fans
-  fanRotors.forEach((r, idx) => { r.rotation.y += dt * (4.0 + (idx % 2) * 0.6); });
+  // Spin cooling tower, dry-cooler, and exhaust fans
+  fanRotors.forEach((r, idx) => {
+    if (r && r.grp) {
+      r.grp.rotation[r.axis || 'y'] += dt * (r.speed ?? 4.2);
+    } else if (r && r.rotation) {
+      r.rotation.y += dt * (4.0 + (idx % 2) * 0.6);
+    }
+  });
+
+  // Blink aviation & warning beacons smoothly
+  beacons.forEach((b) => {
+    const pulse = Math.max(0, Math.sin(t * 3.8 + b.phase));
+    b.mesh.material.emissiveIntensity = pulse > 0.55 ? 2.8 : 0.25;
+  });
 
   // Pulse maintenance wireframes
   maintHalos.forEach((h) => {
     if (h.visible) h.material.opacity = 0.55 + 0.45 * Math.sin(t * 5.0);
   });
 
-  // Flow particles
+  // Sleek flow pulse capsules aligned with curve tangent
   flowSystems.forEach((fs) => {
     if (!fs.active) return;
     fs.particles.forEach((p) => {
       p.t = (p.t + fs.speed * fs.dir * dt + 1.0) % 1.0;
       fs.curve.getPointAt(p.t, p.mesh.position);
+      fs.curve.getTangentAt(p.t, _tmpTangent);
+      _tmpLook.copy(p.mesh.position).addScaledVector(_tmpTangent, fs.dir);
+      p.mesh.lookAt(_tmpLook);
     });
   });
 
-  // Vapor & flue plumes
-  const plumesOn = document.getElementById('toggle-plumes').checked;
-  if (plumesOn && activeMode) {
+  // Soft vapor & flue plumes
+  const plumesOn = document.getElementById('toggle-plumes')?.checked ?? true;
+  if (activeMode) {
     plumes.forEach((pl) => {
-      let active = true;
-      if (pl.kind === 'cfb') active = activeMode.cfb_steam_kg_s > 0.1;
-      if (pl.kind === 'otsg') active = activeMode.equipment_status[pl.tag] === 'RUNNING';
+      let active = plumesOn;
+      if (plumesOn && pl.kind === 'cfb') active = activeMode.cfb_steam_kg_s > 0.1;
+      if (plumesOn && pl.kind === 'otsg') active = activeMode.equipment_status[pl.tag] === 'RUNNING';
       pl.puffs.forEach((pf) => {
         pf.mesh.visible = active;
         if (!active) return;
-        pf.phase = (pf.phase + dt * 0.18) % 1.0;
+        pf.phase = (pf.phase + dt * 0.16) % 1.0;
         pf.mesh.position.set(
-          pf.x + pf.phase * 12.0,
+          pf.x + pf.phase * 14.0,
           pf.z0 + pf.phase * 22.0,
-          -pf.y + Math.sin(t + pf.phase * 6) * 0.8
+          -pf.y + Math.sin(t * 0.9 + pf.phase * 6.0) * 1.1
         );
-        const s = 0.65 + pf.phase * 1.9;
-        pf.mesh.scale.setScalar(s);
-        pf.mesh.material.opacity = (1.0 - pf.phase) * 0.22;
+        const s = (pf.r || 1.6) * 2.0 * (0.65 + pf.phase * 2.1);
+        pf.mesh.scale.set(s, s, 1);
+        const env = Math.sin(pf.phase * Math.PI);
+        pf.mesh.material.opacity = env * (pf.baseOpacity ?? 0.34);
       });
     });
   }
@@ -917,6 +1046,7 @@ async function init() {
   activeMode = report.modes[0];
   buildCampusFromReport();
   setupUI();
+  setLightingMode('daylight');
   applyModeVisuals();
   animate();
 }
