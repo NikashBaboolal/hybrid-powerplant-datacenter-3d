@@ -1,0 +1,170 @@
+[
+  {
+    "file": "30LBA10-HP-STM-HDR-001.pcf",
+    "reference": "30LBA10-HP-STM-HDR-001",
+    "spec": "A335-P91-CL900",
+    "components": 33,
+    "counts": {
+      "FLANGE": 6,
+      "PIPE": 16,
+      "TEE": 4,
+      "VALVE": 7
+    },
+    "total_pipe_m": 175.82,
+    "tie_ins_verified": 6,
+    "materials": 11,
+    "status": "PASS",
+    "dn": 400,
+    "design_p_bar": 72.0,
+    "design_t_c": 525.0,
+    "flow_kg_s": 83.65,
+    "velocity_m_s": 39.08
+  },
+  {
+    "file": "10LBA10-HP-STM-002.pcf",
+    "reference": "10LBA10-HP-STM-002",
+    "spec": "A335-P91-CL900",
+    "components": 11,
+    "counts": {
+      "FLANGE": 4,
+      "PIPE": 4,
+      "ELBOW": 2,
+      "VALVE": 1
+    },
+    "total_pipe_m": 18.96,
+    "tie_ins_verified": 2,
+    "materials": 4,
+    "status": "PASS",
+    "dn": 250,
+    "design_p_bar": 72.0,
+    "design_t_c": 525.0,
+    "flow_kg_s": 19.74,
+    "velocity_m_s": 22.7
+  },
+  {
+    "file": "20LBA20-HP-STM-003.pcf",
+    "reference": "20LBA20-HP-STM-003",
+    "spec": "A335-P91-CL900",
+    "components": 11,
+    "counts": {
+      "FLANGE": 4,
+      "PIPE": 4,
+      "VALVE": 1,
+      "ELBOW": 2
+    },
+    "total_pipe_m": 26.46,
+    "tie_ins_verified": 2,
+    "materials": 4,
+    "status": "PASS",
+    "dn": 250,
+    "design_p_bar": 72.0,
+    "design_t_c": 525.0,
+    "flow_kg_s": 22.09,
+    "velocity_m_s": 25.4
+  },
+  {
+    "file": "40LAB10-HP-FW-001.pcf",
+    "reference": "40LAB10-HP-FW-001",
+    "spec": "A106B-CL900",
+    "components": 15,
+    "counts": {
+      "FLANGE": 2,
+      "PIPE": 7,
+      "ELBOW": 4,
+      "VALVE": 2
+    },
+    "total_pipe_m": 94.64,
+    "tie_ins_verified": 2,
+    "materials": 4,
+    "status": "PASS",
+    "dn": 250,
+    "design_p_bar": 88.0,
+    "design_t_c": 206.80586076938278,
+    "flow_kg_s": 84.31,
+    "velocity_m_s": 2.11
+  },
+  {
+    "file": "40LCB10-COND-001.pcf",
+    "reference": "40LCB10-COND-001",
+    "spec": "A106B-CL150",
+    "components": 11,
+    "counts": {
+      "FLANGE": 4,
+      "PIPE": 4,
+      "ELBOW": 2,
+      "VALVE": 1
+    },
+    "total_pipe_m": 59.46,
+    "tie_ins_verified": 2,
+    "materials": 4,
+    "status": "PASS",
+    "dn": 250,
+    "design_p_bar": 10.0,
+    "design_t_c": 40.38821533250808,
+    "flow_kg_s": 71.47,
+    "velocity_m_s": 1.42
+  },
+  {
+    "file": "50PAC10-CW-SUP-001.pcf",
+    "reference": "50PAC10-CW-SUP-001",
+    "spec": "A106B-CL150-CW",
+    "components": 11,
+    "counts": {
+      "FLANGE": 4,
+      "PIPE": 4,
+      "ELBOW": 2,
+      "VALVE": 1
+    },
+    "total_pipe_m": 32.4,
+    "tie_ins_verified": 2,
+    "materials": 4,
+    "status": "PASS",
+    "dn": 1200,
+    "design_p_bar": 4.0,
+    "design_t_c": 25.0,
+    "flow_kg_s": 3115.5,
+    "velocity_m_s": 2.79
+  },
+  {
+    "file": "10EKG10-NG-001.pcf",
+    "reference": "10EKG10-NG-001",
+    "spec": "A106B-CL300",
+    "components": 11,
+    "counts": {
+      "FLANGE": 4,
+      "PIPE": 4,
+      "VALVE": 1,
+      "ELBOW": 2
+    },
+    "total_pipe_m": 12.12,
+    "tie_ins_verified": 2,
+    "materials": 4,
+    "status": "PASS",
+    "dn": 150,
+    "design_p_bar": 32.0,
+    "design_t_c": 35.0,
+    "flow_kg_s": 3.94,
+    "velocity_m_s": 9.2
+  },
+  {
+    "file": "70KCH10-WHR-001.pcf",
+    "reference": "70KCH10-WHR-001",
+    "spec": "TP304L-CL150",
+    "components": 11,
+    "counts": {
+      "FLANGE": 4,
+      "PIPE": 4,
+      "ELBOW": 2,
+      "VALVE": 1
+    },
+    "total_pipe_m": 186.38,
+    "tie_ins_verified": 2,
+    "materials": 4,
+    "status": "PASS",
+    "dn": 200,
+    "design_p_bar": 4.0,
+    "design_t_c": 38.0,
+    "flow_kg_s": 43.0,
+    "velocity_m_s": 1.34
+  }
+]

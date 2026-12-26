@@ -7,6 +7,7 @@ This repository holds a verified engineering design, parametric 3D CAD assembly,
 - **Thermodynamic and electrical solver (`sim/`).** Uses real `IAPWS-IF97` steam tables (`iapws`) to close mass, energy, entropy, pinch, NPSH, combustion, and grid-tie balances across 9 operating and N-1 maintenance modes.
 - **Parametric 3D CAD (`cad/build_plant_cad.py`).** Builds a 170-solid OpenCASCADE B-Rep campus model (`cad/exports/plant_master.step` and `plant_master.stl`) at 1:1000 scale (`1 mm = 1 m`) with zero overlaps and zero floating parts.
 - **AutoCAD DXF and ArtCraft CADCraft CLI (`cad/generate_dxf.py` + `cadcraft-cli 0.22.1`).** Generates `site_plot_plan.dxf` and orthogonal `plant_pid.dxf` directly from `docs/generated/design_report.json`, exports `.dwg`, `.pdf`, `.svg`, and `.png` sheets, and runs `roundtrip` checks (4/4 opened, 0 crashes; DXF/DWG header and text-insert normalization diffs are logged in `cad/exports/roundtrip_audit/report.md`).
+- **Open EPC piping and P&ID interchange (`cad/generate_pcf.py`, `cad/generate_dexpi.py`).** Exports 8 ISOGEN `.pcf` piping files (`cad/exports/piping/`, validated for exact endpoint connectivity, ASME B16.9 radii, BOM weights, and fluid velocities) and a `DEXPI 2.0.1` intelligent P&ID XML (`cad/exports/plant_pid_dexpi.xml`, validated via `pyDEXPI 2.3.0` with 0 semantic issues and 0 round-trip reload errors). Commercial EPC suites (AVEVA E3D, Hexagon Smart 3D, Bentley OpenPlant, AutoCAD Plant 3D, CADMATIC) are not installed on this host, so these neutral formats bridge into them.
 - **Interactive 3D web twin (`web/`).** Vite plus Three.js scene driven by `design_report.json` with modular engineering builders (`web/src/builders/turbines_fw.js`, `boilers_gas.js`, `yard_dc.js`), 7 seamless ArtCraft MaterialCraft PBR texture sets (`scripts/generate_materials.ps1`, `materialcraft-cli 0.5.0`), Daylight/Dusk procedural sky dome and `RoomEnvironment` PMREM lighting, mode switching, isolated maintenance amber wireframe halos, reversible grid import and export flows, cooling tower plumes, data center cutaway, click-to-inspect KKS metadata, and a toggleable **Debug** menu (`F9` or backtick) with live solver residuals, stream table, wireframe, bounding boxes, FPS stats, and event log.
 - **Decision trail (`decisions.tsv`).** Append-only log of architecture calls, root-cause fixes, and verification outputs.
 
@@ -123,4 +124,9 @@ cadcraft-cli convert cad\exports\plant_pid.dxf cad\exports\plant_pid.dwg
 cadcraft-cli convert cad\exports\plant_pid.dxf cad\exports\plant_pid.pdf
 cadcraft-cli roundtrip cad\exports --out cad\exports\roundtrip_audit
 python cad\build_plant_cad.py
+.\.venv\Scripts\python.exe cad\generate_pcf.py
+# Run DEXPI 2.0.1 export in a separate venv so sim/.venv keeps pydantic==2.10.6
+py -3.12 -m venv .dexpi_venv
+.\.dexpi_venv\Scripts\python.exe -m pip install pydexpi
+.\.dexpi_venv\Scripts\python.exe cad\generate_dexpi.py
 ```

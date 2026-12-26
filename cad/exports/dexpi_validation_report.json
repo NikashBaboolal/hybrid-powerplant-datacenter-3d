@@ -1,0 +1,21 @@
+{
+  "xml_file": "plant_pid_dexpi.xml",
+  "xml_root_tag": "Model",
+  "xml_bytes": 243137,
+  "standard": "DEXPI 2.0.1 XML",
+  "counts": {
+    "plant_structure_items": 8,
+    "equipment_items": 24,
+    "nozzles": 51,
+    "piping_systems": 6,
+    "piping_segments": 33,
+    "inline_valves_and_tees": 24,
+    "piping_connections": 52
+  },
+  "pre_export_validation_issues": [],
+  "reload_errors": [],
+  "post_reload_validation_issues": [],
+  "xsd_validated": false,
+  "xsd_note": "No DEXPI_XML_Schema.xsd ships inside pydexpi 2.3.0 site-packages; validated via pyDEXPI default_validator + XML round-trip reload + lxml well-formedness.",
+  "status": "PASS"
+}
